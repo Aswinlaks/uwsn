@@ -1,0 +1,107 @@
+{
+ "schema_version": "confirm_config_v2",
+ "status": "DEVELOPMENT-ONLY, DISABLED. Every non-approval field is required and must be non-null; 'approved' values must be matched exactly (decimals as strings, compared as exact rationals); approved = null means the value is unresolved and only the kind's rules apply. Approvals may be null (gate closed). No field has a default.",
+ "kinds": {
+  "const": "exactly 'value'",
+  "approval": "null or non-empty string",
+  "string": "non-empty string",
+  "decimal": "decimal string (no ratio, no float)",
+  "int": "integer, not boolean",
+  "int_list": "list of integers, not booleans",
+  "abs_dir": "normalised absolute path, outside the repository and outside stageF_dev; output_dir and opportunity_dir distinct and not nested"
+ },
+ "fields": {
+  "schema_version": {
+   "kind": "const",
+   "value": "confirm_config_v2",
+   "source": "this schema"
+  },
+  "config_version": {
+   "kind": "const",
+   "value": "confirm_pipeline_v1",
+   "source": "cp_common.load_config (unchanged loader)"
+  },
+  "approval_seed_provenance": {
+   "kind": "approval",
+   "source": "cp_common.GATES"
+  },
+  "approval_emulation_real_data": {
+   "kind": "approval",
+   "source": "cp_common.GATES"
+  },
+  "approval_label_only_precheck": {
+   "kind": "approval",
+   "source": "cp_common.GATES"
+  },
+  "approval_scoring_evaluation": {
+   "kind": "approval",
+   "source": "cp_common.GATES"
+  },
+  "population": {
+   "kind": "string",
+   "approved": "C_p075",
+   "source": "D03"
+  },
+  "seeds": {
+   "kind": "int_list",
+   "approved": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "source": "D03"
+  },
+  "epsilon": {
+   "kind": "decimal",
+   "approved": "0.005",
+   "source": "D01"
+  },
+  "gamma": {
+   "kind": "decimal",
+   "approved": "1e-9",
+   "source": "D01"
+  },
+  "B": {
+   "kind": "int",
+   "approved": 10000,
+   "source": "D01; frozen E2-8 B_BOOT"
+  },
+  "rng_seed": {
+   "kind": "int",
+   "approved": 12345,
+   "source": "frozen E2-8 BOOT_SEED (e2_evaluate.py, AST-read)"
+  },
+  "alpha": {
+   "kind": "decimal",
+   "approved": "0.05",
+   "source": "D02"
+  },
+  "delta": {
+   "kind": "decimal",
+   "approved": "0.05",
+   "source": "D02"
+  },
+  "verdict_wording_ref": {
+   "kind": "string",
+   "approved": null,
+   "source": "UNRESOLVED: reference to the D02 wording, set at final-config approval"
+  },
+  "opportunity_dir": {
+   "kind": "abs_dir",
+   "approved": null,
+   "source": "UNRESOLVED: emulation output location; proposal in OUTPUT_PATH_PROPOSAL_DEVELOPMENT_ONLY.md"
+  },
+  "output_dir": {
+   "kind": "abs_dir",
+   "approved": null,
+   "source": "UNRESOLVED: new result directory; proposal in OUTPUT_PATH_PROPOSAL_DEVELOPMENT_ONLY.md"
+  }
+ }
+}
