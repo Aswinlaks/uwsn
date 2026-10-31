@@ -9,6 +9,7 @@ Copied as run, with absolute home paths replaced by `~/...` (hashes in
 | `video/make_video.py` | the simulation video: `prepare` reads one demonstration network's outputs, `render` draws the frames and `encode` writes the MP4 file |
 | `figures/make_figures.py` | figures of validation 4 and of the development of the corroboration step |
 | `figures/make_comparison_figures.py` | figures of the comparison across settings, from its result file |
+| `figures/make_sens_figure.py` | figure of the sensitivity analysis of CCMF's frozen values, from its result file |
 | `figures/make_opportunity_sketch.py` | sketch of one forwarding event as a passive observer sees it (an illustration; it reads no data) |
 | `figures/palette_check.py` | colour-vision and contrast check of the figure colours |
 

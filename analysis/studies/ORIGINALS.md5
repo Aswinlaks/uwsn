@@ -161,3 +161,11 @@ final_review_2026-11-10/figures/make_figures.py  6436b25c1ed40f36d827a2c7117b0c9
 final_review_2026-11-10/figures/make_comparison_figures.py  53b5a10e81be8e657abc214094e0cb59  53b5a10e81be8e657abc214094e0cb59  analysis/tools/figures/make_comparison_figures.py
 final_review_2026-11-10/figures/make_opportunity_sketch.py  29143873a7b2fea58f5e5d2291b1e05b  29143873a7b2fea58f5e5d2291b1e05b  analysis/tools/figures/make_opportunity_sketch.py
 final_review_2026-11-10/figures/palette_check.py  489737fa9a41baf4f7043804acb86e5a  489737fa9a41baf4f7043804acb86e5a  analysis/tools/figures/palette_check.py
+method_dev_2026-10-28/code/fsens.py  cd3a6794d7cab658a97b5e5291db57e0  cd3a6794d7cab658a97b5e5291db57e0  analysis/studies/ccmf_method/code/fsens.py
+method_dev_2026-10-28/code/sens_dt_diag.py  5cff20a46433e48ad22530005a11a8c0  5cff20a46433e48ad22530005a11a8c0  analysis/studies/ccmf_method/code/sens_dt_diag.py
+method_dev_2026-10-28/SENSITIVITY_PLAN.md  48265f5116c39c700d4d706583637681  48265f5116c39c700d4d706583637681  analysis/studies/ccmf_method/plans/SENSITIVITY_PLAN.md
+method_dev_2026-10-28/sens/SENSITIVITY_RECORD.md  0b4bb2f6542e1a871e1d0574fe3e97bc  0b4bb2f6542e1a871e1d0574fe3e97bc  analysis/studies/ccmf_method/records/SENSITIVITY_RECORD.md
+method_dev_2026-10-28/sens/sens_report.txt  c22845fa8c63ce7c14c3f74e08a0d871  c22845fa8c63ce7c14c3f74e08a0d871  analysis/studies/ccmf_method/reports/SENSITIVITY_REPORT.txt
+method_dev_2026-10-28/sens/out/sens_results.json  24bea00549513926f206812714f1dd34  24bea00549513926f206812714f1dd34  analysis/studies/ccmf_method/results/sens_results.json
+method_dev_2026-10-28/sens/out/sens_dt_gap.json  515f27853d225086099c3d6158a3dd80  515f27853d225086099c3d6158a3dd80  analysis/studies/ccmf_method/results/sens_dt_gap.json
+final_review_2026-11-10/figures/make_sens_figure.py  a638410aaf0660539f7a832307427c93  a638410aaf0660539f7a832307427c93  analysis/tools/figures/make_sens_figure.py

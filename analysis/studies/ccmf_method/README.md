@@ -1,7 +1,8 @@
 # CCMF: the method, its validations and the comparison across settings
 
 This folder holds the code and records of the project's method, **Clear-Channel Median Fusion (CCMF)**: its development,
-five validations on new networks, a scenario test and a descriptive comparison across settings, **copied exactly as they
+five validations on new networks, a scenario test, a sensitivity analysis of its frozen values and a descriptive comparison
+across settings, **copied exactly as they
 were run**. As in the other study folders, the only edit in the copies replaces absolute paths that named the authors'
 home directory with `~/...`; [`../ORIGINALS.md5`](../ORIGINALS.md5) lists the hash of every original and of its published
 copy.
@@ -23,10 +24,10 @@ undecodable arrival). CCMF then:
 
 | Folder | Content |
 |---|---|
-| `code/` | development modules (`md.py` to `md6.py`, `md_round*.py`); the evaluator of each validation (`fv.py` to `fv5.py`), of the scenario test (`fsc.py`) and of the comparison across settings (`ffig.py`, `fig_*.py`); run checks (`*_checks.py`), report writers (`*_report.py`) and run wrappers (`runargs_*.sh`); `noise_density.patch`, the simulator patch that adds the noisy-channel and density options |
+| `code/` | development modules (`md.py` to `md6.py`, `md_round*.py`); the evaluator of each validation (`fv.py` to `fv5.py`), of the scenario test (`fsc.py`), of the comparison across settings (`ffig.py`, `fig_*.py`) and of the sensitivity analysis (`fsens.py`, with the diagnostic `sens_dt_diag.py`); run checks (`*_checks.py`), report writers (`*_report.py`) and run wrappers (`runargs_*.sh`); `noise_density.patch`, the simulator patch that adds the noisy-channel and density options |
 | `frozen/` | the calibration values frozen before each validation and before the comparison across settings |
-| `plans/` | the development notes, in which each variant and its acceptance rule were written down before it was computed, and the plans of the validations and of the scenario test |
-| `records/` | execution records of the validations, the scenario test and the comparison across settings |
+| `plans/` | the development notes, in which each variant and its acceptance rule were written down before it was computed, and the plans of the validations, the scenario test and the sensitivity analysis |
+| `records/` | execution records of the validations, the scenario test, the comparison across settings and the sensitivity analysis |
 | `reports/` | the plain-text report of each evaluation and the tables of the comparison across settings |
 | `results/` | the result file of each evaluation; `results/development/` holds the development results |
 
@@ -46,6 +47,19 @@ hash, and the evaluation then ran once. Across validations 4 and 5, CCMF ranked 
 the best of the adapted Signori et al. and Donegà et al. methods in all 22 combinations of attack condition and observer
 behaviour. The comparison across settings (1,200 networks; seeds 1301–1400 in each of twelve settings) is descriptive:
 CCMF had the highest AUC in 11 of the 12 settings, and at drop probability 1.0 every passive method failed.
+
+## Sensitivity analysis
+
+After the validations, a prespecified analysis ([plans/SENSITIVITY_PLAN.md](plans/SENSITIVITY_PLAN.md)) varied each frozen value of
+CCMF v4 in turn: the shrinkage λ (a quarter to four times its value), the consistency cut-off τ (80th to 99th percentile), the
+channel-state window (2 to 16 s), the strata of the expected silence (18, 6, 3 or 1) and the corroboration minimum (1 to 3). The
+values derived from the clean calibration networks were re-derived by the same rules, and the 1,670 networks of validations 4 and 5
+were scored again; the frozen configuration reproduced every validated AUC exactly. With any tested shrinkage, cut-off, window or
+corroboration minimum, CCMF stayed ahead of the best adapted method in all 22 combinations; coarser strata lost one combination
+(truthful observers, standard condition: Δ = −0.001, where the margin at the frozen values was +0.009) and lowered CCMF's AUC by
+0.011 on average. Windows longer than 8 s gave the same channel state as 8 s (a diagnostic added after the results,
+`code/sens_dt_diag.py`). The analysis scores again networks already used for the validations, so it shows robustness rather than a
+new confirmation ([records/SENSITIVITY_RECORD.md](records/SENSITIVITY_RECORD.md)).
 
 ## Running the code
 

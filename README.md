@@ -29,6 +29,7 @@ consensus are set aside, and a silence is re-examined when most other observers 
 | Study | Result |
 |---|---|
 | **CCMF** (validations 4 and 5, 1,670 new networks) | Ranked active droppers significantly better than adapted versions of two published underwater trust models (Signori et al., Donegà et al.) in all 22 prespecified combinations of attack condition and observer behaviour: +0.011 to +0.049 AUC with truthful observers and +0.063 to +0.139 with worst-case lying observers. |
+| **Sensitivity of CCMF** (19 other values of its five frozen settings; the 1,670 validation networks scored again) | With any tested shrinkage, consistency cut-off, channel-state window or corroboration minimum, CCMF stayed ahead of the best adapted method in all 22 combinations; coarser strata of the expected silence (6, 3 or 1 instead of 18) lost one, truthful observers in the standard condition (Δ = −0.001), and lowered its AUC by 0.011 on average. |
 | **Comparison across settings** (1,200 new networks) | With the classic watchdog added, CCMF had the highest AUC in 11 of 12 settings and the highest detection rate at a matched 5 % false-alarm rate in 11; an insider that drops every packet is invisible to every passive method. |
 | **A** (confirmatory, 10 held-out networks) | HH-VBF eligibility rules gave a single observer no meaningful gain over generic pipe geometry: ΔAUC = +0.0019, 95 % interval [−0.0234, +0.0321]; a gain of 0.05 or more is ruled out. |
 | **B** (prespecified, 210 fresh networks) | Combining all observers of a node through the median beat the max-pair rule in four of five attack conditions (AUC +0.051 to +0.075); in the standard condition, detection rose from 4.8 % to 52.0 % of active droppers. Inconclusive against an adaptive attacker. Honest scores rise with the number of observers, partly because collisions hide genuine forwards. |
@@ -45,7 +46,7 @@ All results come from simulation. Studies A–C: [project/RESULTS.md](project/RE
 | `src/aqua-sim-ng/` | Aqua-Sim-NG module (git submodule), including the project's `AquaSimTrustQVBF` routing used in HH-VBF mode |
 | `analysis/runargs.sh` | wrapper used to run every simulation |
 | `analysis/stageE/` | passive observer (`e1/observer.py`, `e1/geom.py`) and early-stage evaluation code |
-| `analysis/studies/` | analysis code of Studies A, B and C and of CCMF (development, validations, comparison across settings), copied as run (see its README) |
+| `analysis/studies/` | analysis code of Studies A, B and C and of CCMF (development, validations, sensitivity analysis, comparison across settings), copied as run (see its README) |
 | `analysis/tools/` | live demonstration, simulation video and figure scripts |
 | `project/` | installation guide, reproduction steps, results and limitations |
 | `README_NS3.md` | the original ns-3 README |
