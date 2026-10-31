@@ -1,0 +1,118 @@
+--- ~/uwsn-runs/stageF_dev/ca_comparison_2026-10-23/simcopy/ns-3.41/src/aqua-sim-ng/model/aqua-sim-phy-cmn.h	2026-10-02 11:38:08.000000000 +0530
++++ simcopy2/ns-3.41/src/aqua-sim-ng/model/aqua-sim-phy-cmn.h	2026-10-28 18:02:51.683908546 +0530
+@@ -32,6 +32,7 @@
+ //#include "ns3/packet.h"
+ #include "ns3/object.h"
+ #include "ns3/traced-callback.h"
++#include "ns3/random-variable-stream.h"   // [NOISE dev]
+ 
+ #include "aqua-sim-phy.h"
+ #include "aqua-sim-sinr-checker.h"
+@@ -198,6 +199,11 @@
+   // Collision flag in order to monitor whether there have been incoming packets wihtin the TxTime delay of the original packet.
+   // If yes, then mark the original packet as collided as well.
+   bool m_collision_flag = false;
++  // [NOISE dev] development extension (method_dev 2026-10-28): random reception losses, both off by default
++  double m_noiseMissProb = 0.0;   // an arrival is not detected at all (no record, no effect on the receiver)
++  double m_noiseCrcProb = 0.0;    // an otherwise clean reception fails to decode (recorded as undecodable)
++  Ptr<UniformRandomVariable> m_noiseRv;
++  double NoiseDraw (void);
+ 
+ }; //AquaSimPhyCmn
+ 
+--- ~/uwsn-runs/stageF_dev/ca_comparison_2026-10-23/simcopy/ns-3.41/src/aqua-sim-ng/model/aqua-sim-phy-cmn.cc	2026-10-23 12:45:00.731848820 +0530
++++ simcopy2/ns-3.41/src/aqua-sim-ng/model/aqua-sim-phy-cmn.cc	2026-10-28 18:02:51.683908546 +0530
+@@ -165,6 +165,14 @@
+       PointerValue(),
+       MakePointerAccessor (&AquaSimPhyCmn::m_sC),
+       MakePointerChecker<AquaSimSignalCache>())
++    .AddAttribute("NoiseMissProb", "[NOISE dev] probability that an arrival is not detected at all (default 0).",
++      DoubleValue(0.0),
++      MakeDoubleAccessor(&AquaSimPhyCmn::m_noiseMissProb),
++      MakeDoubleChecker<double>(0.0, 1.0))
++    .AddAttribute("NoiseCrcProb", "[NOISE dev] probability that an otherwise clean reception fails to decode (default 0).",
++      DoubleValue(0.0),
++      MakeDoubleAccessor(&AquaSimPhyCmn::m_noiseCrcProb),
++      MakeDoubleChecker<double>(0.0, 1.0))
+     .AddTraceSource("Rx", "A packet was receieved.",
+       MakeTraceSourceAccessor (&AquaSimPhyCmn::m_rxLogger),
+       "ns3::AquaSimPhy::TracedCallback")
+@@ -478,6 +486,13 @@
+     return NULL;
+   }
+ 
++  if (m_noiseMissProb > 0 && NoiseDraw () < m_noiseMissProb)   // [NOISE dev] arrival not detected: no record, no effect
++    {
++      NS_LOG_UNCOND ("[NOISEEVAL] node=" << AquaSimAddress::ConvertFrom (GetNetDevice ()->GetAddress ()).GetAsInt ()
++                     << " t=" << Simulator::Now ().GetSeconds () << " fate=MISS");
++      return NULL;
++    }
++
+   // DISABLE THIS FOR PURE MAC TESTS
+   /**
+   * any packet error set here result from that a packet
+@@ -858,13 +873,19 @@
+   packet->RemoveHeader(asHeader);
+   // If some packets were receved during the TxTime of the original packet, then mark it as collided as well
+   //put the packet into the incoming queue  
+-  asHeader.SetErrorFlag(m_collision_flag);
++  bool noiseCrc = (!m_collision_flag && m_noiseCrcProb > 0 && NoiseDraw () < m_noiseCrcProb);   // [NOISE dev]
++  asHeader.SetErrorFlag(m_collision_flag || noiseCrc);
++  if (noiseCrc)
++    {
++      NS_LOG_UNCOND ("[NOISEEVAL] node=" << AquaSimAddress::ConvertFrom (GetNetDevice ()->GetAddress ()).GetAsInt ()
++                     << " t=" << Simulator::Now ().GetSeconds () << " fate=CRC");
++    }
+   {  // [PHYOBS] logging only: final fate of an arrival accepted at its start (arrival start = now - transmit time)
+     MacHeader mach;
+     packet->PeekHeader (mach);
+     Time dur = CalcTxTime (asHeader.GetSize ());
+     PhyFateLog (AquaSimAddress::ConvertFrom (GetNetDevice ()->GetAddress ()).GetAsInt (), Simulator::Now () - dur, dur,
+-                !m_collision_flag, mach.GetSA ().GetAsInt (), packet->GetUid ());
++                !(m_collision_flag || noiseCrc), mach.GetSA ().GetAsInt (), packet->GetUid ());
+   }
+   // Put the net device in RECV state immediately, if the net device was receiving packets after the original one, within the TxTime delay
+   if (m_collision_flag == true)
+@@ -879,6 +900,17 @@
+   m_sC->AddNewPacket(packet);
+ }
+ 
++double
++AquaSimPhyCmn::NoiseDraw (void)   // [NOISE dev] created lazily: runs with both probabilities 0 allocate no random stream
++{
++  if (!m_noiseRv)
++    {
++      m_noiseRv = CreateObject<UniformRandomVariable> ();
++      m_noiseRv->SetStream (2000000 + GetNetDevice ()->GetNode ()->GetId ());
++    }
++  return m_noiseRv->GetValue ();
++}
++
+ int64_t
+ AquaSimPhyCmn::AssignStreams (int64_t stream)
+ {
+--- ~/uwsn-runs/stageF_dev/ca_comparison_2026-10-23/simcopy/ns-3.41/scratch/uwsn-trustq-attack.cc	2026-10-03 01:49:46.000000000 +0530
++++ simcopy2/ns-3.41/scratch/uwsn-trustq-attack.cc	2026-10-28 18:02:29.321056147 +0530
+@@ -29,7 +29,7 @@
+ 
+ NS_LOG_COMPONENT_DEFINE ("UwsnTrustQBaseline");
+ 
+-const uint32_t NUM_NODES        = 100;
++uint32_t NUM_NODES              = 100;   // [DENSITY dev] command-line option numNodes (default 100)
+ const uint32_t SINK_NODE_INDEX  = 0;
+ const double   AREA_X           = 3000.0;
+ const double   AREA_Y           = 3000.0;
+@@ -157,8 +157,13 @@
+   cmd.AddValue ("pactEnabled", "[PACT] If true, use peer-referenced continuous attenuation instead of EAQTE binary freeze. Default false.", pactEnabled);
+   cmd.AddValue ("mobilityLog", "[DIAG] Write <tag>_<run>_mobility.csv (exact node state, 1 s). Default true.", mobilityLog);
+   cmd.AddValue ("routing", "[A2] trustq (AquaSimTrustQVBF, default) | aquasim-hhvbf (unmodified Aqua-Sim-NG AquaSimVBF, HopByHop=1)", routingType);
++  cmd.AddValue ("numNodes", "[DENSITY dev] number of nodes including the sink (default 100)", NUM_NODES);
+   cmd.AddValue ("propagation", "[B] range (AquaSimRangePropagation, default) | simple (AquaSimSimplePropagation, pre-rebaseline reproduction only)", propagation);
+   cmd.Parse (argc, argv);
++  if (NUM_NODES != 100)   // [DENSITY dev] printed only for non-default runs, so default outputs are unchanged
++    {
++      NS_LOG_UNCOND ("[SCEN] numNodes=" << NUM_NODES);
++    }
+   // [A2] validate routing selection
+   NS_ABORT_MSG_UNLESS (routingType == "trustq" || routingType == "aquasim-hhvbf",
+                        "--routing must be trustq or aquasim-hhvbf, got " << routingType);

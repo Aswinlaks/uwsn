@@ -1,0 +1,57 @@
+CCMF v4 confirmatory replication (validation 5) | networks {'S75': 400, 'AF30': 400} | B 10000
+
+PRIMARY (one-sided, Holm FWER 0.025 over 6 cells; non-inferiority margin 0.01, then superiority at the same level)
+  T|S75   truthful    non-inferiority v4 0.932 vs best DONEGA_n1 0.921: delta +0.0110 [+0.0072, +0.0147]  p_sup 0.0001  p_ni 0.0001  Holm level 0.0042  SUPERIORITY SUPPORTED
+          v4 0.932  v3 0.925  g_CA_n1_k1 0.911  g_CA_n2_k1 0.906  DONEGA_n1 0.921
+  K|S75   camouflaged superiority     v4 0.924 vs best DONEGA_n1 0.903: delta +0.0205 [+0.0158, +0.0251]  p_sup 0.0001  p_ni 0.0001  Holm level 0.0050  SUPERIORITY SUPPORTED
+          v4 0.924  v3 0.914  g_CA_n1_k1 0.892  g_CA_n2_k1 0.888  DONEGA_n1 0.903
+  V|S75   vouch       superiority     v4 0.906 vs best g_CA_n1_k1 0.890: delta +0.0154 [+0.0097, +0.0209]  p_sup 0.0001  p_ni 0.0001  Holm level 0.0063  SUPERIORITY SUPPORTED
+          v4 0.906  v3 0.902  g_CA_n1_k1 0.890  g_CA_n2_k1 0.886  DONEGA_n1 0.862
+  T|AF30  truthful    non-inferiority v4 0.925 vs best DONEGA_n1 0.912: delta +0.0126 [+0.0087, +0.0165]  p_sup 0.0001  p_ni 0.0001  Holm level 0.0083  SUPERIORITY SUPPORTED
+          v4 0.925  v3 0.920  g_CA_n1_k1 0.904  g_CA_n2_k1 0.898  DONEGA_n1 0.912
+  K|AF30  camouflaged superiority     v4 0.905 vs best DONEGA_n1 0.886: delta +0.0190 [+0.0140, +0.0241]  p_sup 0.0001  p_ni 0.0001  Holm level 0.0125  SUPERIORITY SUPPORTED
+          v4 0.905  v3 0.893  g_CA_n1_k1 0.871  g_CA_n2_k1 0.865  DONEGA_n1 0.886
+  V|AF30  vouch       non-inferiority v4 0.848 vs best g_CA_n1_k1 0.834: delta +0.0135 [+0.0068, +0.0197]  p_sup 0.0008  p_ni 0.0001  Holm level 0.0250  SUPERIORITY SUPPORTED
+          v4 0.848  v3 0.850  g_CA_n1_k1 0.834  g_CA_n2_k1 0.830  DONEGA_n1 0.826
+
+SECONDARY (unadjusted)
+  K|AF30|v4_vs_v3  delta +0.0119 [+0.0103, +0.0136]  (v4 0.905, v3 0.893)
+  K|S75|v4_vs_v3   delta +0.0094 [+0.0080, +0.0109]  (v4 0.924, v3 0.914)
+  T|AF30|v4_vs_v3  delta +0.0050 [+0.0041, +0.0059]  (v4 0.925, v3 0.920)
+  T|S75|v4_vs_v3   delta +0.0064 [+0.0053, +0.0075]  (v4 0.932, v3 0.925)
+  V|AF30|v4_vs_v3  delta -0.0027 [-0.0047, -0.0008]  (v4 0.848, v3 0.850)
+  V|S75|v4_vs_v3   delta +0.0039 [+0.0024, +0.0055]  (v4 0.906, v3 0.902)
+  W|AF30           v4 0.833 vs best DONEGA_n1 0.742: delta +0.0916 [+0.0774, +0.1057] p_sup 0.0001
+  W|AF30|v4_vs_v3  delta +0.0070 [+0.0055, +0.0086]  (v4 0.833, v3 0.826)
+  W|S75            v4 0.909 vs best g_CA_n2_k1 0.841: delta +0.0682 [+0.0606, +0.0745] p_sup 0.0001
+  W|S75|v4_vs_v3   delta +0.0076 [+0.0063, +0.0089]  (v4 0.909, v3 0.901)
+
+DETECTION / FALSE ALARMS at the frozen E1 thresholds (truthful)
+  AF30|CA-med        detected 1494/2951 = 0.506  honest FA 172/5686 = 0.030
+  AF30|DONEGA_n1     detected 0/2951 = 0.000  honest FA 0/6661 = 0.000
+  AF30|E_IGwf_CA2    detected 2044/2951 = 0.693  honest FA 290/6668 = 0.043
+  AF30|R3            detected 1298/2951 = 0.440  honest FA 230/5686 = 0.040
+  AF30|g_CA_n1_k1    detected 225/2951 = 0.076  honest FA 150/6669 = 0.022
+  AF30|g_CA_n2_k1    detected 443/2951 = 0.150  honest FA 179/6597 = 0.027
+  AF30|v3            detected 2061/2951 = 0.698  honest FA 306/6667 = 0.046
+  AF30|v4            detected 2108/2951 = 0.714  honest FA 267/6666 = 0.040
+  S75|CA-med         detected 983/1944 = 0.506  honest FA 208/6559 = 0.032
+  S75|DONEGA_n1      detected 0/1944 = 0.000  honest FA 0/7636 = 0.000
+  S75|E_IGwf_CA2     detected 1364/1944 = 0.702  honest FA 375/7643 = 0.049
+  S75|R3             detected 875/1944 = 0.450  honest FA 332/6559 = 0.051
+  S75|g_CA_n1_k1     detected 148/1944 = 0.076  honest FA 172/7645 = 0.022
+  S75|g_CA_n2_k1     detected 297/1944 = 0.153  honest FA 211/7572 = 0.028
+  S75|v3             detected 1362/1944 = 0.701  honest FA 391/7641 = 0.051
+  S75|v4             detected 1395/1944 = 0.718  honest FA 336/7638 = 0.044
+
+COVERAGE CEILING (truthful; descriptive)
+  AF30|DONEGA_n1     AUC 0.912  ceiling 0.956  gap 0.043  (droppers judged 0.956, honest judged 0.997)
+  AF30|g_CA_n1_k1    AUC 0.904  ceiling 0.958  gap 0.053  (droppers judged 0.958, honest judged 0.999)
+  AF30|g_CA_n2_k1    AUC 0.898  ceiling 0.945  gap 0.047  (droppers judged 0.945, honest judged 0.988)
+  AF30|v3            AUC 0.920  ceiling 0.957  gap 0.037  (droppers judged 0.957, honest judged 0.998)
+  AF30|v4            AUC 0.925  ceiling 0.957  gap 0.032  (droppers judged 0.957, honest judged 0.998)
+  S75|DONEGA_n1      AUC 0.921  ceiling 0.966  gap 0.045  (droppers judged 0.966, honest judged 0.997)
+  S75|g_CA_n1_k1     AUC 0.911  ceiling 0.967  gap 0.055  (droppers judged 0.967, honest judged 0.998)
+  S75|g_CA_n2_k1     AUC 0.906  ceiling 0.955  gap 0.050  (droppers judged 0.955, honest judged 0.989)
+  S75|v3             AUC 0.925  ceiling 0.966  gap 0.040  (droppers judged 0.966, honest judged 0.998)
+  S75|v4             AUC 0.932  ceiling 0.966  gap 0.034  (droppers judged 0.966, honest judged 0.997)

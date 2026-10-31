@@ -16,19 +16,26 @@ so a neighbour that stays silent may be behaving correctly. A compromised relay 
 (**selective forwarding**) is therefore hard to identify. The project measures how well **passive neighbours**, which
 only overhear traffic, can attribute such dropping, using simulator ground truth.
 
-**Problem statement:** *Does HH-VBF-specific eligibility help a passive observer attribute selective forwarding,
-compared with generic pipe geometry?*
+**Question:** *Using only what passive neighbours record themselves, without any extra transmission, how accurately can
+selective-forwarding insiders be identified in an HH-VBF network, and can a multi-observer method do so better than
+published underwater trust models, also when some observers lie?*
+
+The project's answer is **Clear-Channel Median Fusion (CCMF)**: each observer counts a neighbour's silences only when its
+own receiver was clear, the evidence of all observers of a node is fused with medians, observers that disagree with the
+consensus are set aside, and a silence is re-examined when most other observers of the same packet heard the forward.
 
 ## Main results
 
 | Study | Result |
 |---|---|
+| **CCMF** (validations 4 and 5, 1,670 new networks) | Ranked active droppers significantly better than adapted versions of two published underwater trust models (Signori et al., Donegà et al.) in all 22 prespecified combinations of attack condition and observer behaviour: +0.011 to +0.049 AUC with truthful observers and +0.063 to +0.139 with worst-case lying observers. |
+| **Comparison across settings** (1,200 new networks) | With the classic watchdog added, CCMF had the highest AUC in 11 of 12 settings and the highest detection rate at a matched 5 % false-alarm rate in 11; an insider that drops every packet is invisible to every passive method. |
 | **A** (confirmatory, 10 held-out networks) | HH-VBF eligibility rules gave a single observer no meaningful gain over generic pipe geometry: ΔAUC = +0.0019, 95 % interval [−0.0234, +0.0321]; a gain of 0.05 or more is ruled out. |
 | **B** (prespecified, 210 fresh networks) | Combining all observers of a node through the median beat the max-pair rule in four of five attack conditions (AUC +0.051 to +0.075); in the standard condition, detection rose from 4.8 % to 52.0 % of active droppers. Inconclusive against an adaptive attacker. Honest scores rise with the number of observers, partly because collisions hide genuine forwards. |
 | **C** (prespecified, 160 networks) | Adding collision-state evidence to median fusion gave a small further gain (+0.014 to +0.031 AUC); median fusion alone was not shown to outperform an adapted channel-aware comparator. |
 
-All results come from one simulated scenario. Details, figures and limitations: [project/RESULTS.md](project/RESULTS.md)
-and the [project website](https://aswinlaks.github.io/uwsn-trust-aware-vbf-docs/).
+All results come from simulation. Studies A–C: [project/RESULTS.md](project/RESULTS.md) and the
+[project website](https://aswinlaks.github.io/uwsn-trust-aware-vbf-docs/); CCMF: [analysis/studies/ccmf_method](analysis/studies/ccmf_method/README.md).
 
 ## Repository structure
 
@@ -38,7 +45,8 @@ and the [project website](https://aswinlaks.github.io/uwsn-trust-aware-vbf-docs/
 | `src/aqua-sim-ng/` | Aqua-Sim-NG module (git submodule), including the project's `AquaSimTrustQVBF` routing used in HH-VBF mode |
 | `analysis/runargs.sh` | wrapper used to run every simulation |
 | `analysis/stageE/` | passive observer (`e1/observer.py`, `e1/geom.py`) and early-stage evaluation code |
-| `analysis/studies/` | analysis code of Studies A, B and C, copied as run (see its README) |
+| `analysis/studies/` | analysis code of Studies A, B and C and of CCMF (development, validations, comparison across settings), copied as run (see its README) |
+| `analysis/tools/` | live demonstration, simulation video and figure scripts |
 | `project/` | installation guide, reproduction steps, results and limitations |
 | `README_NS3.md` | the original ns-3 README |
 
@@ -59,8 +67,8 @@ This runs one network of the standard attack condition and writes its trace, met
 
 ## What is not in this repository
 
-Ground truth and labels, raw simulation traces, the emulated opportunity tables and the research paper are not
-published here.
+Ground truth and labels, raw simulation traces, the emulated opportunity tables, the research paper and the project
+report are not published here.
 
 ## Licence
 

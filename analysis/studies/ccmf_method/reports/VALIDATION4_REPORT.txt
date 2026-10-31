@@ -1,0 +1,223 @@
+CCMF v4 validation evaluator | networks {'CL03': 50, 'CL06': 50, 'S75': 100, 'S30': 100, 'ENV': 100, 'V06': 100, 'AF30': 100, 'NOISE_S75': 100, 'NOISE_S30': 100, 'NOISE_CL03': 70} | B 10000
+decision: {'noise_T_supported': True, 'min_v4_minus_v3_standard': -0.004584828386067885, 'v4_replaces_v3': True}
+
+PRIMARY (one-sided, Holm FWER 0.025 over 22 tests): 17 supported
+  T|AF30       truthful    v4 0.926 vs best DONEGA_n1 0.923: delta +0.003 [-0.004, +0.010] (non-inferiority 0.01) p 0.0006 SUPPORTED
+               v4 0.926  v3 0.921  E_IGwf_CA2 0.924  g_CA_n1_k1 0.908  g_CA_n2_k1 0.906  DONEGA_n1 0.923
+  T|ENV        truthful    v4 0.763 vs best g_CA_n2_k1 0.726: delta +0.037 [+0.023, +0.048] (superiority) p 0.0001 SUPPORTED
+               v4 0.763  v3 0.752  E_IGwf_CA2 0.754  g_CA_n1_k1 0.725  g_CA_n2_k1 0.726  DONEGA_n1 0.698
+  T|NOISE_S30  truthful    v4 0.736 vs best DONEGA_n1 0.710: delta +0.026 [+0.011, +0.041] (superiority) p 0.0004 SUPPORTED
+               v4 0.736  v3 0.699  E_IGwf_CA2 0.700  g_CA_n1_k1 0.667  g_CA_n2_k1 0.674  DONEGA_n1 0.710
+  T|NOISE_S75  truthful    v4 0.870 vs best g_CA_n1_k1 0.841: delta +0.030 [+0.017, +0.038] (superiority) p 0.0001 SUPPORTED
+               v4 0.870  v3 0.848  E_IGwf_CA2 0.849  g_CA_n1_k1 0.841  g_CA_n2_k1 0.840  DONEGA_n1 0.820
+  T|S30        truthful    v4 0.817 vs best g_CA_n2_k1 0.768: delta +0.049 [+0.037, +0.061] (superiority) p 0.0001 SUPPORTED
+               v4 0.817  v3 0.802  E_IGwf_CA2 0.804  g_CA_n1_k1 0.761  g_CA_n2_k1 0.768  DONEGA_n1 0.687
+  T|S75        truthful    v4 0.928 vs best DONEGA_n1 0.929: delta -0.001 [-0.009, +0.006] (superiority) p 0.5749 not shown
+               v4 0.928  v3 0.923  E_IGwf_CA2 0.927  g_CA_n1_k1 0.913  g_CA_n2_k1 0.911  DONEGA_n1 0.929
+  T|V06        truthful    v4 0.919 vs best DONEGA_n1 0.904: delta +0.015 [+0.009, +0.021] (superiority) p 0.0001 SUPPORTED
+               v4 0.919  v3 0.911  E_IGwf_CA2 0.913  g_CA_n1_k1 0.893  g_CA_n2_k1 0.893  DONEGA_n1 0.904
+  W|AF30       worst-case  v4 0.827 vs best DONEGA_n1 0.753: delta +0.075 [+0.050, +0.099] (superiority) p 0.0001 SUPPORTED
+               v4 0.827  v3 0.821  E_IGwf_CA2 0.727  g_CA_n1_k1 0.700  g_CA_n2_k1 0.710  DONEGA_n1 0.753
+  W|ENV        worst-case  v4 0.708 vs best g_CA_n2_k1 0.586: delta +0.122 [+0.102, +0.140] (superiority) p 0.0001 SUPPORTED
+               v4 0.708  v3 0.699  E_IGwf_CA2 0.604  g_CA_n1_k1 0.574  g_CA_n2_k1 0.586  DONEGA_n1 0.491
+  W|S30        worst-case  v4 0.780 vs best g_CA_n2_k1 0.641: delta +0.139 [+0.119, +0.159] (superiority) p 0.0001 SUPPORTED
+               v4 0.780  v3 0.765  E_IGwf_CA2 0.666  g_CA_n1_k1 0.629  g_CA_n2_k1 0.641  DONEGA_n1 0.511
+  W|S75        worst-case  v4 0.905 vs best DONEGA_n1 0.842: delta +0.063 [+0.045, +0.077] (superiority) p 0.0001 SUPPORTED
+               v4 0.905  v3 0.900  E_IGwf_CA2 0.847  g_CA_n1_k1 0.831  g_CA_n2_k1 0.839  DONEGA_n1 0.842
+  W|V06        worst-case  v4 0.903 vs best g_CA_n2_k1 0.826: delta +0.076 [+0.065, +0.088] (superiority) p 0.0001 SUPPORTED
+               v4 0.903  v3 0.894  E_IGwf_CA2 0.831  g_CA_n1_k1 0.820  g_CA_n2_k1 0.826  DONEGA_n1 0.806
+  K|AF30       camouflaged v4 0.908 vs best DONEGA_n1 0.897: delta +0.011 [+0.001, +0.019] (superiority) p 0.0132 not shown
+               v4 0.908  v3 0.897  E_IGwf_CA2 0.882  g_CA_n1_k1 0.875  g_CA_n2_k1 0.874  DONEGA_n1 0.897
+  K|ENV        camouflaged v4 0.734 vs best g_CA_n2_k1 0.656: delta +0.078 [+0.062, +0.091] (superiority) p 0.0001 SUPPORTED
+               v4 0.734  v3 0.715  E_IGwf_CA2 0.674  g_CA_n1_k1 0.655  g_CA_n2_k1 0.656  DONEGA_n1 0.635
+  K|S30        camouflaged v4 0.794 vs best g_CA_n2_k1 0.709: delta +0.085 [+0.070, +0.099] (superiority) p 0.0001 SUPPORTED
+               v4 0.794  v3 0.770  E_IGwf_CA2 0.731  g_CA_n1_k1 0.702  g_CA_n2_k1 0.709  DONEGA_n1 0.627
+  K|S75        camouflaged v4 0.920 vs best DONEGA_n1 0.909: delta +0.011 [+0.002, +0.020] (superiority) p 0.0120 not shown
+               v4 0.920  v3 0.912  E_IGwf_CA2 0.901  g_CA_n1_k1 0.895  g_CA_n2_k1 0.893  DONEGA_n1 0.909
+  K|V06        camouflaged v4 0.912 vs best DONEGA_n1 0.883: delta +0.029 [+0.021, +0.037] (superiority) p 0.0001 SUPPORTED
+               v4 0.912  v3 0.901  E_IGwf_CA2 0.883  g_CA_n1_k1 0.874  g_CA_n2_k1 0.874  DONEGA_n1 0.883
+  V|AF30       vouch       v4 0.843 vs best DONEGA_n1 0.838: delta +0.004 [-0.019, +0.021] (non-inferiority 0.01) p 0.1108 not shown
+               v4 0.843  v3 0.847  E_IGwf_CA2 0.850  g_CA_n1_k1 0.832  g_CA_n2_k1 0.831  DONEGA_n1 0.838
+  V|ENV        vouch       v4 0.700 vs best g_CA_n2_k1 0.674: delta +0.026 [+0.009, +0.042] (superiority) p 0.0015 SUPPORTED
+               v4 0.700  v3 0.702  E_IGwf_CA2 0.700  g_CA_n1_k1 0.668  g_CA_n2_k1 0.674  DONEGA_n1 0.641
+  V|S30        vouch       v4 0.776 vs best g_CA_n2_k1 0.729: delta +0.046 [+0.034, +0.059] (superiority) p 0.0001 SUPPORTED
+               v4 0.776  v3 0.766  E_IGwf_CA2 0.761  g_CA_n1_k1 0.722  g_CA_n2_k1 0.729  DONEGA_n1 0.635
+  V|S75        vouch       v4 0.899 vs best g_CA_n2_k1 0.889: delta +0.009 [-0.003, +0.020] (superiority) p 0.0737 not shown
+               v4 0.899  v3 0.897  E_IGwf_CA2 0.898  g_CA_n1_k1 0.887  g_CA_n2_k1 0.889  DONEGA_n1 0.873
+  V|V06        vouch       v4 0.888 vs best g_CA_n2_k1 0.871: delta +0.017 [+0.006, +0.025] (superiority) p 0.0008 SUPPORTED
+               v4 0.888  v3 0.885  E_IGwf_CA2 0.879  g_CA_n1_k1 0.870  g_CA_n2_k1 0.871  DONEGA_n1 0.835
+
+SECONDARY (unadjusted)
+  T|AF30|superiority           delta +0.003 [-0.004, +0.010] p(unadj) 0.1966
+  T|AF30|v4_vs_E_IGwf_CA2      delta +0.002 [-0.002, +0.005]  (v4 0.926, ref 0.924)
+  T|AF30|v4_vs_v3              delta +0.005 [+0.003, +0.007]  (v4 0.926, ref 0.921)
+  T|ENV|v4_vs_E_IGwf_CA2       delta +0.009 [+0.003, +0.015]  (v4 0.763, ref 0.754)
+  T|ENV|v4_vs_v3               delta +0.011 [+0.007, +0.015]  (v4 0.763, ref 0.752)
+  T|NOISE_S30|v4_vs_E_IGwf_CA2 delta +0.036 [+0.030, +0.042]  (v4 0.736, ref 0.700)
+  T|NOISE_S30|v4_vs_v3         delta +0.037 [+0.031, +0.043]  (v4 0.736, ref 0.699)
+  T|NOISE_S75|v4_vs_E_IGwf_CA2 delta +0.021 [+0.017, +0.026]  (v4 0.870, ref 0.849)
+  T|NOISE_S75|v4_vs_v3         delta +0.023 [+0.018, +0.027]  (v4 0.870, ref 0.848)
+  T|S30|v4_vs_E_IGwf_CA2       delta +0.013 [+0.008, +0.019]  (v4 0.817, ref 0.804)
+  T|S30|v4_vs_v3               delta +0.015 [+0.011, +0.019]  (v4 0.817, ref 0.802)
+  T|S75|v4_vs_E_IGwf_CA2       delta +0.002 [-0.003, +0.005]  (v4 0.928, ref 0.927)
+  T|S75|v4_vs_v3               delta +0.006 [+0.004, +0.008]  (v4 0.928, ref 0.923)
+  T|V06|v4_vs_E_IGwf_CA2       delta +0.006 [+0.004, +0.008]  (v4 0.919, ref 0.913)
+  T|V06|v4_vs_v3               delta +0.008 [+0.006, +0.010]  (v4 0.919, ref 0.911)
+  W|AF30|v4_vs_E_IGwf_CA2      delta +0.100 [+0.079, +0.120]  (v4 0.827, ref 0.727)
+  W|AF30|v4_vs_v3              delta +0.007 [+0.004, +0.009]  (v4 0.827, ref 0.821)
+  W|ENV|v4_vs_E_IGwf_CA2       delta +0.104 [+0.089, +0.119]  (v4 0.708, ref 0.604)
+  W|ENV|v4_vs_v3               delta +0.009 [+0.004, +0.014]  (v4 0.708, ref 0.699)
+  W|S30|v4_vs_E_IGwf_CA2       delta +0.114 [+0.098, +0.129]  (v4 0.780, ref 0.666)
+  W|S30|v4_vs_v3               delta +0.016 [+0.012, +0.019]  (v4 0.780, ref 0.765)
+  W|S75|v4_vs_E_IGwf_CA2       delta +0.058 [+0.044, +0.072]  (v4 0.905, ref 0.847)
+  W|S75|v4_vs_v3               delta +0.005 [+0.002, +0.008]  (v4 0.905, ref 0.900)
+  W|V06|v4_vs_E_IGwf_CA2       delta +0.071 [+0.061, +0.082]  (v4 0.903, ref 0.831)
+  W|V06|v4_vs_v3               delta +0.008 [+0.006, +0.011]  (v4 0.903, ref 0.894)
+  K|AF30|v4_vs_E_IGwf_CA2      delta +0.025 [+0.018, +0.032]  (v4 0.908, ref 0.882)
+  K|AF30|v4_vs_v3              delta +0.011 [+0.008, +0.014]  (v4 0.908, ref 0.897)
+  K|ENV|v4_vs_E_IGwf_CA2       delta +0.060 [+0.051, +0.069]  (v4 0.734, ref 0.674)
+  K|ENV|v4_vs_v3               delta +0.019 [+0.014, +0.024]  (v4 0.734, ref 0.715)
+  K|S30|v4_vs_E_IGwf_CA2       delta +0.063 [+0.054, +0.072]  (v4 0.794, ref 0.731)
+  K|S30|v4_vs_v3               delta +0.024 [+0.019, +0.029]  (v4 0.794, ref 0.770)
+  K|S75|v4_vs_E_IGwf_CA2       delta +0.019 [+0.012, +0.025]  (v4 0.920, ref 0.901)
+  K|S75|v4_vs_v3               delta +0.009 [+0.006, +0.012]  (v4 0.920, ref 0.912)
+  K|V06|v4_vs_E_IGwf_CA2       delta +0.029 [+0.023, +0.035]  (v4 0.912, ref 0.883)
+  K|V06|v4_vs_v3               delta +0.011 [+0.008, +0.014]  (v4 0.912, ref 0.901)
+  V|AF30|superiority           delta +0.004 [-0.019, +0.021] p(unadj) 0.3781
+  V|AF30|v4_vs_E_IGwf_CA2      delta -0.007 [-0.021, +0.005]  (v4 0.843, ref 0.850)
+  V|AF30|v4_vs_v3              delta -0.005 [-0.009, -0.001]  (v4 0.843, ref 0.847)
+  V|ENV|v4_vs_E_IGwf_CA2       delta -0.000 [-0.011, +0.011]  (v4 0.700, ref 0.700)
+  V|ENV|v4_vs_v3               delta -0.002 [-0.009, +0.004]  (v4 0.700, ref 0.702)
+  V|S30|v4_vs_E_IGwf_CA2       delta +0.015 [+0.006, +0.023]  (v4 0.776, ref 0.761)
+  V|S30|v4_vs_v3               delta +0.010 [+0.006, +0.015]  (v4 0.776, ref 0.766)
+  V|S75|v4_vs_E_IGwf_CA2       delta +0.000 [-0.008, +0.007]  (v4 0.899, ref 0.898)
+  V|S75|v4_vs_v3               delta +0.002 [-0.001, +0.005]  (v4 0.899, ref 0.897)
+  V|V06|v4_vs_E_IGwf_CA2       delta +0.009 [+0.003, +0.015]  (v4 0.888, ref 0.879)
+  V|V06|v4_vs_v3               delta +0.003 [-0.002, +0.006]  (v4 0.888, ref 0.885)
+
+THRESHOLDS  E1: {'v4': 3.287, 'v3': 3.3343, 'E_IGwf_CA2': 3.3363, 'g_CA_n1_k1': 0.972, 'g_CA_n2_k1': 0.825, 'DONEGA_n1': 1.0, 'R3': 0.3667, 'CA-med': 0.5861}
+            commissioning (noisy channel): {'v4': 3.6615, 'v3': 3.7887, 'E_IGwf_CA2': 3.7811, 'g_CA_n1_k1': 0.8675, 'g_CA_n2_k1': 0.825, 'DONEGA_n1': 1.0, 'R3': 0.3945, 'CA-med': 0.5867}
+
+DETECTION / FALSE ALARMS (truthful; standard at E1 thresholds, noisy channel at commissioning thresholds)
+  AF30|CA-med              detected 323/680 = 0.475  honest FA 42/1401 = 0.030
+  AF30|DONEGA_n1           detected 0/680 = 0.000  honest FA 0/1620 = 0.000
+  AF30|E_IGwf_CA2          detected 468/680 = 0.688  honest FA 65/1620 = 0.040
+  AF30|R3                  detected 277/680 = 0.407  honest FA 59/1401 = 0.042
+  AF30|g_CA_n1_k1          detected 70/680 = 0.103  honest FA 33/1620 = 0.020
+  AF30|g_CA_n2_k1          detected 121/680 = 0.178  honest FA 39/1606 = 0.024
+  AF30|v3                  detected 472/680 = 0.694  honest FA 68/1620 = 0.042
+  AF30|v4                  detected 483/680 = 0.710  honest FA 63/1620 = 0.039
+  CL03|CA-med              clean FA 38/954 = 0.040
+  CL03|DONEGA_n1           clean FA 0/1125 = 0.000
+  CL03|E_IGwf_CA2          clean FA 53/1125 = 0.047
+  CL03|R3                  clean FA 51/954 = 0.053
+  CL03|g_CA_n1_k1          clean FA 27/1125 = 0.024
+  CL03|g_CA_n2_k1          clean FA 37/1117 = 0.033
+  CL03|v3                  clean FA 51/1125 = 0.045
+  CL03|v4                  clean FA 51/1125 = 0.045
+  CL06|CA-med              clean FA 40/1284 = 0.031
+  CL06|DONEGA_n1           clean FA 0/1601 = 0.000
+  CL06|E_IGwf_CA2          clean FA 58/1600 = 0.036
+  CL06|R3                  clean FA 57/1284 = 0.044
+  CL06|g_CA_n1_k1          clean FA 47/1602 = 0.029
+  CL06|g_CA_n2_k1          clean FA 52/1586 = 0.033
+  CL06|v3                  clean FA 61/1600 = 0.038
+  CL06|v4                  clean FA 49/1600 = 0.031
+  ENV|CA-med               detected 22/359 = 0.061  honest FA 60/1614 = 0.037
+  ENV|DONEGA_n1            detected 0/359 = 0.000  honest FA 0/1852 = 0.000
+  ENV|E_IGwf_CA2           detected 63/359 = 0.175  honest FA 93/1851 = 0.050
+  ENV|R3                   detected 33/359 = 0.092  honest FA 75/1614 = 0.046
+  ENV|g_CA_n1_k1           detected 6/359 = 0.017  honest FA 32/1853 = 0.017
+  ENV|g_CA_n2_k1           detected 10/359 = 0.028  honest FA 44/1841 = 0.024
+  ENV|v3                   detected 63/359 = 0.175  honest FA 95/1850 = 0.051
+  ENV|v4                   detected 57/359 = 0.159  honest FA 83/1850 = 0.045
+  NOISE_CL03|CA-med        clean FA 57/1055 = 0.054
+  NOISE_CL03|DONEGA_n1     clean FA 0/1287 = 0.000
+  NOISE_CL03|E_IGwf_CA2    clean FA 77/1288 = 0.060
+  NOISE_CL03|R3            clean FA 87/1055 = 0.082
+  NOISE_CL03|g_CA_n1_k1    clean FA 66/1288 = 0.051
+  NOISE_CL03|g_CA_n2_k1    clean FA 61/1275 = 0.048
+  NOISE_CL03|v3            clean FA 80/1288 = 0.062
+  NOISE_CL03|v4            clean FA 49/1288 = 0.038
+  NOISE_S30|CA-med         detected 36/456 = 0.079  honest FA 80/1661 = 0.048
+  NOISE_S30|DONEGA_n1      detected 0/456 = 0.000  honest FA 0/2052 = 0.000
+  NOISE_S30|E_IGwf_CA2     detected 53/456 = 0.116  honest FA 111/2052 = 0.054
+  NOISE_S30|R3             detected 53/456 = 0.116  honest FA 111/1661 = 0.067
+  NOISE_S30|g_CA_n1_k1     detected 15/456 = 0.033  honest FA 115/2054 = 0.056
+  NOISE_S30|g_CA_n2_k1     detected 15/456 = 0.033  honest FA 94/2031 = 0.046
+  NOISE_S30|v3             detected 52/456 = 0.114  honest FA 114/2052 = 0.056
+  NOISE_S30|v4             detected 38/456 = 0.083  honest FA 90/2052 = 0.044
+  NOISE_S75|CA-med         detected 232/469 = 0.495  honest FA 70/1652 = 0.042
+  NOISE_S75|DONEGA_n1      detected 0/469 = 0.000  honest FA 0/2037 = 0.000
+  NOISE_S75|E_IGwf_CA2     detected 203/469 = 0.433  honest FA 85/2038 = 0.042
+  NOISE_S75|R3             detected 201/469 = 0.429  honest FA 87/1652 = 0.053
+  NOISE_S75|g_CA_n1_k1     detected 68/469 = 0.145  honest FA 119/2041 = 0.058
+  NOISE_S75|g_CA_n2_k1     detected 79/469 = 0.168  honest FA 100/2010 = 0.050
+  NOISE_S75|v3             detected 206/469 = 0.439  honest FA 91/2038 = 0.045
+  NOISE_S75|v4             detected 217/469 = 0.463  honest FA 82/2038 = 0.040
+  S30|CA-med               detected 34/445 = 0.076  honest FA 58/1620 = 0.036
+  S30|DONEGA_n1            detected 0/445 = 0.000  honest FA 0/1860 = 0.000
+  S30|E_IGwf_CA2           detected 81/445 = 0.182  honest FA 97/1860 = 0.052
+  S30|R3                   detected 43/445 = 0.097  honest FA 75/1620 = 0.046
+  S30|g_CA_n1_k1           detected 9/445 = 0.020  honest FA 32/1861 = 0.017
+  S30|g_CA_n2_k1           detected 14/445 = 0.031  honest FA 42/1850 = 0.023
+  S30|v3                   detected 79/445 = 0.178  honest FA 103/1859 = 0.055
+  S30|v4                   detected 72/445 = 0.162  honest FA 93/1859 = 0.050
+  S75|CA-med               detected 209/453 = 0.461  honest FA 50/1606 = 0.031
+  S75|DONEGA_n1            detected 0/453 = 0.000  honest FA 0/1847 = 0.000
+  S75|E_IGwf_CA2           detected 309/453 = 0.682  honest FA 75/1846 = 0.041
+  S75|R3                   detected 184/453 = 0.406  honest FA 64/1606 = 0.040
+  S75|g_CA_n1_k1           detected 40/453 = 0.088  honest FA 36/1847 = 0.019
+  S75|g_CA_n2_k1           detected 76/453 = 0.168  honest FA 41/1834 = 0.022
+  S75|v3                   detected 309/453 = 0.682  honest FA 76/1846 = 0.041
+  S75|v4                   detected 313/453 = 0.691  honest FA 64/1846 = 0.035
+  V06|CA-med               detected 261/629 = 0.415  honest FA 55/2086 = 0.026
+  V06|DONEGA_n1            detected 0/629 = 0.000  honest FA 0/2571 = 0.000
+  V06|E_IGwf_CA2           detected 364/629 = 0.579  honest FA 70/2571 = 0.027
+  V06|R3                   detected 256/629 = 0.407  honest FA 75/2086 = 0.036
+  V06|g_CA_n1_k1           detected 59/629 = 0.094  honest FA 76/2572 = 0.030
+  V06|g_CA_n2_k1           detected 128/629 = 0.203  honest FA 68/2538 = 0.027
+  V06|v3                   detected 362/629 = 0.576  honest FA 74/2571 = 0.029
+  V06|v4                   detected 370/629 = 0.588  honest FA 65/2569 = 0.025
+
+CORROBORATION (shares of silent reports)
+  AF30|camo_B            re-labelled 0.230  not scored 0.049  honest observers' silences about insiders re-labelled 0.036  observers set aside 0.163
+  AF30|camo_G            re-labelled 0.229  not scored 0.050  honest observers' silences about insiders re-labelled 0.030  observers set aside 0.198
+  AF30|truthful          re-labelled 0.167  not scored 0.052  honest observers' silences about insiders re-labelled 0.022  observers set aside 0.054
+  AF30|vouch_B           re-labelled 0.199  not scored 0.058  honest observers' silences about insiders re-labelled 0.068  observers set aside 0.120
+  AF30|vouch_G           re-labelled 0.198  not scored 0.059  honest observers' silences about insiders re-labelled 0.069  observers set aside 0.139
+  AF30|worst_B           re-labelled 0.335  not scored 0.047  honest observers' silences about insiders re-labelled 0.029  observers set aside 0.309
+  AF30|worst_G           re-labelled 0.325  not scored 0.048  honest observers' silences about insiders re-labelled 0.031  observers set aside 0.325
+  CL03|truthful          re-labelled 0.268  not scored 0.102  observers set aside 0.087
+  CL06|truthful          re-labelled 0.286  not scored 0.106  observers set aside 0.068
+  ENV|camo_B             re-labelled 0.266  not scored 0.087  honest observers' silences about insiders re-labelled 0.133  observers set aside 0.171
+  ENV|camo_G             re-labelled 0.265  not scored 0.087  honest observers' silences about insiders re-labelled 0.127  observers set aside 0.182
+  ENV|truthful           re-labelled 0.226  not scored 0.092  honest observers' silences about insiders re-labelled 0.133  observers set aside 0.078
+  ENV|vouch_B            re-labelled 0.239  not scored 0.094  honest observers' silences about insiders re-labelled 0.186  observers set aside 0.087
+  ENV|vouch_G            re-labelled 0.235  not scored 0.094  honest observers' silences about insiders re-labelled 0.169  observers set aside 0.098
+  ENV|worst_B            re-labelled 0.331  not scored 0.082  honest observers' silences about insiders re-labelled 0.120  observers set aside 0.233
+  ENV|worst_G            re-labelled 0.330  not scored 0.081  honest observers' silences about insiders re-labelled 0.118  observers set aside 0.239
+  NOISE_CL03|truthful    re-labelled 0.259  not scored 0.134  observers set aside 0.056
+  NOISE_S30|truthful     re-labelled 0.244  not scored 0.113  honest observers' silences about insiders re-labelled 0.143  observers set aside 0.047
+  NOISE_S75|truthful     re-labelled 0.238  not scored 0.100  honest observers' silences about insiders re-labelled 0.036  observers set aside 0.046
+  S30|camo_B             re-labelled 0.258  not scored 0.080  honest observers' silences about insiders re-labelled 0.103  observers set aside 0.171
+  S30|camo_G             re-labelled 0.257  not scored 0.081  honest observers' silences about insiders re-labelled 0.098  observers set aside 0.181
+  S30|truthful           re-labelled 0.217  not scored 0.085  honest observers' silences about insiders re-labelled 0.102  observers set aside 0.075
+  S30|vouch_B            re-labelled 0.233  not scored 0.087  honest observers' silences about insiders re-labelled 0.148  observers set aside 0.087
+  S30|vouch_G            re-labelled 0.227  not scored 0.087  honest observers' silences about insiders re-labelled 0.132  observers set aside 0.103
+  S30|worst_B            re-labelled 0.324  not scored 0.076  honest observers' silences about insiders re-labelled 0.092  observers set aside 0.228
+  S30|worst_G            re-labelled 0.322  not scored 0.076  honest observers' silences about insiders re-labelled 0.091  observers set aside 0.237
+  S75|camo_B             re-labelled 0.247  not scored 0.067  honest observers' silences about insiders re-labelled 0.023  observers set aside 0.156
+  S75|camo_G             re-labelled 0.247  not scored 0.067  honest observers' silences about insiders re-labelled 0.020  observers set aside 0.175
+  S75|truthful           re-labelled 0.198  not scored 0.070  honest observers' silences about insiders re-labelled 0.020  observers set aside 0.060
+  S75|vouch_B            re-labelled 0.210  not scored 0.073  honest observers' silences about insiders re-labelled 0.041  observers set aside 0.088
+  S75|vouch_G            re-labelled 0.209  not scored 0.073  honest observers' silences about insiders re-labelled 0.038  observers set aside 0.094
+  S75|worst_B            re-labelled 0.332  not scored 0.063  honest observers' silences about insiders re-labelled 0.019  observers set aside 0.223
+  S75|worst_G            re-labelled 0.331  not scored 0.063  honest observers' silences about insiders re-labelled 0.018  observers set aside 0.228
+  V06|camo_B             re-labelled 0.262  not scored 0.072  honest observers' silences about insiders re-labelled 0.024  observers set aside 0.158
+  V06|camo_G             re-labelled 0.261  not scored 0.072  honest observers' silences about insiders re-labelled 0.022  observers set aside 0.176
+  V06|truthful           re-labelled 0.216  not scored 0.075  honest observers' silences about insiders re-labelled 0.022  observers set aside 0.047
+  V06|vouch_B            re-labelled 0.231  not scored 0.078  honest observers' silences about insiders re-labelled 0.055  observers set aside 0.078
+  V06|vouch_G            re-labelled 0.231  not scored 0.078  honest observers' silences about insiders re-labelled 0.056  observers set aside 0.082
+  V06|worst_B            re-labelled 0.340  not scored 0.068  honest observers' silences about insiders re-labelled 0.021  observers set aside 0.228
+  V06|worst_G            re-labelled 0.337  not scored 0.068  honest observers' silences about insiders re-labelled 0.020  observers set aside 0.233

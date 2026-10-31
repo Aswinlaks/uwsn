@@ -1,0 +1,50 @@
+{
+ "F_BASE": {
+  "active_droppers": 477,
+  "ever_a_candidate": 462
+ },
+ "F_AF10": {
+  "active_droppers": 236,
+  "ever_a_candidate": 233
+ },
+ "F_AF30": {
+  "active_droppers": 702,
+  "ever_a_candidate": 679
+ },
+ "F_AF40": {
+  "active_droppers": 990,
+  "ever_a_candidate": 947
+ },
+ "F_P25": {
+  "active_droppers": 465,
+  "ever_a_candidate": 464
+ },
+ "F_P50": {
+  "active_droppers": 474,
+  "ever_a_candidate": 465
+ },
+ "F_P100": {
+  "active_droppers": 469,
+  "ever_a_candidate": 35
+ },
+ "F_V015": {
+  "active_droppers": 395,
+  "ever_a_candidate": 384
+ },
+ "F_V06": {
+  "active_droppers": 660,
+  "ever_a_candidate": 613
+ },
+ "F_V12": {
+  "active_droppers": 987,
+  "ever_a_candidate": 921
+ },
+ "F_N70": {
+  "active_droppers": 326,
+  "ever_a_candidate": 319
+ },
+ "F_N140": {
+  "active_droppers": 655,
+  "ever_a_candidate": 629
+ }
+}

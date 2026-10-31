@@ -1,0 +1,95 @@
+{
+ "thresholds": {
+  "v4": 3.286993096498866,
+  "g_CA_n1_k1": 0.972,
+  "g_CA_n2_k1": 0.825,
+  "DONEGA_n1": 1.0,
+  "EAQTE": 0.8562579267531634,
+  "WATCHDOG": 0.8837209302325582
+ },
+ "tie_weights": {
+  "v4": 0.7000000000000011,
+  "g_CA_n1_k1": 0.7000000000000011,
+  "g_CA_n2_k1": 0.45000000000000107,
+  "DONEGA_n1": 0.5521739130434783,
+  "EAQTE": 0.7000000000000011,
+  "WATCHDOG": 0.7000000000000011
+ },
+ "seeds": [
+  1301,
+  1400
+ ],
+ "B": 5000,
+ "bootstrap_seed": 20261101,
+ "lie_seed": 20261102,
+ "configurations": {
+  "F_BASE": [
+   "md",
+   " --attackerFraction=0.2 --dropProbability=0.75"
+  ],
+  "F_AF10": [
+   "md",
+   " --attackerFraction=0.1 --dropProbability=0.75"
+  ],
+  "F_AF30": [
+   "md",
+   " --attackerFraction=0.3 --dropProbability=0.75"
+  ],
+  "F_AF40": [
+   "md",
+   " --attackerFraction=0.4 --dropProbability=0.75"
+  ],
+  "F_P25": [
+   "md",
+   " --attackerFraction=0.2 --dropProbability=0.25"
+  ],
+  "F_P50": [
+   "md",
+   " --attackerFraction=0.2 --dropProbability=0.5"
+  ],
+  "F_P100": [
+   "md",
+   " --attackerFraction=0.2 --dropProbability=1.0"
+  ],
+  "F_V015": [
+   "md",
+   " --attackerFraction=0.2 --dropProbability=0.75 --ns3::McmMobilityModel::VelocityScale=0.15"
+  ],
+  "F_V06": [
+   "md",
+   " --attackerFraction=0.2 --dropProbability=0.75 --ns3::McmMobilityModel::VelocityScale=0.6"
+  ],
+  "F_V12": [
+   "md",
+   " --attackerFraction=0.2 --dropProbability=0.75 --ns3::McmMobilityModel::VelocityScale=1.2"
+  ],
+  "F_N70": [
+   "sc2",
+   " --attackerFraction=0.2 --dropProbability=0.75 --numNodes=70"
+  ],
+  "F_N140": [
+   "sc2",
+   " --attackerFraction=0.2 --dropProbability=0.75 --numNodes=140"
+  ]
+ },
+ "batches": {
+  "1": [
+   "F_BASE",
+   "F_AF10",
+   "F_AF30",
+   "F_AF40"
+  ],
+  "2": [
+   "F_P25",
+   "F_P50",
+   "F_P100",
+   "F_V015"
+  ],
+  "3": [
+   "F_V06",
+   "F_V12",
+   "F_N70",
+   "F_N140"
+  ]
+ }
+}

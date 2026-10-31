@@ -1,0 +1,222 @@
+scenario test evaluator | B 10000 B2 2000
+
+PRIMARY (one-sided, Holm FWER 0.025 over 6 tests)
+  G1|DENSE   superiority (S30)            v2 0.748 vs best g_CA_n2_k1 0.699: delta +0.049 [+0.035, +0.062] p 0.0001 SUPPORTED  (n=50)
+             all AUCs: E_IGwf_CA2 0.748  s_IG_a5 0.748  IGwf_a5 0.764  g_CA_n1_k1 0.693  g_CA_n2_k1 0.699  DONEGA_n1 0.664  R3 0.659  CA-med 0.682
+  G1|NOISE   superiority (S30)            v2 0.716 vs best DONEGA_n1 0.706: delta +0.010 [-0.010, +0.030] p 0.1569 not shown  (n=50)
+             all AUCs: E_IGwf_CA2 0.716  s_IG_a5 0.725  IGwf_a5 0.735  g_CA_n1_k1 0.659  g_CA_n2_k1 0.672  DONEGA_n1 0.706  R3 0.645  CA-med 0.678
+  G1|SPARSE  superiority (S30)            v2 0.816 vs best g_CA_n2_k1 0.782: delta +0.034 [+0.021, +0.046] p 0.0001 SUPPORTED  (n=50)
+             all AUCs: E_IGwf_CA2 0.816  s_IG_a5 0.805  IGwf_a5 0.831  g_CA_n1_k1 0.773  g_CA_n2_k1 0.782  DONEGA_n1 0.634  R3 0.729  CA-med 0.739
+  G2|DENSE   non-inferiority 0.01 (S75)   v2 0.892 vs best DONEGA_n1 0.883: delta +0.009 [-0.005, +0.020] p 0.0053 SUPPORTED  (n=50)
+             all AUCs: E_IGwf_CA2 0.892  s_IG_a5 0.877  IGwf_a5 0.876  g_CA_n1_k1 0.878  g_CA_n2_k1 0.875  DONEGA_n1 0.883  R3 0.705  CA-med 0.716
+  G2|NOISE   non-inferiority 0.01 (S75)   v2 0.828 vs best g_CA_n1_k1 0.826: delta +0.003 [-0.016, +0.017] p 0.1015 not shown  (n=50)
+             all AUCs: E_IGwf_CA2 0.828  s_IG_a5 0.812  IGwf_a5 0.801  g_CA_n1_k1 0.826  g_CA_n2_k1 0.825  DONEGA_n1 0.797  R3 0.649  CA-med 0.664
+  G2|SPARSE  non-inferiority 0.01 (S75)   v2 0.916 vs best DONEGA_n1 0.893: delta +0.022 [+0.009, +0.030] p 0.0001 SUPPORTED  (n=50)
+             all AUCs: E_IGwf_CA2 0.916  s_IG_a5 0.908  IGwf_a5 0.912  g_CA_n1_k1 0.893  g_CA_n2_k1 0.880  DONEGA_n1 0.893  R3 0.678  CA-med 0.678
+
+SECONDARY
+  DENSE|S30|vs|CA-med            delta +0.066 [+0.040, +0.099]
+  DENSE|S30|vs|DONEGA_n1         delta +0.084 [+0.063, +0.105]
+  DENSE|S30|vs|IGwf_a5           delta -0.016 [-0.022, -0.011]
+  DENSE|S30|vs|R3                delta +0.089 [+0.064, +0.119]
+  DENSE|S30|vs|g_CA_n1_k1        delta +0.055 [+0.042, +0.069]
+  DENSE|S30|vs|g_CA_n2_k1        delta +0.049 [+0.036, +0.063]
+  DENSE|S30|vs|s_IG_a5           delta +0.000 [-0.007, +0.007]
+  DENSE|S75|superiority          delta +0.009 p(unadj) 0.1243
+  DENSE|S75|vs|CA-med            delta +0.176 [+0.136, +0.216]
+  DENSE|S75|vs|DONEGA_n1         delta +0.009 [-0.006, +0.023]
+  DENSE|S75|vs|IGwf_a5           delta +0.016 [+0.011, +0.023]
+  DENSE|S75|vs|R3                delta +0.187 [+0.148, +0.226]
+  DENSE|S75|vs|g_CA_n1_k1        delta +0.014 [+0.000, +0.026]
+  DENSE|S75|vs|g_CA_n2_k1        delta +0.017 [+0.004, +0.030]
+  DENSE|S75|vs|s_IG_a5           delta +0.015 [+0.009, +0.022]
+  NOISE|S30|vs|CA-med            delta +0.038 [+0.007, +0.072]
+  NOISE|S30|vs|DONEGA_n1         delta +0.010 [-0.010, +0.030]
+  NOISE|S30|vs|IGwf_a5           delta -0.019 [-0.029, -0.010]
+  NOISE|S30|vs|R3                delta +0.071 [+0.039, +0.103]
+  NOISE|S30|vs|g_CA_n1_k1        delta +0.057 [+0.039, +0.077]
+  NOISE|S30|vs|g_CA_n2_k1        delta +0.045 [+0.028, +0.062]
+  NOISE|S30|vs|s_IG_a5           delta -0.009 [-0.019, +0.001]
+  NOISE|S75|superiority          delta +0.003 p(unadj) 0.4858
+  NOISE|S75|vs|CA-med            delta +0.164 [+0.125, +0.206]
+  NOISE|S75|vs|DONEGA_n1         delta +0.031 [+0.016, +0.046]
+  NOISE|S75|vs|IGwf_a5           delta +0.027 [+0.021, +0.033]
+  NOISE|S75|vs|R3                delta +0.179 [+0.141, +0.219]
+  NOISE|S75|vs|g_CA_n1_k1        delta +0.003 [-0.013, +0.019]
+  NOISE|S75|vs|g_CA_n2_k1        delta +0.003 [-0.014, +0.021]
+  NOISE|S75|vs|s_IG_a5           delta +0.016 [+0.011, +0.022]
+  SPARSE|S30|vs|CA-med           delta +0.077 [+0.041, +0.119]
+  SPARSE|S30|vs|DONEGA_n1        delta +0.182 [+0.145, +0.219]
+  SPARSE|S30|vs|IGwf_a5          delta -0.015 [-0.023, -0.005]
+  SPARSE|S30|vs|R3               delta +0.087 [+0.049, +0.130]
+  SPARSE|S30|vs|g_CA_n1_k1       delta +0.043 [+0.029, +0.057]
+  SPARSE|S30|vs|g_CA_n2_k1       delta +0.034 [+0.022, +0.045]
+  SPARSE|S30|vs|s_IG_a5          delta +0.011 [+0.001, +0.023]
+  SPARSE|S75|superiority         delta +0.022 p(unadj) 0.0002
+  SPARSE|S75|vs|CA-med           delta +0.238 [+0.187, +0.294]
+  SPARSE|S75|vs|DONEGA_n1        delta +0.022 [+0.009, +0.038]
+  SPARSE|S75|vs|IGwf_a5          delta +0.004 [+0.000, +0.008]
+  SPARSE|S75|vs|R3               delta +0.237 [+0.185, +0.293]
+  SPARSE|S75|vs|g_CA_n1_k1       delta +0.023 [+0.011, +0.036]
+  SPARSE|S75|vs|g_CA_n2_k1       delta +0.036 [+0.019, +0.053]
+  SPARSE|S75|vs|s_IG_a5          delta +0.007 [+0.002, +0.013]
+
+LYING (worse placement per method)
+  DENSE|S30|camo     v2 0.662 best comp 0.627 delta +0.035 [+0.021, +0.049]  E_IGwf_CA2:0.662 s_IG_a5:0.656 g_CA_n1_k1:0.621 g_CA_n2_k1:0.627 DONEGA_n1:0.595
+  DENSE|S30|worst    v2 0.610 best comp 0.577 delta +0.032 [+0.019, +0.046]  E_IGwf_CA2:0.610 s_IG_a5:0.611 g_CA_n1_k1:0.563 g_CA_n2_k1:0.577 DONEGA_n1:0.499
+  DENSE|S75|camo     v2 0.857 best comp 0.858 delta -0.001 [-0.019, +0.012]  E_IGwf_CA2:0.857 s_IG_a5:0.832 g_CA_n1_k1:0.852 g_CA_n2_k1:0.849 DONEGA_n1:0.858
+  DENSE|S75|worst    v2 0.817 best comp 0.810 delta +0.006 [-0.011, +0.022]  E_IGwf_CA2:0.817 s_IG_a5:0.794 g_CA_n1_k1:0.805 g_CA_n2_k1:0.810 DONEGA_n1:0.774
+  NOISE|S30|camo     v2 0.613 best comp 0.598 delta +0.015 [-0.010, +0.038]  E_IGwf_CA2:0.613 s_IG_a5:0.621 g_CA_n1_k1:0.566 g_CA_n2_k1:0.580 DONEGA_n1:0.598
+  NOISE|S30|worst    v2 0.558 best comp 0.525 delta +0.033 [+0.003, +0.050]  E_IGwf_CA2:0.558 s_IG_a5:0.578 g_CA_n1_k1:0.506 g_CA_n2_k1:0.525 DONEGA_n1:0.524
+  NOISE|S75|camo     v2 0.778 best comp 0.795 delta -0.017 [-0.039, -0.001]  E_IGwf_CA2:0.778 s_IG_a5:0.753 g_CA_n1_k1:0.795 g_CA_n2_k1:0.795 DONEGA_n1:0.769
+  NOISE|S75|worst    v2 0.733 best comp 0.754 delta -0.021 [-0.045, +0.001]  E_IGwf_CA2:0.733 s_IG_a5:0.711 g_CA_n1_k1:0.743 g_CA_n2_k1:0.754 DONEGA_n1:0.632
+  SPARSE|S30|camo    v2 0.753 best comp 0.734 delta +0.019 [+0.005, +0.032]  E_IGwf_CA2:0.753 s_IG_a5:0.734 g_CA_n1_k1:0.724 g_CA_n2_k1:0.734 DONEGA_n1:0.584
+  SPARSE|S30|worst   v2 0.674 best comp 0.658 delta +0.016 [+0.002, +0.031]  E_IGwf_CA2:0.674 s_IG_a5:0.655 g_CA_n1_k1:0.645 g_CA_n2_k1:0.658 DONEGA_n1:0.431
+  SPARSE|S75|camo    v2 0.897 best comp 0.880 delta +0.017 [+0.004, +0.029]  E_IGwf_CA2:0.897 s_IG_a5:0.882 g_CA_n1_k1:0.877 g_CA_n2_k1:0.865 DONEGA_n1:0.880
+  SPARSE|S75|worst   v2 0.835 best comp 0.819 delta +0.016 [-0.010, +0.038]  E_IGwf_CA2:0.835 s_IG_a5:0.817 g_CA_n1_k1:0.806 g_CA_n2_k1:0.797 DONEGA_n1:0.819
+
+DETECTION / FALSE ALARMS (E1 = frozen transfer thresholds; comm = re-set on 20 clean commissioning networks)
+  DENSE|CL03|CA-med|E1               clean FA 76/1588 = 0.048
+  DENSE|CL03|CA-med|comm             clean FA 79/1588 = 0.050
+  DENSE|CL03|DONEGA_n1|E1            clean FA 0/1795 = 0.000
+  DENSE|CL03|DONEGA_n1|comm          clean FA 0/1795 = 0.000
+  DENSE|CL03|E_IGwf_CA2|E1           clean FA 145/1793 = 0.081
+  DENSE|CL03|E_IGwf_CA2|comm         clean FA 75/1793 = 0.042
+  DENSE|CL03|IGwf_a5|E1              clean FA 183/1788 = 0.102
+  DENSE|CL03|IGwf_a5|comm            clean FA 77/1788 = 0.043
+  DENSE|CL03|R3|E1                   clean FA 148/1588 = 0.093
+  DENSE|CL03|R3|comm                 clean FA 56/1588 = 0.035
+  DENSE|CL03|g_CA_n1_k1|E1           clean FA 22/1796 = 0.012
+  DENSE|CL03|g_CA_n1_k1|comm         clean FA 109/1796 = 0.061
+  DENSE|CL03|g_CA_n2_k1|E1           clean FA 39/1777 = 0.022
+  DENSE|CL03|g_CA_n2_k1|comm         clean FA 96/1777 = 0.054
+  DENSE|CL03|s_IG_a5|E1              clean FA 119/1788 = 0.067
+  DENSE|CL03|s_IG_a5|comm            clean FA 86/1788 = 0.048
+  DENSE|S30|CA-med|E1                detected 28/328 = 0.085  honest FA 63/1301 = 0.048
+  DENSE|S30|CA-med|comm              detected 30/328 = 0.091  honest FA 66/1301 = 0.051
+  DENSE|S30|DONEGA_n1|E1             detected 0/328 = 0.000  honest FA 0/1479 = 0.000
+  DENSE|S30|DONEGA_n1|comm           detected 0/328 = 0.000  honest FA 0/1479 = 0.000
+  DENSE|S30|E_IGwf_CA2|E1            detected 85/328 = 0.259  honest FA 121/1479 = 0.082
+  DENSE|S30|E_IGwf_CA2|comm          detected 47/328 = 0.143  honest FA 70/1479 = 0.047
+  DENSE|S30|IGwf_a5|E1               detected 105/328 = 0.320  honest FA 159/1477 = 0.108
+  DENSE|S30|IGwf_a5|comm             detected 49/328 = 0.149  honest FA 59/1477 = 0.040
+  DENSE|S30|R3|E1                    detected 57/328 = 0.174  honest FA 123/1301 = 0.095
+  DENSE|S30|R3|comm                  detected 22/328 = 0.067  honest FA 36/1301 = 0.028
+  DENSE|S30|g_CA_n1_k1|E1            detected 3/328 = 0.009  honest FA 23/1480 = 0.016
+  DENSE|S30|g_CA_n1_k1|comm          detected 23/328 = 0.070  honest FA 92/1480 = 0.062
+  DENSE|S30|g_CA_n2_k1|E1            detected 7/328 = 0.021  honest FA 35/1461 = 0.024
+  DENSE|S30|g_CA_n2_k1|comm          detected 22/328 = 0.067  honest FA 78/1461 = 0.053
+  DENSE|S30|s_IG_a5|E1               detected 75/328 = 0.229  honest FA 96/1477 = 0.065
+  DENSE|S30|s_IG_a5|comm             detected 56/328 = 0.171  honest FA 70/1477 = 0.047
+  DENSE|S75|CA-med|E1                detected 164/332 = 0.494  honest FA 61/1299 = 0.047
+  DENSE|S75|CA-med|comm              detected 165/332 = 0.497  honest FA 64/1299 = 0.049
+  DENSE|S75|DONEGA_n1|E1             detected 0/332 = 0.000  honest FA 0/1473 = 0.000
+  DENSE|S75|DONEGA_n1|comm           detected 0/332 = 0.000  honest FA 0/1473 = 0.000
+  DENSE|S75|E_IGwf_CA2|E1            detected 231/332 = 0.696  honest FA 122/1473 = 0.083
+  DENSE|S75|E_IGwf_CA2|comm          detected 191/332 = 0.575  honest FA 58/1473 = 0.039
+  DENSE|S75|IGwf_a5|E1               detected 229/332 = 0.690  honest FA 130/1469 = 0.088
+  DENSE|S75|IGwf_a5|comm             detected 158/332 = 0.476  honest FA 51/1469 = 0.035
+  DENSE|S75|R3|E1                    detected 170/332 = 0.512  honest FA 112/1299 = 0.086
+  DENSE|S75|R3|comm                  detected 114/332 = 0.343  honest FA 41/1299 = 0.032
+  DENSE|S75|g_CA_n1_k1|E1            detected 17/332 = 0.051  honest FA 30/1473 = 0.020
+  DENSE|S75|g_CA_n1_k1|comm          detected 166/332 = 0.500  honest FA 90/1473 = 0.061
+  DENSE|S75|g_CA_n2_k1|E1            detected 50/332 = 0.151  honest FA 37/1455 = 0.025
+  DENSE|S75|g_CA_n2_k1|comm          detected 153/332 = 0.461  honest FA 78/1455 = 0.054
+  DENSE|S75|s_IG_a5|E1               detected 191/332 = 0.575  honest FA 90/1469 = 0.061
+  DENSE|S75|s_IG_a5|comm             detected 171/332 = 0.515  honest FA 61/1469 = 0.042
+  NOISE|CL03|CA-med|E1               clean FA 76/1106 = 0.069
+  NOISE|CL03|CA-med|comm             clean FA 63/1106 = 0.057
+  NOISE|CL03|DONEGA_n1|E1            clean FA 0/1346 = 0.000
+  NOISE|CL03|DONEGA_n1|comm          clean FA 0/1346 = 0.000
+  NOISE|CL03|E_IGwf_CA2|E1           clean FA 182/1345 = 0.135
+  NOISE|CL03|E_IGwf_CA2|comm         clean FA 80/1345 = 0.059
+  NOISE|CL03|IGwf_a5|E1              clean FA 197/1344 = 0.147
+  NOISE|CL03|IGwf_a5|comm            clean FA 74/1344 = 0.055
+  NOISE|CL03|R3|E1                   clean FA 138/1106 = 0.125
+  NOISE|CL03|R3|comm                 clean FA 75/1106 = 0.068
+  NOISE|CL03|g_CA_n1_k1|E1           clean FA 59/1348 = 0.044
+  NOISE|CL03|g_CA_n1_k1|comm         clean FA 85/1348 = 0.063
+  NOISE|CL03|g_CA_n2_k1|E1           clean FA 72/1323 = 0.054
+  NOISE|CL03|g_CA_n2_k1|comm         clean FA 63/1323 = 0.048
+  NOISE|CL03|s_IG_a5|E1              clean FA 128/1344 = 0.095
+  NOISE|CL03|s_IG_a5|comm            clean FA 66/1344 = 0.049
+  NOISE|S30|CA-med|E1                detected 30/266 = 0.113  honest FA 51/871 = 0.059
+  NOISE|S30|CA-med|comm              detected 27/266 = 0.102  honest FA 43/871 = 0.049
+  NOISE|S30|DONEGA_n1|E1             detected 0/266 = 0.000  honest FA 0/1070 = 0.000
+  NOISE|S30|DONEGA_n1|comm           detected 0/266 = 0.000  honest FA 0/1070 = 0.000
+  NOISE|S30|E_IGwf_CA2|E1            detected 75/266 = 0.282  honest FA 134/1069 = 0.125
+  NOISE|S30|E_IGwf_CA2|comm          detected 38/266 = 0.143  honest FA 65/1069 = 0.061
+  NOISE|S30|IGwf_a5|E1               detected 90/266 = 0.338  honest FA 158/1069 = 0.148
+  NOISE|S30|IGwf_a5|comm             detected 31/266 = 0.117  honest FA 61/1069 = 0.057
+  NOISE|S30|R3|E1                    detected 45/266 = 0.169  honest FA 99/871 = 0.114
+  NOISE|S30|R3|comm                  detected 26/266 = 0.098  honest FA 52/871 = 0.060
+  NOISE|S30|g_CA_n1_k1|E1            detected 4/266 = 0.015  honest FA 41/1071 = 0.038
+  NOISE|S30|g_CA_n1_k1|comm          detected 10/266 = 0.038  honest FA 58/1071 = 0.054
+  NOISE|S30|g_CA_n2_k1|E1            detected 12/266 = 0.045  honest FA 51/1049 = 0.049
+  NOISE|S30|g_CA_n2_k1|comm          detected 11/266 = 0.041  honest FA 44/1049 = 0.042
+  NOISE|S30|s_IG_a5|E1               detected 58/266 = 0.218  honest FA 108/1069 = 0.101
+  NOISE|S30|s_IG_a5|comm             detected 35/266 = 0.132  honest FA 61/1069 = 0.057
+  NOISE|S75|CA-med|E1                detected 146/277 = 0.527  honest FA 53/857 = 0.062
+  NOISE|S75|CA-med|comm              detected 138/277 = 0.498  honest FA 48/857 = 0.056
+  NOISE|S75|DONEGA_n1|E1             detected 0/277 = 0.000  honest FA 0/1062 = 0.000
+  NOISE|S75|DONEGA_n1|comm           detected 0/277 = 0.000  honest FA 0/1062 = 0.000
+  NOISE|S75|E_IGwf_CA2|E1            detected 182/277 = 0.657  honest FA 138/1061 = 0.130
+  NOISE|S75|E_IGwf_CA2|comm          detected 132/277 = 0.477  honest FA 68/1061 = 0.064
+  NOISE|S75|IGwf_a5|E1               detected 172/277 = 0.621  honest FA 154/1060 = 0.145
+  NOISE|S75|IGwf_a5|comm             detected 110/277 = 0.397  honest FA 62/1060 = 0.058
+  NOISE|S75|R3|E1                    detected 148/277 = 0.534  honest FA 95/857 = 0.111
+  NOISE|S75|R3|comm                  detected 99/277 = 0.357  honest FA 49/857 = 0.057
+  NOISE|S75|g_CA_n1_k1|E1            detected 23/277 = 0.083  honest FA 40/1062 = 0.038
+  NOISE|S75|g_CA_n1_k1|comm          detected 44/277 = 0.159  honest FA 51/1062 = 0.048
+  NOISE|S75|g_CA_n2_k1|E1            detected 51/277 = 0.184  honest FA 51/1041 = 0.049
+  NOISE|S75|g_CA_n2_k1|comm          detected 46/277 = 0.166  honest FA 42/1041 = 0.040
+  NOISE|S75|s_IG_a5|E1               detected 153/277 = 0.552  honest FA 100/1060 = 0.094
+  NOISE|S75|s_IG_a5|comm             detected 118/277 = 0.426  honest FA 66/1060 = 0.062
+  SPARSE|CL03|CA-med|E1              clean FA 19/691 = 0.027
+  SPARSE|CL03|CA-med|comm            clean FA 40/691 = 0.058
+  SPARSE|CL03|DONEGA_n1|E1           clean FA 0/835 = 0.000
+  SPARSE|CL03|DONEGA_n1|comm         clean FA 69/835 = 0.083
+  SPARSE|CL03|E_IGwf_CA2|E1          clean FA 27/834 = 0.032
+  SPARSE|CL03|E_IGwf_CA2|comm        clean FA 54/834 = 0.065
+  SPARSE|CL03|IGwf_a5|E1             clean FA 34/833 = 0.041
+  SPARSE|CL03|IGwf_a5|comm           clean FA 35/833 = 0.042
+  SPARSE|CL03|R3|E1                  clean FA 26/691 = 0.038
+  SPARSE|CL03|R3|comm                clean FA 28/691 = 0.041
+  SPARSE|CL03|g_CA_n1_k1|E1          clean FA 19/835 = 0.023
+  SPARSE|CL03|g_CA_n1_k1|comm        clean FA 62/835 = 0.074
+  SPARSE|CL03|g_CA_n2_k1|E1          clean FA 22/828 = 0.027
+  SPARSE|CL03|g_CA_n2_k1|comm        clean FA 60/828 = 0.072
+  SPARSE|CL03|s_IG_a5|E1             clean FA 24/833 = 0.029
+  SPARSE|CL03|s_IG_a5|comm           clean FA 37/833 = 0.044
+  SPARSE|S30|CA-med|E1               detected 10/176 = 0.057  honest FA 17/543 = 0.031
+  SPARSE|S30|CA-med|comm             detected 21/176 = 0.119  honest FA 36/543 = 0.066
+  SPARSE|S30|DONEGA_n1|E1            detected 0/176 = 0.000  honest FA 0/663 = 0.000
+  SPARSE|S30|DONEGA_n1|comm          detected 37/176 = 0.210  honest FA 66/663 = 0.100
+  SPARSE|S30|E_IGwf_CA2|E1           detected 21/176 = 0.119  honest FA 24/663 = 0.036
+  SPARSE|S30|E_IGwf_CA2|comm         detected 36/176 = 0.205  honest FA 42/663 = 0.063
+  SPARSE|S30|IGwf_a5|E1              detected 27/176 = 0.153  honest FA 31/662 = 0.047
+  SPARSE|S30|IGwf_a5|comm            detected 31/176 = 0.176  honest FA 32/662 = 0.048
+  SPARSE|S30|R3|E1                   detected 18/176 = 0.102  honest FA 18/543 = 0.033
+  SPARSE|S30|R3|comm                 detected 20/176 = 0.114  honest FA 23/543 = 0.042
+  SPARSE|S30|g_CA_n1_k1|E1           detected 3/176 = 0.017  honest FA 16/664 = 0.024
+  SPARSE|S30|g_CA_n1_k1|comm         detected 25/176 = 0.142  honest FA 65/664 = 0.098
+  SPARSE|S30|g_CA_n2_k1|E1           detected 5/176 = 0.028  honest FA 16/656 = 0.024
+  SPARSE|S30|g_CA_n2_k1|comm         detected 25/176 = 0.142  honest FA 61/656 = 0.093
+  SPARSE|S30|s_IG_a5|E1              detected 18/176 = 0.102  honest FA 23/662 = 0.035
+  SPARSE|S30|s_IG_a5|comm            detected 24/176 = 0.136  honest FA 32/662 = 0.048
+  SPARSE|S75|CA-med|E1               detected 77/181 = 0.425  honest FA 17/531 = 0.032
+  SPARSE|S75|CA-med|comm             detected 108/181 = 0.597  honest FA 30/531 = 0.056
+  SPARSE|S75|DONEGA_n1|E1            detected 0/181 = 0.000  honest FA 0/651 = 0.000
+  SPARSE|S75|DONEGA_n1|comm          detected 161/181 = 0.890  honest FA 51/651 = 0.078
+  SPARSE|S75|E_IGwf_CA2|E1           detected 124/181 = 0.685  honest FA 19/652 = 0.029
+  SPARSE|S75|E_IGwf_CA2|comm         detected 152/181 = 0.840  honest FA 36/652 = 0.055
+  SPARSE|S75|IGwf_a5|E1              detected 127/181 = 0.702  honest FA 28/650 = 0.043
+  SPARSE|S75|IGwf_a5|comm            detected 133/181 = 0.735  honest FA 29/650 = 0.045
+  SPARSE|S75|R3|E1                   detected 68/181 = 0.376  honest FA 17/531 = 0.032
+  SPARSE|S75|R3|comm                 detected 76/181 = 0.420  honest FA 19/531 = 0.036
+  SPARSE|S75|g_CA_n1_k1|E1           detected 14/181 = 0.077  honest FA 15/653 = 0.023
+  SPARSE|S75|g_CA_n1_k1|comm         detected 157/181 = 0.867  honest FA 51/653 = 0.078
+  SPARSE|S75|g_CA_n2_k1|E1           detected 25/181 = 0.138  honest FA 15/647 = 0.023
+  SPARSE|S75|g_CA_n2_k1|comm         detected 153/181 = 0.845  honest FA 49/647 = 0.076
+  SPARSE|S75|s_IG_a5|E1              detected 110/181 = 0.608  honest FA 19/650 = 0.029
+  SPARSE|S75|s_IG_a5|comm            detected 122/181 = 0.674  honest FA 26/650 = 0.040

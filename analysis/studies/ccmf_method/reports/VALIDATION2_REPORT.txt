@@ -1,0 +1,145 @@
+CCMF v2 validation evaluator
+networks: {'CL03': 50, 'CL06': 50, 'S75': 100, 'S30': 100, 'ENV': 100, 'V06': 100, 'AF30': 100}
+B 10000 B2 2000
+
+PRIMARY (one-sided, Holm FWER 0.025 over 8 tests)
+  H1|ENV   v2 0.704 vs best competitor (g_CA_n2_k1 0.674): delta +0.030 [+0.020, +0.040]  p 0.0001  SUPPORTED
+  H1|S30   v2 0.780 vs best competitor (g_CA_n2_k1 0.740): delta +0.040 [+0.032, +0.049]  p 0.0001  SUPPORTED
+  H2|AF30  v2 0.920 vs best competitor (DONEGA_n1 0.915): delta +0.005 [-0.001, +0.011] (non-inferiority, margin 0.01)  p 0.0001  SUPPORTED
+  H2|S75   v2 0.920 vs best competitor (DONEGA_n1 0.910): delta +0.010 [+0.003, +0.017] (non-inferiority, margin 0.01)  p 0.0001  SUPPORTED
+  H2|V06   v2 0.897 vs best competitor (DONEGA_n1 0.880): delta +0.017 [+0.010, +0.022] (non-inferiority, margin 0.01)  p 0.0001  SUPPORTED
+  H3|AF30  v2 0.920 vs v1: delta +0.009 [+0.007, +0.011]  p 0.0001  SUPPORTED
+  H3|S75   v2 0.920 vs v1: delta +0.011 [+0.008, +0.014]  p 0.0001  SUPPORTED
+  H3|V06   v2 0.897 vs v1: delta +0.016 [+0.012, +0.021]  p 0.0001  SUPPORTED
+
+  competitor AUCs per condition:
+    H1|ENV   g_CA_n1_k1 0.668  g_CA_n2_k1 0.674  DONEGA_n1 0.630  | v1 0.701
+    H1|S30   g_CA_n1_k1 0.730  g_CA_n2_k1 0.740  DONEGA_n1 0.650  | v1 0.772
+    H2|AF30  g_CA_n1_k1 0.905  g_CA_n2_k1 0.905  DONEGA_n1 0.915  | v1 0.911
+    H2|S75   g_CA_n1_k1 0.902  g_CA_n2_k1 0.902  DONEGA_n1 0.910  | v1 0.909
+    H2|V06   g_CA_n1_k1 0.879  g_CA_n2_k1 0.873  DONEGA_n1 0.880  | v1 0.880
+    H3|AF30  g_CA_n1_k1 0.905  g_CA_n2_k1 0.905  DONEGA_n1 0.915  | v1 0.911
+    H3|S75   g_CA_n1_k1 0.902  g_CA_n2_k1 0.902  DONEGA_n1 0.910  | v1 0.909
+    H3|V06   g_CA_n1_k1 0.879  g_CA_n2_k1 0.873  DONEGA_n1 0.880  | v1 0.880
+
+SECONDARY
+  AF30|superiority_vs_best         delta +0.005 [-0.001, +0.011] p(unadj) 0.0608
+  AF30|vs|CA-med                   v2 0.920 ref 0.730 delta +0.190 [+0.159, +0.222]
+  AF30|vs|DONEGA_n1                v2 0.920 ref 0.915 delta +0.005 [-0.001, +0.011]
+  AF30|vs|IGwf_a5                  v2 0.920 ref 0.913 delta +0.008 [+0.005, +0.010]
+  AF30|vs|R3                       v2 0.920 ref 0.722 delta +0.199 [+0.170, +0.229]
+  AF30|vs|g_CA_n1_k1               v2 0.920 ref 0.905 delta +0.015 [+0.008, +0.023]
+  AF30|vs|g_CA_n2_k1               v2 0.920 ref 0.905 delta +0.016 [+0.007, +0.026]
+  AF30|vs|s_IG_a5                  v2 0.920 ref 0.911 delta +0.009 [+0.007, +0.011]
+  ENV|vs|CA-med                    v2 0.704 ref 0.648 delta +0.056 [+0.029, +0.083]
+  ENV|vs|DONEGA_n1                 v2 0.704 ref 0.630 delta +0.074 [+0.055, +0.095]
+  ENV|vs|IGwf_a5                   v2 0.704 ref 0.715 delta -0.011 [-0.018, -0.003]
+  ENV|vs|R3                        v2 0.704 ref 0.634 delta +0.071 [+0.044, +0.098]
+  ENV|vs|g_CA_n1_k1                v2 0.704 ref 0.668 delta +0.037 [+0.028, +0.046]
+  ENV|vs|g_CA_n2_k1                v2 0.704 ref 0.674 delta +0.030 [+0.020, +0.040]
+  ENV|vs|s_IG_a5                   v2 0.704 ref 0.701 delta +0.003 [-0.007, +0.014]
+  S30|vs|CA-med                    v2 0.780 ref 0.695 delta +0.085 [+0.062, +0.107]
+  S30|vs|DONEGA_n1                 v2 0.780 ref 0.650 delta +0.130 [+0.109, +0.152]
+  S30|vs|IGwf_a5                   v2 0.780 ref 0.794 delta -0.014 [-0.020, -0.007]
+  S30|vs|R3                        v2 0.780 ref 0.669 delta +0.111 [+0.089, +0.133]
+  S30|vs|g_CA_n1_k1                v2 0.780 ref 0.730 delta +0.050 [+0.042, +0.059]
+  S30|vs|g_CA_n2_k1                v2 0.780 ref 0.740 delta +0.040 [+0.031, +0.049]
+  S30|vs|s_IG_a5                   v2 0.780 ref 0.772 delta +0.008 [+0.001, +0.016]
+  S75|superiority_vs_best          delta +0.010 [+0.003, +0.017] p(unadj) 0.0033
+  S75|vs|CA-med                    v2 0.920 ref 0.719 delta +0.201 [+0.167, +0.238]
+  S75|vs|DONEGA_n1                 v2 0.920 ref 0.910 delta +0.010 [+0.003, +0.017]
+  S75|vs|IGwf_a5                   v2 0.920 ref 0.911 delta +0.009 [+0.006, +0.011]
+  S75|vs|R3                        v2 0.920 ref 0.708 delta +0.212 [+0.179, +0.247]
+  S75|vs|g_CA_n1_k1                v2 0.920 ref 0.902 delta +0.018 [+0.011, +0.025]
+  S75|vs|g_CA_n2_k1                v2 0.920 ref 0.902 delta +0.018 [+0.009, +0.028]
+  S75|vs|s_IG_a5                   v2 0.920 ref 0.909 delta +0.011 [+0.008, +0.014]
+  V06|superiority_vs_best          delta +0.017 [+0.010, +0.022] p(unadj) 0.0001
+  V06|vs|CA-med                    v2 0.897 ref 0.673 delta +0.224 [+0.195, +0.256]
+  V06|vs|DONEGA_n1                 v2 0.897 ref 0.880 delta +0.017 [+0.010, +0.025]
+  V06|vs|IGwf_a5                   v2 0.897 ref 0.881 delta +0.015 [+0.011, +0.019]
+  V06|vs|R3                        v2 0.897 ref 0.665 delta +0.231 [+0.203, +0.263]
+  V06|vs|g_CA_n1_k1                v2 0.897 ref 0.879 delta +0.018 [+0.012, +0.024]
+  V06|vs|g_CA_n2_k1                v2 0.897 ref 0.873 delta +0.023 [+0.015, +0.033]
+  V06|vs|s_IG_a5                   v2 0.897 ref 0.880 delta +0.016 [+0.012, +0.021]
+
+LYING (each method's worse placement; best competitor = max of the three adapted methods)
+  AF30|camo|vs_best_comp   v2 0.875 ref 0.891 delta -0.016 [-0.026, -0.006]  E_IGwf_CA2:0.875 s_IG_a5:0.855 g_CA_n1_k1:0.873 g_CA_n2_k1:0.872 DONEGA_n1:0.891
+  AF30|camo|vs_v1          v2 0.875 ref 0.855 delta +0.020 [+0.016, +0.024]  E_IGwf_CA2:0.875 s_IG_a5:0.855 g_CA_n1_k1:0.873 g_CA_n2_k1:0.872 DONEGA_n1:0.891
+  AF30|worst|vs_best_comp  v2 0.732 ref 0.755 delta -0.023 [-0.043, -0.003]  E_IGwf_CA2:0.732 s_IG_a5:0.714 g_CA_n1_k1:0.719 g_CA_n2_k1:0.723 DONEGA_n1:0.755
+  AF30|worst|vs_v1         v2 0.732 ref 0.714 delta +0.019 [+0.013, +0.024]  E_IGwf_CA2:0.732 s_IG_a5:0.714 g_CA_n1_k1:0.719 g_CA_n2_k1:0.723 DONEGA_n1:0.755
+  ENV|camo|vs_best_comp    v2 0.618 ref 0.605 delta +0.013 [+0.002, +0.024]  E_IGwf_CA2:0.618 s_IG_a5:0.608 g_CA_n1_k1:0.598 g_CA_n2_k1:0.605 DONEGA_n1:0.567
+  ENV|camo|vs_v1           v2 0.618 ref 0.608 delta +0.010 [+0.001, +0.020]  E_IGwf_CA2:0.618 s_IG_a5:0.608 g_CA_n1_k1:0.598 g_CA_n2_k1:0.605 DONEGA_n1:0.567
+  ENV|worst|vs_best_comp   v2 0.556 ref 0.542 delta +0.014 [+0.003, +0.025]  E_IGwf_CA2:0.556 s_IG_a5:0.552 g_CA_n1_k1:0.530 g_CA_n2_k1:0.542 DONEGA_n1:0.427
+  ENV|worst|vs_v1          v2 0.556 ref 0.552 delta +0.004 [-0.005, +0.013]  E_IGwf_CA2:0.556 s_IG_a5:0.552 g_CA_n1_k1:0.530 g_CA_n2_k1:0.542 DONEGA_n1:0.427
+  S30|camo|vs_best_comp    v2 0.704 ref 0.676 delta +0.028 [+0.018, +0.038]  E_IGwf_CA2:0.704 s_IG_a5:0.686 g_CA_n1_k1:0.666 g_CA_n2_k1:0.676 DONEGA_n1:0.587
+  S30|camo|vs_v1           v2 0.704 ref 0.686 delta +0.019 [+0.012, +0.026]  E_IGwf_CA2:0.704 s_IG_a5:0.686 g_CA_n1_k1:0.666 g_CA_n2_k1:0.676 DONEGA_n1:0.587
+  S30|worst|vs_best_comp   v2 0.639 ref 0.610 delta +0.029 [+0.019, +0.039]  E_IGwf_CA2:0.639 s_IG_a5:0.628 g_CA_n1_k1:0.597 g_CA_n2_k1:0.610 DONEGA_n1:0.475
+  S30|worst|vs_v1          v2 0.639 ref 0.628 delta +0.012 [+0.004, +0.019]  E_IGwf_CA2:0.639 s_IG_a5:0.628 g_CA_n1_k1:0.597 g_CA_n2_k1:0.610 DONEGA_n1:0.475
+  S75|camo|vs_best_comp    v2 0.892 ref 0.893 delta -0.001 [-0.011, +0.009]  E_IGwf_CA2:0.892 s_IG_a5:0.873 g_CA_n1_k1:0.881 g_CA_n2_k1:0.881 DONEGA_n1:0.893
+  S75|camo|vs_v1           v2 0.892 ref 0.873 delta +0.019 [+0.015, +0.023]  E_IGwf_CA2:0.892 s_IG_a5:0.873 g_CA_n1_k1:0.881 g_CA_n2_k1:0.881 DONEGA_n1:0.893
+  S75|worst|vs_best_comp   v2 0.836 ref 0.824 delta +0.012 [-0.002, +0.019]  E_IGwf_CA2:0.836 s_IG_a5:0.815 g_CA_n1_k1:0.821 g_CA_n2_k1:0.823 DONEGA_n1:0.824
+  S75|worst|vs_v1          v2 0.836 ref 0.815 delta +0.021 [+0.016, +0.027]  E_IGwf_CA2:0.836 s_IG_a5:0.815 g_CA_n1_k1:0.821 g_CA_n2_k1:0.823 DONEGA_n1:0.824
+  V06|camo|vs_best_comp    v2 0.864 ref 0.857 delta +0.007 [-0.002, +0.012]  E_IGwf_CA2:0.864 s_IG_a5:0.837 g_CA_n1_k1:0.856 g_CA_n2_k1:0.852 DONEGA_n1:0.857
+  V06|camo|vs_v1           v2 0.864 ref 0.837 delta +0.027 [+0.022, +0.032]  E_IGwf_CA2:0.864 s_IG_a5:0.837 g_CA_n1_k1:0.856 g_CA_n2_k1:0.852 DONEGA_n1:0.857
+  V06|worst|vs_best_comp   v2 0.814 ref 0.804 delta +0.011 [+0.001, +0.017]  E_IGwf_CA2:0.814 s_IG_a5:0.788 g_CA_n1_k1:0.802 g_CA_n2_k1:0.804 DONEGA_n1:0.788
+  V06|worst|vs_v1          v2 0.814 ref 0.788 delta +0.027 [+0.022, +0.032]  E_IGwf_CA2:0.814 s_IG_a5:0.788 g_CA_n1_k1:0.802 g_CA_n2_k1:0.804 DONEGA_n1:0.788
+
+DETECTION at frozen thresholds (truthful)
+  AF30|CA-med            338/733 = 0.461  honest FA 37/1478 = 0.025
+  AF30|DONEGA_n1         0/733 = 0.000  honest FA 0/1703 = 0.000
+  AF30|E_IGwf_CA2        500/733 = 0.682  honest FA 54/1704 = 0.032
+  AF30|IGwf_a5           510/733 = 0.696  honest FA 76/1701 = 0.045
+  AF30|R3                304/733 = 0.415  honest FA 43/1478 = 0.029
+  AF30|g_CA_n1_k1        52/733 = 0.071  honest FA 31/1705 = 0.018
+  AF30|g_CA_n2_k1        118/733 = 0.161  honest FA 43/1686 = 0.026
+  AF30|s_IG_a5           442/733 = 0.603  honest FA 62/1701 = 0.036
+  ENV|CA-med             22/373 = 0.059  honest FA 63/1721 = 0.037
+  ENV|DONEGA_n1          0/373 = 0.000  honest FA 0/1954 = 0.000
+  ENV|E_IGwf_CA2         61/373 = 0.164  honest FA 97/1956 = 0.050
+  ENV|IGwf_a5            75/373 = 0.201  honest FA 123/1952 = 0.063
+  ENV|R3                 36/373 = 0.097  honest FA 97/1721 = 0.056
+  ENV|g_CA_n1_k1         4/373 = 0.011  honest FA 35/1957 = 0.018
+  ENV|g_CA_n2_k1         9/373 = 0.024  honest FA 52/1942 = 0.027
+  ENV|s_IG_a5            51/373 = 0.137  honest FA 94/1952 = 0.048
+  S30|CA-med             26/478 = 0.054  honest FA 63/1726 = 0.037
+  S30|DONEGA_n1          0/478 = 0.000  honest FA 0/1967 = 0.000
+  S30|E_IGwf_CA2         78/478 = 0.163  honest FA 116/1969 = 0.059
+  S30|IGwf_a5            95/478 = 0.199  honest FA 138/1965 = 0.070
+  S30|R3                 47/478 = 0.098  honest FA 95/1726 = 0.055
+  S30|g_CA_n1_k1         3/478 = 0.006  honest FA 43/1969 = 0.022
+  S30|g_CA_n2_k1         8/478 = 0.017  honest FA 52/1955 = 0.027
+  S30|s_IG_a5            59/478 = 0.123  honest FA 99/1965 = 0.050
+  S75|CA-med             207/489 = 0.423  honest FA 54/1703 = 0.032
+  S75|DONEGA_n1          0/489 = 0.000  honest FA 0/1947 = 0.000
+  S75|E_IGwf_CA2         334/489 = 0.683  honest FA 82/1949 = 0.042
+  S75|IGwf_a5            338/489 = 0.691  honest FA 109/1944 = 0.056
+  S75|R3                 201/489 = 0.411  honest FA 73/1703 = 0.043
+  S75|g_CA_n1_k1         36/489 = 0.074  honest FA 41/1950 = 0.021
+  S75|g_CA_n2_k1         70/489 = 0.143  honest FA 51/1929 = 0.026
+  S75|s_IG_a5            289/489 = 0.591  honest FA 83/1944 = 0.043
+  V06|CA-med             279/670 = 0.416  honest FA 61/2213 = 0.028
+  V06|DONEGA_n1          0/670 = 0.000  honest FA 0/2724 = 0.000
+  V06|E_IGwf_CA2         398/670 = 0.594  honest FA 67/2727 = 0.025
+  V06|IGwf_a5            391/670 = 0.584  honest FA 110/2720 = 0.040
+  V06|R3                 292/670 = 0.436  honest FA 103/2213 = 0.047
+  V06|g_CA_n1_k1         54/670 = 0.081  honest FA 56/2727 = 0.021
+  V06|g_CA_n2_k1         97/670 = 0.145  honest FA 66/2697 = 0.024
+  V06|s_IG_a5            303/670 = 0.452  honest FA 59/2720 = 0.022
+
+CLEAN false alarms
+  CL03|CA-med            0.032 [0.022, 0.043] of 1036  max 0.154  >5%: 0.28
+  CL03|DONEGA_n1         0.000 [0.000, 0.000] of 1190  max 0.000  >5%: 0.00
+  CL03|E_IGwf_CA2        0.050 [0.039, 0.063] of 1190  max 0.222  >5%: 0.44
+  CL03|IGwf_a5           0.054 [0.039, 0.070] of 1189  max 0.278  >5%: 0.44
+  CL03|R3                0.049 [0.033, 0.067] of 1036  max 0.267  >5%: 0.34
+  CL03|g_CA_n1_k1        0.015 [0.009, 0.022] of 1190  max 0.118  >5%: 0.14
+  CL03|g_CA_n2_k1        0.026 [0.018, 0.035] of 1183  max 0.118  >5%: 0.22
+  CL03|s_IG_a5           0.042 [0.030, 0.055] of 1189  max 0.185  >5%: 0.34
+  CL06|CA-med            0.039 [0.031, 0.049] of 1373  max 0.125  >5%: 0.28
+  CL06|DONEGA_n1         0.000 [0.000, 0.000] of 1677  max 0.000  >5%: 0.00
+  CL06|E_IGwf_CA2        0.030 [0.022, 0.040] of 1675  max 0.152  >5%: 0.22
+  CL06|IGwf_a5           0.041 [0.031, 0.052] of 1665  max 0.192  >5%: 0.34
+  CL06|R3                0.059 [0.046, 0.074] of 1373  max 0.292  >5%: 0.52
+  CL06|g_CA_n1_k1        0.017 [0.011, 0.023] of 1678  max 0.087  >5%: 0.14
+  CL06|g_CA_n2_k1        0.021 [0.015, 0.028] of 1668  max 0.087  >5%: 0.14
+  CL06|s_IG_a5           0.028 [0.019, 0.038] of 1665  max 0.152  >5%: 0.16

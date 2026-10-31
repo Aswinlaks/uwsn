@@ -1,0 +1,105 @@
+CCMF v3 validation evaluator | networks {'CL03': 50, 'CL06': 50, 'S75': 100, 'S30': 100, 'ENV': 100, 'V06': 100, 'AF30': 100} | B 10000 B2 2000 | v2 reproduction gap 0.0
+observers set aside: {'AF30|camo_B': 0.161, 'AF30|camo_G': 0.202, 'AF30|truthful': 0.056, 'AF30|worst_B': 0.298, 'AF30|worst_G': 0.314, 'CL03|truthful': 0.098, 'CL06|truthful': 0.074, 'ENV|camo_B': 0.184, 'ENV|camo_G': 0.192, 'ENV|truthful': 0.095, 'ENV|worst_B': 0.241, 'ENV|worst_G': 0.248, 'S30|camo_B': 0.185, 'S30|camo_G': 0.195, 'S30|truthful': 0.083, 'S30|worst_B': 0.236, 'S30|worst_G': 0.244, 'S75|camo_B': 0.16, 'S75|camo_G': 0.181, 'S75|truthful': 0.073, 'S75|worst_B': 0.229, 'S75|worst_G': 0.233, 'V06|camo_B': 0.163, 'V06|camo_G': 0.183, 'V06|truthful': 0.051, 'V06|worst_B': 0.233, 'V06|worst_G': 0.238}
+
+PRIMARY (one-sided, Holm FWER 0.025 over 15 tests)
+  K|AF30  camo  v3 0.892 vs best DONEGA_n1 0.886: delta +0.006 [-0.004, +0.016] (non-inferiority 0.01) p 0.0007 SUPPORTED
+          v3 0.892  g_CA_n1_k1 0.865  g_CA_n2_k1 0.862  DONEGA_n1 0.886
+  K|ENV   camo  v3 0.691 vs best g_CA_n1_k1 0.636: delta +0.055 [+0.041, +0.066] (superiority) p 0.0001 SUPPORTED
+          v3 0.691  g_CA_n1_k1 0.636  g_CA_n2_k1 0.635  DONEGA_n1 0.605
+  K|S30   camo  v3 0.770 vs best g_CA_n2_k1 0.700: delta +0.070 [+0.060, +0.079] (superiority) p 0.0001 SUPPORTED
+          v3 0.770  g_CA_n1_k1 0.693  g_CA_n2_k1 0.700  DONEGA_n1 0.616
+  K|S75   camo  v3 0.913 vs best DONEGA_n1 0.903: delta +0.010 [+0.001, +0.018] (superiority) p 0.0137 not shown
+          v3 0.913  g_CA_n1_k1 0.895  g_CA_n2_k1 0.890  DONEGA_n1 0.903
+  K|V06   camo  v3 0.894 vs best DONEGA_n1 0.874: delta +0.020 [+0.012, +0.026] (superiority) p 0.0001 SUPPORTED
+          v3 0.894  g_CA_n1_k1 0.868  g_CA_n2_k1 0.869  DONEGA_n1 0.874
+  T|AF30  truthful v3 0.915 vs v2 0.916: delta -0.0012 [-0.0027, +0.0000] (non-inferiority 0.005) p 0.0001 SUPPORTED
+  T|ENV   truthful v3 0.729 vs v2 0.731: delta -0.0025 [-0.0074, +0.0018] (non-inferiority 0.005) p 0.1440 not shown
+  T|S30   truthful v3 0.799 vs v2 0.800: delta -0.0008 [-0.0038, +0.0021] (non-inferiority 0.005) p 0.0030 SUPPORTED
+  T|S75   truthful v3 0.922 vs v2 0.925: delta -0.0024 [-0.0041, -0.0010] (non-inferiority 0.005) p 0.0021 SUPPORTED
+  T|V06   truthful v3 0.903 vs v2 0.904: delta -0.0010 [-0.0021, -0.0002] (non-inferiority 0.005) p 0.0001 SUPPORTED
+  W|AF30  worst v3 0.824 vs best DONEGA_n1 0.754: delta +0.070 [+0.043, +0.096] (superiority) p 0.0001 SUPPORTED
+          v3 0.824  g_CA_n1_k1 0.699  g_CA_n2_k1 0.708  DONEGA_n1 0.754
+  W|ENV   worst v3 0.682 vs best g_CA_n2_k1 0.574: delta +0.108 [+0.088, +0.126] (superiority) p 0.0001 SUPPORTED
+          v3 0.682  g_CA_n1_k1 0.566  g_CA_n2_k1 0.574  DONEGA_n1 0.462
+  W|S30   worst v3 0.764 vs best g_CA_n2_k1 0.636: delta +0.128 [+0.114, +0.142] (superiority) p 0.0001 SUPPORTED
+          v3 0.764  g_CA_n1_k1 0.623  g_CA_n2_k1 0.636  DONEGA_n1 0.507
+  W|S75   worst v3 0.898 vs best g_CA_n2_k1 0.847: delta +0.050 [+0.030, +0.063] (superiority) p 0.0001 SUPPORTED
+          v3 0.898  g_CA_n1_k1 0.844  g_CA_n2_k1 0.847  DONEGA_n1 0.845
+  W|V06   worst v3 0.893 vs best g_CA_n2_k1 0.833: delta +0.059 [+0.048, +0.072] (superiority) p 0.0001 SUPPORTED
+          v3 0.893  g_CA_n1_k1 0.819  g_CA_n2_k1 0.833  DONEGA_n1 0.805
+
+SECONDARY
+  AF30|camo|superiority              delta +0.006 p(unadj) 0.1043
+  AF30|camo|v3_vs_v2                 delta +0.017  (v3 0.892, v2 0.875)
+  AF30|truthful|superiority_vs_best  delta +0.007 [-0.000, +0.015] p(unadj) 0.0296
+  AF30|worst|v3_vs_v2                delta +0.084  (v3 0.824, v2 0.740)
+  ENV|camo|v3_vs_v2                  delta +0.039  (v3 0.691, v2 0.652)
+  ENV|truthful|superiority_vs_best   delta +0.027 [+0.015, +0.036] p(unadj) 0.0001
+  ENV|worst|v3_vs_v2                 delta +0.090  (v3 0.682, v2 0.592)
+  S30|camo|v3_vs_v2                  delta +0.039  (v3 0.770, v2 0.730)
+  S30|truthful|superiority_vs_best   delta +0.041 [+0.032, +0.050] p(unadj) 0.0001
+  S30|worst|v3_vs_v2                 delta +0.095  (v3 0.764, v2 0.669)
+  S75|camo|v3_vs_v2                  delta +0.011  (v3 0.913, v2 0.901)
+  S75|truthful|superiority_vs_best   delta +0.005 [-0.001, +0.012] p(unadj) 0.0557
+  S75|worst|v3_vs_v2                 delta +0.034  (v3 0.898, v2 0.864)
+  V06|camo|v3_vs_v2                  delta +0.018  (v3 0.894, v2 0.876)
+  V06|truthful|superiority_vs_best   delta +0.008 [+0.001, +0.015] p(unadj) 0.0111
+  V06|worst|v3_vs_v2                 delta +0.055  (v3 0.893, v2 0.838)
+
+DETECTION / FALSE ALARMS at frozen thresholds (truthful)
+  AF30|CA-med          detected 362/737 = 0.491  honest FA 44/1404 = 0.031
+  AF30|DONEGA_n1       detected 0/737 = 0.000  honest FA 0/1643 = 0.000
+  AF30|E_IGwf_CA2      detected 536/737 = 0.727  honest FA 56/1645 = 0.034
+  AF30|R3              detected 308/737 = 0.418  honest FA 45/1404 = 0.032
+  AF30|g_CA_n1_k1      detected 54/737 = 0.073  honest FA 43/1645 = 0.026
+  AF30|g_CA_n2_k1      detected 104/737 = 0.141  honest FA 46/1629 = 0.028
+  AF30|s_IG_a5         detected 463/737 = 0.628  honest FA 57/1643 = 0.035
+  AF30|v3              detected 540/737 = 0.733  honest FA 64/1644 = 0.039
+  CL03|CA-med          clean FA 29/1012 = 0.029
+  CL03|DONEGA_n1       clean FA 0/1162 = 0.000
+  CL03|E_IGwf_CA2      clean FA 54/1161 = 0.047
+  CL03|R3              clean FA 55/1012 = 0.054
+  CL03|g_CA_n1_k1      clean FA 20/1162 = 0.017
+  CL03|g_CA_n2_k1      clean FA 26/1152 = 0.023
+  CL03|s_IG_a5         clean FA 63/1158 = 0.054
+  CL03|v3              clean FA 58/1161 = 0.050
+  CL06|CA-med          clean FA 35/1343 = 0.026
+  CL06|DONEGA_n1       clean FA 0/1630 = 0.000
+  CL06|E_IGwf_CA2      clean FA 47/1628 = 0.029
+  CL06|R3              clean FA 52/1343 = 0.039
+  CL06|g_CA_n1_k1      clean FA 40/1630 = 0.025
+  CL06|g_CA_n2_k1      clean FA 37/1615 = 0.023
+  CL06|s_IG_a5         clean FA 50/1623 = 0.031
+  CL06|v3              clean FA 54/1628 = 0.033
+  ENV|CA-med           detected 20/375 = 0.053  honest FA 59/1665 = 0.035
+  ENV|DONEGA_n1        detected 0/375 = 0.000  honest FA 0/1897 = 0.000
+  ENV|E_IGwf_CA2       detected 63/375 = 0.168  honest FA 87/1896 = 0.046
+  ENV|R3               detected 37/375 = 0.099  honest FA 82/1665 = 0.049
+  ENV|g_CA_n1_k1       detected 5/375 = 0.013  honest FA 39/1898 = 0.021
+  ENV|g_CA_n2_k1       detected 10/375 = 0.027  honest FA 48/1885 = 0.025
+  ENV|s_IG_a5          detected 50/375 = 0.133  honest FA 90/1891 = 0.048
+  ENV|v3               detected 63/375 = 0.168  honest FA 91/1896 = 0.048
+  S30|CA-med           detected 30/467 = 0.064  honest FA 53/1664 = 0.032
+  S30|DONEGA_n1        detected 0/467 = 0.000  honest FA 0/1904 = 0.000
+  S30|E_IGwf_CA2       detected 71/467 = 0.152  honest FA 82/1903 = 0.043
+  S30|R3               detected 38/467 = 0.081  honest FA 74/1664 = 0.044
+  S30|g_CA_n1_k1       detected 4/467 = 0.009  honest FA 33/1905 = 0.017
+  S30|g_CA_n2_k1       detected 15/467 = 0.032  honest FA 43/1893 = 0.023
+  S30|s_IG_a5          detected 69/467 = 0.148  honest FA 80/1898 = 0.042
+  S30|v3               detected 69/467 = 0.148  honest FA 92/1903 = 0.048
+  S75|CA-med           detected 243/477 = 0.509  honest FA 49/1639 = 0.030
+  S75|DONEGA_n1        detected 0/477 = 0.000  honest FA 0/1895 = 0.000
+  S75|E_IGwf_CA2       detected 347/477 = 0.727  honest FA 73/1896 = 0.039
+  S75|R3               detected 213/477 = 0.447  honest FA 59/1639 = 0.036
+  S75|g_CA_n1_k1       detected 28/477 = 0.059  honest FA 38/1897 = 0.020
+  S75|g_CA_n2_k1       detected 67/477 = 0.140  honest FA 40/1877 = 0.021
+  S75|s_IG_a5          detected 298/477 = 0.625  honest FA 65/1892 = 0.034
+  S75|v3               detected 351/477 = 0.736  honest FA 81/1896 = 0.043
+  V06|CA-med           detected 297/660 = 0.450  honest FA 56/2142 = 0.026
+  V06|DONEGA_n1        detected 0/660 = 0.000  honest FA 0/2629 = 0.000
+  V06|E_IGwf_CA2       detected 407/660 = 0.617  honest FA 86/2627 = 0.033
+  V06|R3               detected 282/660 = 0.427  honest FA 71/2142 = 0.033
+  V06|g_CA_n1_k1       detected 44/660 = 0.067  honest FA 60/2630 = 0.023
+  V06|g_CA_n2_k1       detected 103/660 = 0.156  honest FA 72/2595 = 0.028
+  V06|s_IG_a5          detected 317/660 = 0.480  honest FA 78/2621 = 0.030
+  V06|v3               detected 409/660 = 0.620  honest FA 95/2627 = 0.036
