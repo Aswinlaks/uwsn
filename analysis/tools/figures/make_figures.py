@@ -16,7 +16,7 @@ INK, INK2, MUTED, GRID, AXIS = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c
 STYLE = {  # method -> (label, colour, marker, filled)
     "v4": ("CCMF v4 (proposed)", "#2a78d6", "o", True),
     "SIG": ("Signori et al. (best variant)", "#eb6834", "s", True),
-    "DON": ("Donega et al.", "#1baf7a", "^", True),
+    "DON": ("Donegà et al.", "#1baf7a", "^", True),
     "v3": ("CCMF v3 (ours, previous)", MUTED, "D", False),
 }
 COND = [("S75", "Standard"), ("S30", "Stealthy dropper"), ("ENV", "Adaptive dropper"), ("V06", "Fast current"), ("AF30", "30% insiders")]

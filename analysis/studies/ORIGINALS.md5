@@ -157,7 +157,7 @@ method_dev_2026-10-28/out/dev_results_round4.json  088887d7de71f71a9d1882b8fa529
 final_review_2026-11-10/demo/run_demo.py  38611490c08a041d8a23ecd890e82723  38611490c08a041d8a23ecd890e82723  analysis/tools/demo/run_demo.py
 final_review_2026-11-10/demo/run_demo.sh  772b7a5d33ff2d16ea87bc65e3f56b0d  772b7a5d33ff2d16ea87bc65e3f56b0d  analysis/tools/demo/run_demo.sh
 final_review_2026-11-10/video/make_video.py  f7e7396267a4b5f55ea08636c55f6208  f7e7396267a4b5f55ea08636c55f6208  analysis/tools/video/make_video.py
-final_review_2026-11-10/figures/make_figures.py  6436b25c1ed40f36d827a2c7117b0c91  6436b25c1ed40f36d827a2c7117b0c91  analysis/tools/figures/make_figures.py
+final_review_2026-11-10/figures/make_figures.py  898cbee09aae0c608ce54af6d9db49a9  898cbee09aae0c608ce54af6d9db49a9  analysis/tools/figures/make_figures.py
 final_review_2026-11-10/figures/make_comparison_figures.py  53b5a10e81be8e657abc214094e0cb59  53b5a10e81be8e657abc214094e0cb59  analysis/tools/figures/make_comparison_figures.py
 final_review_2026-11-10/figures/make_opportunity_sketch.py  29143873a7b2fea58f5e5d2291b1e05b  29143873a7b2fea58f5e5d2291b1e05b  analysis/tools/figures/make_opportunity_sketch.py
 final_review_2026-11-10/figures/palette_check.py  489737fa9a41baf4f7043804acb86e5a  489737fa9a41baf4f7043804acb86e5a  analysis/tools/figures/palette_check.py
