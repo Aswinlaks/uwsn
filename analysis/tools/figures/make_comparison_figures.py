@@ -139,8 +139,8 @@ def panels_fig(R, out):
         ax.set_xticks(range(len(levels))); ax.set_xticklabels([l for _, l in levels]); ax.set_xlabel(xl, fontsize=6.8)
         ax.set_ylabel(yl, fontsize=6.8); ax.set_title(title, fontsize=7.2, loc="left", color=INK); style(ax); ax.tick_params(labelsize=6.3)
         top = max(pct(R[cfg]["truthful"][m][met + "_r"][1]) for cfg, _ in levels for m, *_ in METHODS); ax.set_ylim(0, max(10, top * 1.15))
-    lines(axs[0, 0], "F1", "(a) more malicious nodes"); bars(axs[0, 1], "F2", "(b) faster nodes"); bars(axs[0, 2], "F3", "(c) denser network")
-    lines(axs[1, 0], "F4", "(d) higher drop probability")
+    lines(axs[0, 0], "F1", "(a) More malicious nodes"); bars(axs[0, 1], "F2", "(b) Faster nodes"); bars(axs[0, 2], "F3", "(c) Denser network")
+    lines(axs[1, 0], "F4", "(d) Higher drop probability")
     L = R["F_BASE"]["lying_share"]; sh = sorted(L, key=float); xs = [float(s) for s in sh]; ax = axs[1, 1]
     for k, (m, lab, c, mk) in enumerate(METHODS):
         xd = [x + OFF(k) * 1.2 for x in xs]
@@ -148,7 +148,7 @@ def panels_fig(R, out):
         ax.plot(xd, [L[s][m]["AUC"] for s in sh], color=c, lw=1.2 if m != "v4" else 1.6, marker=mk, ms=3.6 if m != "v4" else 4.2,
                 mec="white", mew=0.5, zorder=3 + (m == "v4"))
     ax.set_xticks(xs); ax.set_xlabel("Insiders that lie (%)", fontsize=6.8); ax.set_ylabel("AUC$_{all}$", fontsize=6.8)
-    ax.set_title("(e) lying insiders", fontsize=7.2, loc="left", color=INK); style(ax); ax.tick_params(labelsize=6.3)
+    ax.set_title("(e) Lying insiders", fontsize=7.2, loc="left", color=INK); style(ax); ax.tick_params(labelsize=6.3)
     axs[1, 2].axis("off")
     h = [Line2D([], [], color=c, marker=mk, ms=4.4, lw=1.3, mec="white", mew=0.5, label=lab) for _, lab, c, mk in METHODS]
     axs[1, 2].legend(handles=h, loc="center", fontsize=7.2, frameon=False, title="100 new networks per point;\n95% bootstrap intervals",

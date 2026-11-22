@@ -191,11 +191,11 @@ def validated_lines():
     cells.update({k: v for k, v in p5.items() if v.get("holm_rejected")})
     nets = sum(R["val4"]["networks"].values()) + sum(R["val5"]["networks"].values())
     tru = [v["delta"] for k, v in cells.items() if k.startswith("T|")]; wor = [v["delta"] for k, v in cells.items() if k.startswith("W|")]
-    det = R["val5"]["detection_FA"]["S75|v4"]
-    return [f"{len(cells)} of 22 conditions: CCMF ranks the droppers better than the best adapted published method",
+    det = R["val4"]["detection_FA"]["S75|v4"]
+    return [f"{len(cells)} of 22 combinations: CCMF ranks the droppers better than the best adapted published method",
             f"(validations 4 and 5: {nets:,} fresh simulated networks, one-sided tests with Holm correction)",
             f"Honest observers: +{min(tru):.3f} to +{max(tru):.3f} AUC;  worst-case lying insiders: +{min(wor):.3f} to +{max(wor):.3f} AUC",
-            f"Standard attack: {det['det_all'] * 100:.0f}% of droppers flagged at {det['FA'] * 100:.1f}% false alarms (frozen threshold)"]
+            f"Standard attack, validation 4: {det['det_all'] * 100:.0f}% of droppers flagged at {det['FA'] * 100:.1f}% false alarms (frozen threshold)"]
 
 
 def topk(R, act, uni, mal, m):
@@ -265,7 +265,7 @@ def ax3d(fig, t_video):
     for a in (ax.xaxis, ax.yaxis, ax.zaxis):
         a.set_pane_color((0.97, 0.98, 1.0, 1.0)); a._axinfo["grid"]["color"] = (0.88, 0.88, 0.86, 1)
     ax.set_xticks([0, 1500, 3000]); ax.set_yticks([0, 1500, 3000]); ax.set_zticks([0, 1000, 2000])
-    ax.tick_params(labelsize=9, colors=MUTED); ax.set_zlabel("depth (m)", fontsize=10, color=MUTED, labelpad=2)
+    ax.tick_params(labelsize=9, colors=MUTED); ax.set_zlabel("Depth (m)", fontsize=10, color=MUTED, labelpad=2)
     ax.text2D(0.02, 0.97, "3 km x 3 km x 2.5 km volume  |  ns-3 + Aqua-Sim-NG  |  network seed 5008", transform=ax.transAxes,
               fontsize=10, color=MUTED)
     return ax
@@ -323,12 +323,12 @@ def legend_rows(ax, rows, y0=0.95, dy=0.065):
 # ---------------------------------------------------------------------- scenes
 def f_title(fig, u, dur, t):
     a = ease(u / 1.2)
-    fig.text(0.5, 0.62, "Multi-Observer Passive Attribution of", fontsize=34, ha="center", color=INK, alpha=a, fontweight="bold")
-    fig.text(0.5, 0.54, "Selective Forwarding Attacks in HH-VBF Underwater Networks", fontsize=34, ha="center", color=INK,
-             alpha=a, fontweight="bold")
-    fig.text(0.5, 0.42, "How the simulation and the proposed method (CCMF) work, shown on one simulated network",
+    for k, line in enumerate(("Multi-Observer Passive Attribution of", "Selective Forwarding Attacks in HH-VBF-Based",
+                              "Underwater Acoustic Sensor Networks")):
+        fig.text(0.5, 0.69 - k * 0.08, line, fontsize=32, ha="center", color=INK, alpha=a, fontweight="bold")
+    fig.text(0.5, 0.40, "How the simulation and the proposed method (CCMF) work, shown on one simulated network",
              fontsize=18, ha="center", color=INK2, alpha=ease((u - 1) / 1.2))
-    fig.text(0.5, 0.33, "Every event in this video is read from the simulator's own logs", fontsize=15, ha="center",
+    fig.text(0.5, 0.32, "Every event in this video is read from the simulator's own logs", fontsize=15, ha="center",
              color=MUTED, alpha=ease((u - 2) / 1.2))
 
 
@@ -375,7 +375,7 @@ def f_deliver(fig, u, dur, t):
     P.text(0.0, 0.95, f"Packet {e['key'][1]} from source node {e['key'][0]}", fontsize=16, color=INK, va="top", fontweight="bold")
     lines = ["1. The sender broadcasts the packet (acoustic ring).",
              "2. Nodes inside the pipe (radius 400 m) towards the\n    sink are candidates; others ignore it.",
-             "3. Each candidate waits a hold time: the best-placed\n    (closest to the sink) forwards first.",
+             "3. Each candidate waits a hold time: the best-placed\n    (furthest ahead, nearest the axis) forwards first.",
              "4. The others overhear that forward and stay silent\n    (grey).",
              "5. The pipe is re-drawn at every hop (hop by hop)."]
     for k, s in enumerate(lines):
@@ -417,7 +417,7 @@ def f_drop(fig, u, dur, t):
         P.text(0.0, 0.51, f"Insiders drop {int(D['meta']['drop'] * 100)}% of the packets they should forward\n"
                "and forward the rest, to look like a node with a bad link.", fontsize=13, color=INK2, va="top")
         P.text(0.0, 0.34, f"In this run: {D['acts'].get('DROP', 0)} drops by {len(D['active'])} insiders that were on routes,\n"
-               f"against {D['acts'].get('FWD', 0)} honest forwards.", fontsize=13, color=MUTED, va="top")
+               f"against {D['acts'].get('FWD', 0):,} honest forwards.", fontsize=13, color=MUTED, va="top")
     caption(fig, "The attacker sends nothing: the only trace of the attack is a silence where a forward was expected.", u)
 
 
@@ -472,7 +472,7 @@ def f_evidence(fig, u, dur, t):
         ax.scatter(*p[sorted(obs)].T, s=45, c=TEAL, edgecolors="white", linewidths=0.5, depthshade=False)
     P = panel(fig)
     P.text(0.0, 0.96, f"Simulated time {ts / 60:5.1f} min (time-lapse)", fontsize=13, color=MUTED, va="top")
-    for k, (x, lab, colr) in enumerate(((A, f"node {A}", RED), (H, f"node {H}", BLUE))):
+    for k, (x, lab, colr) in enumerate(((A, f"Node {A}", RED), (H, f"Node {H}", BLUE))):
         y = 0.86 - k * 0.32; tl = tally[x]; n = sum(tl.values()) or 1
         P.text(0.0, y, lab + ("  (an insider: revealed later)" if x == A else "  (honest)"), fontsize=15, color=colr, va="top", fontweight="bold")
         for j, (kk, nm, cc) in enumerate((("heard", "forward heard", GREEN), ("clear", "silent, clear channel", RED),
@@ -495,10 +495,10 @@ def bars(P, vals, th, y0, h, labels=True, colour_of=None, top=12):
         yy = y0 - k * bw; w = 0.70 * (s - vmin) / (vmax - vmin)
         P.add_patch(Rectangle((0.16, yy - bw * 0.36), max(w, 0.002), bw * 0.72, color=(colour_of(x) if colour_of else BLUE)))
         if labels:
-            P.text(0.14, yy, f"node {x}", fontsize=11, color=INK2, va="center", ha="right")
+            P.text(0.14, yy, f"Node {x}", fontsize=11, color=INK2, va="center", ha="right")
     xt = 0.16 + 0.70 * (th - vmin) / (vmax - vmin)
     P.plot([xt, xt], [y0 - h + bw * 0.3, y0 + bw * 0.5], color=INK, lw=1.4, ls="--")
-    P.text(xt, y0 + bw * 0.8, "threshold", fontsize=11, color=INK, ha="center")
+    P.text(xt, y0 + bw * 0.8, "Threshold", fontsize=11, color=INK, ha="center")
 
 
 def f_ccmf(fig, u, dur, t):
@@ -536,7 +536,7 @@ def f_liars(fig, u, dur, t):
     if u > 7:
         P.text(0.0, 0.60, "CCMF scores with lying insiders", fontsize=13, color=INK, va="top", fontweight="bold")
         bars(P, {x: v.get("v4") for x, v in S.items()}, th, 0.53, 0.42)
-    caption(fig, "Published methods have no defence against this; the consistency check and the majority re-check are CCMF's.", u)
+    caption(fig, "Such lies cost the published methods much of their accuracy; CCMF's consistency check and majority re-check resist them.", u)
 
 
 def f_result(fig, u, dur, t):
@@ -565,7 +565,7 @@ def f_result(fig, u, dur, t):
     if u > 11:
         miss = sorted(act - fl["truthful"]); sc = [D["scores"]["truthful"][x]["v4"] for x in miss]
         P.text(0.0, 0.46, f"The {len(miss)} not flagged score {min(sc):.1f}-{max(sc):.1f}, below the frozen\n"
-               f"threshold {th:.2f}. The threshold is set so that at most 5%\nof honest nodes are flagged, so weaker evidence "
+               f"threshold {th:.2f}, which is set on clean networks so that\nabout 5% of honest nodes are flagged: weaker evidence "
                "is not\nenough.", fontsize=13, color=INK2, va="top")
     if u > 15:
         P.text(0.0, 0.18, "One network is one example. The comparison with the\npublished methods uses 100 new networks per setting (next).",
@@ -598,7 +598,7 @@ VALIDATED = []
 
 def worker(chunk):
     global D
-    D = pickle.load(open(f"{WORK}/vdata.pkl", "rb")); VALIDATED[:] = D.get("validated", [])
+    D = pickle.load(open(f"{WORK}/vdata.pkl", "rb")); VALIDATED[:] = validated_lines()
     fig, plt = setup_fig()
     for i in chunk:
         p = f"{WORK}/frames/{i:05d}.png"
@@ -627,7 +627,7 @@ def encode():
 
 def still(sec):
     global D
-    D = pickle.load(open(f"{WORK}/vdata.pkl", "rb")); VALIDATED[:] = D.get("validated", [])
+    D = pickle.load(open(f"{WORK}/vdata.pkl", "rb")); VALIDATED[:] = validated_lines()
     fig, plt = setup_fig(); draw_frame(fig, sec); p = f"{WORK}/still_{sec:g}.png"; fig.savefig(p, dpi=DPI, facecolor="white")
     print(p)
 

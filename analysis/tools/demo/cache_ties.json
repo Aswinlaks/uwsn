@@ -1,0 +1,29 @@
+{
+ "source": "clean calibration networks E1 (seeds 12-21), thresholds = nearest-rank 95th percentile, tie weight = ffig.tie_rule (share of the tied scores flagged so that exactly 5% of the clean scores are flagged); v4 / Signori / Donega identical to FIGSTUDY_FROZEN.json",
+ "methods": {
+  "v4": {
+   "threshold": 3.286993096498866,
+   "tie_weight": 0.7000000000000011,
+   "n_clean": 254,
+   "at_threshold": 1
+  },
+  "g_CA_n2_k1": {
+   "threshold": 0.825,
+   "tie_weight": 0.45000000000000107,
+   "n_clean": 249,
+   "at_threshold": 1
+  },
+  "DONEGA_n1": {
+   "threshold": 1.0,
+   "tie_weight": 0.5521739130434783,
+   "n_clean": 254,
+   "at_threshold": 23
+  },
+  "R3": {
+   "threshold": 0.36667318312502617,
+   "tie_weight": 0.6500000000000004,
+   "n_clean": 213,
+   "at_threshold": 1
+  }
+ }
+}

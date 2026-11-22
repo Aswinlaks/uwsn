@@ -20,6 +20,7 @@ sys.path.insert(0, f"{MD}/code"); sys.dont_write_bytecode = True
 import md, md4, fv2, fv4                                                 # noqa: E402  (fv4 imports md5: lying models)
 
 CACHE = f"{HERE}/cache_setup.pkl"
+TIES = f"{HERE}/cache_ties.json"      # frozen thresholds + tie weights from the clean calibration networks (see the file)
 RUNS = f"{HERE}/runs"
 LIE = {"none": "truthful", "worst": "worst_G", "camo": "camo_G", "vouch": "vouch_G"}
 METHODS = [("v4", "CCMF (proposed)"), ("g_CA_n2_k1", "Signori et al. (adapted)"), ("DONEGA_n1", "Donega et al. (adapted)"),
@@ -77,13 +78,27 @@ def extract(cond, seed, rd, tab):
 
 
 def positions(rd, seed):
+    """last logged (x, y) of every node, keyed by its address: the mobility log numbers nodes from 0 (the sink is 0),
+    the routing logs and all scores use the Aqua-Sim address, which is that number + 1."""
     pos = {}
     with open(f"{rd}/v1_{seed}_mobility.csv") as f:
         next(f)
         for line in f:
             t, n, x, y = line.split(",")[:4]
-            pos[int(n)] = (float(x), float(y))
+            pos[int(n) + 1] = (float(x), float(y))
     return pos
+
+
+def flagged(v, th, pi):
+    """nodes flagged (an expected count when scores tie): scores above the frozen threshold, plus the frozen tie weight for
+    each score exactly at it. This is the rule of the comparison across settings; only Donega's score ties at its
+    threshold, which is also its highest possible value (1.0)."""
+    v = np.asarray(v, float)
+    return float((v > th).sum() + pi * (v == th).sum())
+
+
+def count(v):
+    return f"{v:.0f}" if abs(v - round(v)) < 1e-9 else f"{v:.1f}"
 
 
 def figure(net, R, TH, rd, seed, cond, lie, path):
@@ -105,10 +120,10 @@ def figure(net, R, TH, rd, seed, cond, lie, path):
     fa = len([n for n in net["universe"] if n not in mal and R.get(n, {}).get("v4", -np.inf) > TH["v4"]])
     ax.set_title(f"Network {seed} ({cond}, observers: {lie}) - CCMF flagged {caught} of {len(act)} droppers, {fa} false alarm(s)",
                  fontsize=8.5, color="#0b0b0b")
-    ax.legend(handles=[Line2D([], [], marker="o", ls="none", ms=7, mfc="#2a78d6", mec="white", label="flagged by CCMF"),
-                       Line2D([], [], marker="o", ls="none", ms=5, mfc="#c3c2b7", mec="white", label="not flagged"),
-                       Line2D([], [], marker="o", ls="none", ms=12, mfc="none", mec="#0b0b0b", label="true dropper (revealed after scoring)"),
-                       Line2D([], [], marker="*", ls="none", ms=12, mfc="#0b0b0b", mec="white", label="sink")],
+    ax.legend(handles=[Line2D([], [], marker="o", ls="none", ms=7, mfc="#2a78d6", mec="white", label="Flagged by CCMF"),
+                       Line2D([], [], marker="o", ls="none", ms=5, mfc="#c3c2b7", mec="white", label="Not flagged"),
+                       Line2D([], [], marker="o", ls="none", ms=12, mfc="none", mec="#0b0b0b", label="True dropper (revealed after scoring)"),
+                       Line2D([], [], marker="*", ls="none", ms=12, mfc="#0b0b0b", mec="white", label="Sink")],
               loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=2, fontsize=7.5, frameon=False)
     ax.set_xlabel("x (m), end of run", fontsize=8); ax.set_ylabel("y (m)", fontsize=8); ax.tick_params(labelsize=7)
     ax.grid(color="#e1e0d9", lw=0.5); ax.set_axisbelow(True)
@@ -172,7 +187,8 @@ def main():
     lie = LIE[a.liars]; scored = [fv4.job((n, "DEMO", lie, Q, tau)) for n in nets]
     nmal = sum(len(n["mal"]) for n in nets); nact = sum(len(n["active"]) for n in nets)
     say(f"[4/4] Ground truth revealed: {nmal} insiders in {len(nets)} networks, {nact} of them actually dropped packets\n")
-    print(f"{'Method':28s} {'AUC':>6s}  {'droppers caught':>16s}  {'false alarms':>13s}")
+    TIE = json.load(open(TIES))["methods"]
+    print(f"{'Method':28s} {'AUC':>6s}  {'Droppers caught':>16s}  {'False alarms':>13s}")
     lines = []
     for m, name in METHODS:
         if m == "R3" and a.liars == "vouch":
@@ -182,12 +198,15 @@ def main():
             mal = set(n["mal"])
             P += [R.get(x, {}).get(m, -np.inf) for x in n["active"]]
             N += [R.get(x, {}).get(m, -np.inf) for x in n["universe"] if x not in mal]
-        auc = md.auc(P, N); c = sum(1 for p in P if p > TH[m]); f = sum(1 for q in N if q > TH[m])
-        row = f"{name:28s} {auc:6.3f}  {c:>7d} of {len(P):<6d}  {f:>5d} of {len(N):<5d}"
+        th, pi = TIE[m]["threshold"], TIE[m]["tie_weight"]
+        assert th == TH[m], "tie weights belong to other thresholds"
+        auc = md.auc(P, N); c, f = flagged(P, th, pi), flagged(N, th, pi)
+        row = f"{name:28s} {auc:6.3f}  {count(c):>7s} of {len(P):<6d}  {count(f):>5s} of {len(N):<5d}"
         lines.append(row); print((G if m == "v4" else "") + row + Z)
     print(f"\n{D}AUC = chance that a true dropper is ranked above an honest node (1.0 perfect, 0.5 guessing), pooled over the networks.")
-    print("Caught / false alarms use each method's threshold set on clean networks for about 5% false alarms. The adapted")
-    print("Donega score reaches its maximum on 5% of clean honest nodes, so at that budget it can flag nothing; compare it by AUC.")
+    print("Caught / false alarms: each method's threshold is set on clean networks so that 5% of honest nodes there are flagged;")
+    print("a node exactly at a threshold counts with the frozen tie weight, so counts can be fractional. Donega's score cannot")
+    print("exceed 1.0 and 9.1% of clean honest nodes already score exactly 1.0, so its threshold is 1.0 and a node at 1.0 counts 0.552.")
     print(f"On a handful of networks AUC differences of about 0.01 are noise; the validated comparison is shown below.{Z}")
     if a.liars != "none":
         sa = sum(st["set_aside"] for _, st in scored); ob = sum(st["observers"] for _, st in scored)

@@ -47,7 +47,7 @@ All results come from simulation. Studies A–C: [project/RESULTS.md](project/RE
 | `analysis/runargs.sh` | wrapper used to run every simulation |
 | `analysis/stageE/` | passive observer (`e1/observer.py`, `e1/geom.py`) and early-stage evaluation code |
 | `analysis/studies/` | analysis code of Studies A, B and C and of CCMF (development, validations, sensitivity analysis, comparison across settings), copied as run (see its README) |
-| `analysis/tools/` | live demonstration, simulation video and figure scripts |
+| `analysis/tools/` | live demonstration, one-command pipeline (`demo/run_pipeline.sh`; see `demo/HOW_TO_RUN.md`), simulation video and figure scripts |
 | `project/` | installation guide, reproduction steps, results and limitations |
 | `README_NS3.md` | the original ns-3 README |
 

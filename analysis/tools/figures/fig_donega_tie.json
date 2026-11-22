@@ -1,0 +1,15 @@
+{
+ "honest_nodes": 254,
+ "donega_at_1": 23,
+ "donega_share_at_1": 0.09055118110236221,
+ "donega_above_1": 0,
+ "donega_distinct": 124,
+ "tie_weight": 0.5521739130434783,
+ "ccmf_nodes": 254,
+ "ccmf_above_threshold": 12,
+ "ccmf_distinct": 238,
+ "at_1_silent_share": 0.850643847296109,
+ "at_1_expected_silent_share": 0.4139738030074795,
+ "others_silent_share": 0.22875637783910913,
+ "others_expected_silent_share": 0.24291997802658857
+}

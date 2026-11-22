@@ -29,8 +29,8 @@ for y in (W, -W):                                                        # open 
     ax.plot([0, LP], [y, y], color=EDGE, lw=0.7, ls=(0, (3, 2)), zorder=0)
 ax.plot([0, 0], [-W, W], color=EDGE, lw=0.7, ls=(0, (3, 2)), zorder=0)
 ax.add_patch(FancyArrowPatch((0.25, 0), (LP, 0), arrowstyle="-|>", mutation_scale=7, color=MUTED, lw=0.7, zorder=1))
-ax.text(LP, -0.13, "to the sink", color=MUTED, ha="right", va="top", fontsize=6.2)
-ax.text(LP - 0.05, -W + 0.1, "pipe, radius 400 m", color=INK2, ha="right", va="bottom", fontsize=6.0)
+ax.text(LP, -0.13, "To the sink", color=MUTED, ha="right", va="top", fontsize=6.2)
+ax.text(LP - 0.05, -W + 0.1, "Pipe, radius 400 m", color=INK2, ha="right", va="bottom", fontsize=6.0)
 
 
 def arrow(a, b, ls="-", shrink=5.5):
@@ -49,11 +49,11 @@ for name, x in (("U", U), ("A", A), ("B", B), ("C", C), ("E", E), ("O", O)):
             color={"C": RED, "E": MUTED, "O": BLUE}.get(name, INK))
 tag = lambda x, s, c=INK: ax.text(x[0] + 0.19, x[1], s, ha="left", va="center", fontsize=6.4, color=c)  # noqa: E731
 tag(A, "MATCH"); tag(B, "SILENT"); tag(C, "SILENT", RED)
-ax.text(U[0] + 0.19, U[1] + 0.3, "forwards m at $t_0$", ha="left", va="center", fontsize=6.4, color=INK)
-ax.text(O[0] + 0.19, O[1], "receiver clear until $t_0$ + 8 s (GOOD)", ha="left", va="center", fontsize=6.4, color=BLUE)
-handles = [plt.Line2D([], [], marker="o", ls="", ms=6, mfc="white", mec=INK, label="honest node"),
-           plt.Line2D([], [], marker="o", ls="", ms=6, mfc=RED, mec=RED, label="insider"),
-           plt.Line2D([], [], marker="D", ls="", ms=5.5, mfc=BLUE, mec=BLUE, label="observer")]
+ax.text(U[0] + 0.19, U[1] + 0.3, "Forwards m at $t_0$", ha="left", va="center", fontsize=6.4, color=INK)
+ax.text(O[0] + 0.19, O[1], "Receiver clear until $t_0$ + 8 s (GOOD)", ha="left", va="center", fontsize=6.4, color=BLUE)
+handles = [plt.Line2D([], [], marker="o", ls="", ms=6, mfc="white", mec=INK, label="Honest node"),
+           plt.Line2D([], [], marker="o", ls="", ms=6, mfc=RED, mec=RED, label="Insider"),
+           plt.Line2D([], [], marker="D", ls="", ms=5.5, mfc=BLUE, mec=BLUE, label="Observer")]
 ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=3, frameon=False, fontsize=6.2, handletextpad=0.2,
           columnspacing=0.9, borderaxespad=0)
 ax.set_aspect("equal"); ax.axis("off")
