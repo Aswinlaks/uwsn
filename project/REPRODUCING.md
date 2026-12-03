@@ -14,6 +14,13 @@ recorded outputs, whose MD5 hashes are listed on the project website (Artifact p
 
 Binary and library hashes depend on the compiler and machine, so a rebuild elsewhere will differ.
 
+The scenario and the physical layer in this repository are the later versions that the demonstration, the pipeline and
+the Phase III validations used: `scratch/uwsn-trustq-attack.cc` (md5 `1662c659c1b179e20f0e1928fefaf9fc`) adds the
+options `--numNodes`, `--numSources` and `--packetRate`, and `src/aqua-sim-ng/model/aqua-sim-phy-cmn.cc` includes the
+logging-only channel-state patch below and two noise options (`NoiseMissProb`, `NoiseCrcProb`). Every new option
+defaults to the earlier value, and at the defaults the outputs are identical. The version with md5
+`aeb769cfd7ce0b69d374681187a245d9` is in this repository's history (commit `822535e`).
+
 ## Conditions
 
 Every run uses `--routing=trustq --priorityScale=0` plus the condition's options:

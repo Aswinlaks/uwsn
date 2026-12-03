@@ -1,7 +1,8 @@
 # Demonstration, video and figure tools
 
-Copied as run, with absolute home paths replaced by `~/...` (hashes in
-[`../studies/ORIGINALS.md5`](../studies/ORIGINALS.md5)).
+The tools as they were run on the project machine. In this repository they run from the checkout: their scripts set
+`UWSN_ROOT` and `UWSN_RUNS` (see `../uwsn_env.sh`), so every path that pointed at the project machine's folders
+(`~/uwsn-runs/...`) points at `../runtime/` instead. Set up the checkout once with `./setup.sh` at the repository root.
 
 | File | What it does |
 |---|---|
@@ -9,7 +10,9 @@ Copied as run, with absolute home paths replaced by `~/...` (hashes in
 | `demo/cache_ties.json` | the frozen thresholds and tie weights of the comparison across settings; the demonstration and the pipeline use them to count flagged nodes (a score exactly at a threshold counts with its tie weight) |
 | `demo/run_pipeline.sh`, `demo/pipeline/` | the whole project in one command: simulates fresh networks from the demonstration seeds, emulates the observers, scores them with CCMF and the adapted published methods, and writes the run's results, graphs and simulation video; options choose the setting, and `--sweep` draws the graphs against one setting |
 | `demo/HOW_TO_RUN.md`, `demo/.vscode/tasks.json` | how to run the demonstration and the pipeline from VS Code (seven tasks) or from the terminal |
-| `demo/make_report_figures.sh` | redraws the data figures of the project report from the locked results, with the scripts that drew them, and compares each with the copy used in the report |
+| `demo/live/` | the live dashboard (VS Code task 0, `live/start_dashboard.sh`): runs and animates networks, and shows the locked validated results |
+| `simlive/runargs_live.sh` | the simulator wrapper used when the traffic differs from the standard (`--sources`, `--rate`) |
+| `demo/make_report_figures.sh` | redraws the data figures of the project report from the locked results, with the scripts that drew them, and compares each with the copy used in the report (project machine only: the stored results and the report are not in this repository) |
 | `demo/code_tour.sh` | a guided tour of where each step of the simulation, the observers and CCMF is implemented |
 | `video/make_video.py` | the simulation video: `prepare` reads one demonstration network's outputs, `render` draws the frames and `encode` writes the MP4 file |
 | `figures/make_figures.py` | figures of validation 4 and of the development of the corroboration step |
@@ -19,5 +22,5 @@ Copied as run, with absolute home paths replaced by `~/...` (hashes in
 | `figures/make_opportunity_sketch.py` | sketch of one forwarding event as a passive observer sees it (an illustration; it reads no data) |
 | `figures/palette_check.py` | colour-vision and contrast check of the figure colours |
 
-The tools need the same data layout as the analysis code (`~/uwsn-runs/stageF_dev/...`) and Matplotlib; the video also
-needs `imageio-ffmpeg`.
+The demonstration, the pipeline, the dashboard, the video and the code tour run from this repository. The figure
+scripts in `figures/` and `video/make_video.py` read stored study results that are not published here.

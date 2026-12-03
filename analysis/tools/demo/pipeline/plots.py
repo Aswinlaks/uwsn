@@ -11,7 +11,8 @@ plt, Line2D = cf.plt, cf.Line2D
 METHODS = cf.METHODS                         # (key, label, colour, marker): CCMF, Signori, Donega, Watchdog - as in the report
 INK, INK2, MUTED, GRID = cf.INK, cf.INK2, cf.MUTED, cf.GRID
 AXIS = {"nodes": "Number of nodes (same 3 km x 3 km x 2.5 km volume)", "attackers": "Malicious nodes (%)",
-        "drop": "Drop probability of the insiders", "speed": "Median sensor speed (m/s)"}
+        "drop": "Drop probability of the insiders", "speed": "Median sensor speed (m/s)",
+        "sources": "Number of source nodes", "rate": "Packets per second per source"}
 
 
 def pct(v):

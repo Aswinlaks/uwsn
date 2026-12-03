@@ -29,7 +29,7 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE ("UwsnTrustQBaseline");
 
-const uint32_t NUM_NODES        = 100;
+uint32_t NUM_NODES              = 100;   // [DENSITY dev] command-line option numNodes (default 100)
 const uint32_t SINK_NODE_INDEX  = 0;
 const double   AREA_X           = 3000.0;
 const double   AREA_Y           = 3000.0;
@@ -49,9 +49,9 @@ const double   VBF_WIDTH        = 400.0;
 const double   TRUST_WEIGHT     = 0.3;
 const double   TRUST_DECAY      = 0.7;
 
-const uint32_t NUM_SOURCES      = 10;
+uint32_t       NUM_SOURCES      = 10;      // [LIVE demo] command-line option numSources (default 10)
 const uint32_t PACKET_SIZE      = 80;
-const double   PACKET_RATE_PPS  = 0.033;
+double         PACKET_RATE_PPS  = 0.033;   // [LIVE demo] command-line option packetRate (default 0.033)
 
 const double   TRAFFIC_START    = 2.0;
 const double   TRAFFIC_STOP     = 2900.0;
@@ -157,8 +157,19 @@ int main (int argc, char *argv[])
   cmd.AddValue ("pactEnabled", "[PACT] If true, use peer-referenced continuous attenuation instead of EAQTE binary freeze. Default false.", pactEnabled);
   cmd.AddValue ("mobilityLog", "[DIAG] Write <tag>_<run>_mobility.csv (exact node state, 1 s). Default true.", mobilityLog);
   cmd.AddValue ("routing", "[A2] trustq (AquaSimTrustQVBF, default) | aquasim-hhvbf (unmodified Aqua-Sim-NG AquaSimVBF, HopByHop=1)", routingType);
+  cmd.AddValue ("numNodes", "[DENSITY dev] number of nodes including the sink (default 100)", NUM_NODES);
+  cmd.AddValue ("numSources", "[LIVE demo] number of source nodes (default 10)", NUM_SOURCES);
+  cmd.AddValue ("packetRate", "[LIVE demo] packets per second sent by each source (default 0.033)", PACKET_RATE_PPS);
   cmd.AddValue ("propagation", "[B] range (AquaSimRangePropagation, default) | simple (AquaSimSimplePropagation, pre-rebaseline reproduction only)", propagation);
   cmd.Parse (argc, argv);
+  if (NUM_NODES != 100)   // [DENSITY dev] printed only for non-default runs, so default outputs are unchanged
+    {
+      NS_LOG_UNCOND ("[SCEN] numNodes=" << NUM_NODES);
+    }
+  if (NUM_SOURCES != 10 || PACKET_RATE_PPS != 0.033)   // [LIVE demo] printed only for non-default runs
+    {
+      NS_LOG_UNCOND ("[SCEN] numSources=" << NUM_SOURCES << " packetRate=" << PACKET_RATE_PPS);
+    }
   // [A2] validate routing selection
   NS_ABORT_MSG_UNLESS (routingType == "trustq" || routingType == "aquasim-hhvbf",
                        "--routing must be trustq or aquasim-hhvbf, got " << routingType);

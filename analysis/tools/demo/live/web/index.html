@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G103 CCMF live demonstration</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div>
+      <div class="title">G103 · CCMF live demonstration</div>
+      <div class="sub">Passive multi-observer detection of selective forwarding in an underwater acoustic sensor network
+        (HH-VBF routing, ns-3.41 + Aqua-Sim-NG)</div>
+    </div>
+  </div>
+  <div class="topright">
+    <span id="disk" class="muted small"></span>
+    <span id="status" class="pill idle">Connecting</span>
+  </div>
+</header>
+
+<main>
+  <section id="left">
+    <div class="card" id="paramsCard">
+      <div class="cardhead">
+        <h2>Parameters of the next run</h2>
+        <span class="muted small" title="The same values are in this file; edit either one">live/parameters.ini</span>
+      </div>
+      <div id="fileNote" class="note hidden"></div>
+      <form id="paramForm" autocomplete="off" onsubmit="return false"></form>
+      <div id="estimate" class="muted small"></div>
+      <div id="paramMsg" class="msg"></div>
+      <div class="buttons">
+        <button id="runBtn" class="primary" title="Save the values to parameters.ini and run the pipeline">&#9654; Run simulation</button>
+        <button id="saveBtn" title="Write the values to parameters.ini without running">Save to file</button>
+        <button id="stopBtn" class="danger" disabled>Stop</button>
+      </div>
+      <label class="check"><input type="checkbox" id="autorun"> Run automatically when parameters.ini is saved in VS Code</label>
+    </div>
+
+    <div class="card" id="runCard">
+      <div class="cardhead"><h2>Run progress</h2><span id="runClock" class="muted small"></span></div>
+      <ol id="stages" class="stages"></ol>
+      <div class="bar"><div id="barFill"></div></div>
+      <pre id="log" class="log" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section id="right">
+    <div class="runbar">
+      <label>Run shown <select id="runSel"></select></label>
+      <label id="setBox" class="hidden" title="This run varied one setting: choose the value whose network, threshold table and top nodes are shown">Value shown <select id="setSel"></select></label>
+      <label class="check"><input type="checkbox" id="follow" checked> Show each new run when it finishes</label>
+    </div>
+    <div id="runDesc" class="rundesc muted"></div>
+    <nav class="tabs" role="tablist">
+      <button data-tab="anim" class="active" role="tab">Network animation</button>
+      <button data-tab="results" role="tab">Results</button>
+      <button data-tab="graphs" role="tab">Graphs</button>
+      <button data-tab="validated" role="tab">Validated results (locked)</button>
+    </nav>
+
+    <div id="tab-anim" class="tab active">
+      <div class="animwrap">
+        <div class="canvasbox" id="canvasbox">
+          <canvas id="cv"></canvas>
+          <div id="tip" class="tip hidden"></div>
+          <div id="animMsg" class="overlay">Loading ...</div>
+          <div id="story" class="story hidden"></div>
+        </div>
+        <aside class="animside">
+          <div id="stats" class="stats"></div>
+          <h3>Most suspicious nodes now <span class="muted small">(CCMF)</span></h3>
+          <div id="suspects" class="suspects"></div>
+          <h3 id="evTitle">Latest events</h3>
+          <div id="events" class="events"></div>
+          <h3>Selected node</h3>
+          <div id="nodeInfo" class="nodeinfo muted small">Click a node in the network.</div>
+        </aside>
+      </div>
+      <div class="controls">
+        <button id="play" class="primary" title="Play / pause (space)">&#9654;</button>
+        <input type="range" id="time" min="0" max="3000" step="0.1" value="0" aria-label="Simulated time">
+        <span id="tlabel" class="mono">0.0 s</span>
+        <label>Speed <select id="speed">
+          <option value="0.25">0.25x</option><option value="1">1x</option><option value="5">5x</option>
+          <option value="15">15x</option><option value="30" selected>30x</option><option value="60">60x</option>
+          <option value="120">120x</option></select></label>
+        <label>View <select id="view"><option value="3d">3-D</option><option value="top">From above</option>
+          <option value="side">From the side</option></select></label>
+      </div>
+      <div class="controls toggles">
+        <label class="check"><input type="checkbox" id="o_tx" checked> Packets and relays</label>
+        <label class="check"><input type="checkbox" id="o_obs"> Observers' records</label>
+        <label class="check"><input type="checkbox" id="o_col"> Collisions</label>
+        <label class="check"><input type="checkbox" id="o_sus" checked> CCMF suspicion</label>
+        <label class="check"><input type="checkbox" id="o_rev"> Reveal ground truth</label>
+        <span class="sep"></span>
+        <button id="f_del">Follow a delivered packet</button>
+        <button id="f_drop">Follow a dropped packet</button>
+        <button id="f_col">Show a collision</button>
+        <button id="f_off" class="hidden">Stop following</button>
+      </div>
+      <div class="timeline"><canvas id="tl"></canvas></div>
+      <div id="legend" class="legend"></div>
+    </div>
+
+    <div id="tab-results" class="tab">
+      <div id="resTables"></div>
+      <div class="card">
+        <div class="cardhead"><h2>Change CCMF's flag threshold</h2><span class="muted small">recomputed here from every node's score in this run</span></div>
+        <div id="thrBox"></div>
+      </div>
+      <div class="card"><div class="cardhead"><h2 id="topTitle">Network 1: the most suspicious nodes according to CCMF</h2></div>
+        <div id="topBox"></div></div>
+      <details class="card"><summary>Terminal summary of this run (summary.txt)</summary><pre id="summaryTxt" class="log"></pre></details>
+    </div>
+
+    <div id="tab-graphs" class="tab"><div id="graphs" class="gallery"></div></div>
+
+    <div id="tab-validated" class="tab"><div id="validated"><p class="muted">Loading ...</p></div></div>
+  </section>
+</main>
+<div id="lightbox" class="lightbox hidden"><img alt=""><div class="cap"></div></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -15,7 +15,7 @@ from multiprocessing import Pool
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 FR = os.path.abspath(os.path.join(HERE, "..", ".."))
-MD = os.path.expanduser("~/uwsn-runs/stageF_dev/method_dev_2026-10-28")
+MD = os.path.join(os.environ.get("UWSN_RUNS") or os.path.expanduser("~/uwsn-runs"), "stageF_dev/method_dev_2026-10-28")
 sys.path.insert(0, f"{MD}/code"); sys.dont_write_bytecode = True
 SINK = 1; PIPE_W = 400.0; RANGE = 1000.0; C_SOUND = 1500.0
 CHECK_T = tuple(range(300, 3001, 300))

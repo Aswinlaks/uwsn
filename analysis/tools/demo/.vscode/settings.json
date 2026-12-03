@@ -1,0 +1,10 @@
+{
+  // Links to the live dashboard open inside VS Code (its built-in Simple Browser) instead of an outside browser.
+  "workbench.externalUriOpeners": {
+    "localhost:8765": "simpleBrowser.open",
+    "127.0.0.1:8765": "simpleBrowser.open"
+  },
+  // The simulated networks are large: keep them out of VS Code's file watching and search.
+  "files.watcherExclude": { "**/runs/**": true, "**/video_work/**": true },
+  "search.exclude": { "**/runs/**": true, "**/video_work/**": true }
+}

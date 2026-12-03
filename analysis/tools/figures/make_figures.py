@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MD = os.path.expanduser("~/uwsn-runs/stageF_dev/method_dev_2026-10-28")
+MD = os.path.join(os.environ.get("UWSN_RUNS") or os.path.expanduser("~/uwsn-runs"), "stageF_dev/method_dev_2026-10-28")
 V4 = json.load(open(f"{MD}/val4/out/val4_results.json"))
 INK, INK2, MUTED, GRID, AXIS = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
 STYLE = {  # method -> (label, colour, marker, filled)

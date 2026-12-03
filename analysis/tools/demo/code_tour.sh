@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
 # Code tour: opens each part of the project's code in VS Code at the line that does it. These are the files the demo
-# and the pipeline run; the public repository (https://github.com/chethana100/uwsn) holds the study code at the path
-# printed with each stop (the logging is there as a patch). Stops 14-18 (one-command pipeline, 14 Nov) are new and
-# not yet in the repository; its copy of run_demo.py predates the 14 Nov fixes (map positions, tie rule).
+# and the pipeline run; every stop opens the file in this repository, at the path printed with the stop.
 #   ./code_tour.sh             list the stops
 #   ./code_tour.sh 6           open stop 6 in VS Code
 #   ./code_tour.sh 6 --print   show stop 6 in the terminal instead
 #   ./code_tour.sh data        show the files of the most recently simulated demo network
 set -u
 cd "$(dirname "$0")" || exit 1
-SIM=~/uwsn-runs/stageF_dev/ca_comparison_2026-10-23/simcopy/ns-3.41
-PY=~/uwsn-runs/stageF_dev/method_dev_2026-10-28/code
-EMU=~/uwsn-runs/stageF_dev/bpipe_dev
+ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"   # the repository checkout
+SIM="$ROOT"
+PY="$ROOT/analysis/runtime/stageF_dev/method_dev_2026-10-28/code"
+EMU="$ROOT/analysis/runtime/stageF_dev/bpipe_dev"
 DEMO=$PWD
 PL=$PWD/pipeline
 RT=src/aqua-sim-ng/model/aqua-sim-routing-trustq-vbf.cc

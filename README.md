@@ -7,7 +7,7 @@ Final-year project 23CSE498 · Group 103 · Department of Computer Science and E
 **Project website:** https://aswinlaks.github.io/uwsn-trust-aware-vbf-docs/
 
 This repository contains the simulation platform and analysis code of the project. It is built on
-[ns-3.41](https://www.nsnam.org/) with the Aqua-Sim Next Generation underwater module (included as a git submodule).
+[ns-3.41](https://www.nsnam.org/) with the Aqua-Sim Next Generation underwater module (included in `src/aqua-sim-ng`).
 
 ## What the project studies
 
@@ -43,33 +43,49 @@ All results come from simulation. Studies A–C: [project/RESULTS.md](project/RE
 | Path | Content |
 |---|---|
 | `scratch/uwsn-trustq-attack.cc` | project scenario: 100 nodes, HH-VBF routing, selective-forwarding insiders, meandering-current mobility |
-| `src/aqua-sim-ng/` | Aqua-Sim-NG module (git submodule), including the project's `AquaSimTrustQVBF` routing used in HH-VBF mode |
+| `src/aqua-sim-ng/` | Aqua-Sim-NG module, including the project's `AquaSimTrustQVBF` routing used in HH-VBF mode and the physical layer's channel-state logging and noise options |
 | `analysis/runargs.sh` | wrapper used to run every simulation |
 | `analysis/stageE/` | passive observer (`e1/observer.py`, `e1/geom.py`) and early-stage evaluation code |
 | `analysis/studies/` | analysis code of Studies A, B and C and of CCMF (development, validations, sensitivity analysis, comparison across settings), copied as run (see its README) |
-| `analysis/tools/` | live demonstration, one-command pipeline (`demo/run_pipeline.sh`; see `demo/HOW_TO_RUN.md`), simulation video and figure scripts |
+| `analysis/tools/` | live demonstration, one-command pipeline (`demo/run_pipeline.sh`; see `demo/HOW_TO_RUN.md`), live dashboard, simulation video and figure scripts |
+| `analysis/runtime/` | what the demonstration, the pipeline and the dashboard read at run time: the method code, the frozen values and the clean calibration networks (see its README) |
+| `setup.sh` | one-time setup of a checkout: Python packages and the simulator build |
+| `archive/early_experiments/` | the first experiments' scripts and result files (September 2026), kept as they were |
 | `project/` | installation guide, reproduction steps, results and limitations |
 | `README_NS3.md` | the original ns-3 README |
 
 ## Quick start
 
-See [project/INSTALL.md](project/INSTALL.md) for the full installation guide.
+Ubuntu 22.04 (native or WSL2) with `build-essential`, `cmake`, `python3`, `python3-pip` and `git`; see
+[project/INSTALL.md](project/INSTALL.md) for the details.
 
 ```
-git clone --recurse-submodules https://github.com/chethana100/uwsn.git
+git clone https://github.com/Aswinlaks/uwsn.git
 cd uwsn
-./ns3 configure --enable-examples --enable-tests
-./ns3 build
+./setup.sh                                   # once: Python packages and the simulator build (about 15-30 minutes)
+analysis/tools/demo/run_pipeline.sh          # the whole project: 12 fresh networks, results, graphs and video
+```
+
+The pipeline simulates fresh networks with ns-3, lets every passive observer record what it overheard, scores every
+node with CCMF and the adapted published methods, then reveals the ground truth and writes the run's results, graphs
+and simulation video to `analysis/tools/demo/results/`. The quick demo (`analysis/tools/demo/run_demo.sh`), the live
+dashboard (`analysis/tools/demo/live/start_dashboard.sh`) and all the options are described in
+[analysis/tools/demo/HOW_TO_RUN.md](analysis/tools/demo/HOW_TO_RUN.md); in VS Code, open `analysis/tools/demo` and use
+**Terminal > Run Task**.
+
+One simulation on its own:
+
+```
 mkdir -p out/run_41
 ./ns3 run "uwsn-trustq-attack --tag=v1 --run=41 --routing=trustq --priorityScale=0 --attackerFraction=0.2 --dropProbability=0.75" --cwd=out/run_41
 ```
 
-This runs one network of the standard attack condition and writes its trace, metadata and logs into `out/run_41`.
-
 ## What is not in this repository
 
-Ground truth and labels, raw simulation traces, the emulated opportunity tables, the research paper and the project
-report are not published here.
+Raw simulation traces, ground truth and the opportunity tables of the evaluations, the records of the Phase III
+validations, the research paper and the project report are not published here. The demonstration, the pipeline and
+the dashboard do not need them: they simulate their own networks and use the frozen values and the clean calibration
+networks in `analysis/runtime/`.
 
 ## Licence
 

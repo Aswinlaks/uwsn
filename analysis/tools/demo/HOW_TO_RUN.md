@@ -1,15 +1,98 @@
-# Running the project from VS Code (G103, external review 16 Nov 2026)
+# Running the project from VS Code (G103; live dashboard added 23 Nov 2026)
 
-> **In this repository** these files are in `analysis/tools/demo`. They are kept as they were run on the project machine, where the folder is `~/uwsn-runs/stageF_dev/final_review_2026-11-10/demo`, and they need that machine's data layout (see [`../README.md`](../README.md)).
+Everything below runs from this folder of the repository, `analysis/tools/demo`, after a one-time `./setup.sh` at the
+repository root.
 
-Everything below runs from this folder: `~/uwsn-runs/stageF_dev/final_review_2026-11-10/demo`.
+## 0. The live dashboard: the whole demonstration inside VS Code
+
+One VS Code tab shows the parameters, the run as it happens, the results, the graphs, an animation of the simulated
+network and the locked validated results. Nothing opens outside VS Code.
+
+**Start it**
+1. Open this folder in VS Code (section 1).
+2. **Terminal > Run Task... > UASN 0: Live dashboard inside VS Code.** The terminal prints `http://localhost:8765`.
+3. **Ctrl+click** that link. VS Code opens it in a tab of its built-in Simple Browser. If VS Code asks how to open it,
+   choose **Open in simple browser**. Alternatively, press **Ctrl+Shift+P**, run **Simple Browser: Show**, and paste
+   the link.
+4. Drag the tab wherever you want it, for example beside the code.
+
+**Change a value and run**
+- **From the form (left panel):** edit any value and press **Run simulation**. The values are written to
+  `live/parameters.ini` and the pipeline starts. The log, the stage list and the progress bar follow the run live.
+  When it ends, every tab switches to the new run.
+- **From the file:** open `live/parameters.ini` in VS Code, change a value (for example `nodes = 140`), and save with
+  **Ctrl+S**. The form shows the new values at once. If **Run automatically when parameters.ini is saved** is ticked,
+  the run starts by itself within about 3 s.
+- Values that differ from the run on screen are outlined in orange.
+- **What can be changed:**
+
+| Group | Values |
+|---|---|
+| Network | nodes, speed, noise |
+| Traffic (packet count) | sources, packet_rate (packets per second per source). The packet count is shown below the form. |
+| Attack | attackers (%), drop (drop probability), mode (plain / adaptive), liars (none / worst / camo / vouch) |
+| Detection | threshold (CCMF's flag threshold: `frozen` or a number) |
+| Run | networks |
+| Vary one setting | vary (none, nodes, speed, sources, packet_rate, attackers or drop) and values (2 to 6 values, separated by commas, e.g. `60, 100, 140`) |
+
+- **Vary one setting** (the same as task UASN 3): choose a setting in `vary` and type its values. The run repeats with
+  each value on the same networks (seeds); the varied setting's own field is crossed out. Then:
+  - **Results** starts with a table of every method's AUC at each value, followed by each value's full table;
+  - **Graphs** draws every measure against the varied setting;
+  - **Value shown**, a menu that appears above the tabs, chooses whose network is animated and whose scores the threshold
+    slider and the top-ten table use. The first value is animated when the run ends; any other value is prepared the
+    first time it is chosen (about 15 s).
+  - Limits: at most 96 networks in all (for example 3 values x 12 networks, about 2.5 minutes).
+- A standard run of 12 networks takes about 1 minute: about 45 s for the pipeline and about 10 s for the animation data.
+- A run also adds about 1 GB to `runs/`. The dashboard refuses to start a run if C: would fall below 15 GB free.
+
+**The tabs**
+- **Network animation.** The first network of the run, drawn from its own logs, in 3-D:
+  - drag to rotate, scroll to zoom, use the time slider and the speed menu;
+  - packets travel hop by hop; the rings are acoustic transmissions (1 km range);
+  - red crosses are drops by insiders; green marks packets reaching the sink;
+  - the glow and blue rings show CCMF's suspicion and its flags, recomputed from the evidence available every
+    300 s of simulated time.
+  - **Follow a delivered packet** and **Follow a dropped packet** replay one real packet in slow motion. They show:
+    - the 400 m pipe from each relay towards the sink;
+    - each relay's hold time;
+    - the nodes that stand down;
+    - the insider that drops the packet.
+  - **Show a collision** replays a real case where an honest relay was not heard by an observer because two
+    transmissions overlapped. This is why silence alone is not proof.
+  - Tick **Observers' records** to see every MATCH or SILENT record as it is made. Tick **Reveal ground truth** to see
+    which nodes were insiders.
+  - Click a node, or a bar in **Most suspicious nodes now**, to see its counts and score.
+- **Results.** The run's table, the same as the terminal shows: AUC with its 95% interval, droppers caught, false
+  alarms, and caught at 5% false alarms. Also on this tab:
+  - a **threshold slider** for CCMF. It recomputes caught and false alarms from every node's score, moves the point on
+    the ROC chart, and the animation's flags follow it. **Save to parameters.ini** keeps the chosen value;
+  - the ten most suspicious nodes of network 1, with the truth.
+- **Graphs.** The run's own graphs (figures/). Click a graph to enlarge it.
+- **Validated results (locked).** The record and report of every study:
+  - validations 1-5;
+  - the comparison across settings;
+  - the sensitivity analysis;
+  - Phase III Tiers 1-4.
+
+  They are shown exactly as stored. Each file's md5 is checked against its study's outputs manifest each time the tab
+  opens. The paper's and report's figures are below them.
+
+**Runs made outside the dashboard** (tasks 1-3, or `./run_pipeline.sh` in a terminal) also appear in the dashboard
+when they finish. Their animation is prepared the first time it is shown, which takes about 10 s.
+
+**Packet count** (`sources`, `packet_rate`) uses the simulator's `--numSources` and `--packetRate` options (wrapper
+`../simlive/runargs_live.sh`). In this repository one simulator build carries every option; at the default values it
+writes exactly what the validated copy wrote.
+
+Stop the dashboard with Ctrl+C in its terminal. Runs are not affected.
 
 ## 1. Open the folder in VS Code
 
 In the Ubuntu (WSL) terminal:
 
 ```
-cd ~/uwsn-runs/stageF_dev/final_review_2026-11-10/demo
+cd analysis/tools/demo          # from the repository root
 code .
 ```
 
@@ -19,15 +102,16 @@ code .
 
 | Task | What it does | Time |  
 |---|---|---|
+| UASN 0 | Live dashboard inside VS Code (section 0) | starts at once |
 | UASN 1 | Full pipeline, standard setting: simulation, results, graphs, video | about 4 min |
 | UASN 2 | Full pipeline, with your own setting (VS Code asks for each value; press Enter to keep the default) | depends on the setting |
 | UASN 3 | Vary one setting (e.g. nodes = 70,100,140): every graph is drawn against it | about 2.5 min plus the video |
 | UASN 4 | Quick demo: 12 networks, table only | about 40 s |
-| UASN 5 | Redraw the report's and slides' figures from the stored results and check them against the printed copies | about 20 s |
-| UASN 6 | Open the latest results folder in Windows Explorer | instant |
+| UASN 5 | Redraw the report's and slides' figures from the stored results and check them against the printed copies (project machine only: the stored results and the report are not in this repository) | about 20 s |
+| UASN 6 | Open the latest run inside VS Code (summary and graphs) | instant |
 | UASN 7 | Code tour (where each step is implemented) | instant |
 
-When a pipeline task finishes, its results folder opens by itself.
+When a pipeline task finishes, its summary and graphs open inside VS Code (and the live dashboard shows the run).
 
 ## 3. The same in the terminal
 
@@ -38,6 +122,7 @@ When a pipeline task finishes, its results folder opens by itself.
 ./run_pipeline.sh --speed 0.6                      # faster drift
 ./run_pipeline.sh --attack adaptive                # insiders drop only while they have fewer neighbours than usual
 ./run_pipeline.sh --liars worst                    # insiders also lie as observers (worst | camo | vouch)
+./run_pipeline.sh --sources 20 --rate 0.05         # more traffic: 20 sources, one packet every 20 s each (2,880 packets)
 ./run_pipeline.sh --sweep nodes=70,100,140         # graphs against the number of nodes
 ./run_pipeline.sh --sweep attackers=10,20,30,40    # graphs against the share of insiders
 ./run_pipeline.sh --video full                     # 1920x1080 video (about 7 min); default is quick (1280x720, about 3 min)
@@ -87,7 +172,7 @@ Then:
 - **Settings fixed in the scenario:**
   - the 3 km x 3 km x 2.5 km volume;
   - the 1 km acoustic range and the 400 m pipe radius;
-  - 10 sources, each sending one packet every 30 s;
+  - the traffic window (packets from 2 s to 2,900 s; the number of sources and their rate can be changed, see section 0);
   - the 3,000 s run.
 
   The observers' geometry uses the same range and pipe radius, so changing them means rebuilding the simulator and recalibrating.
@@ -111,5 +196,5 @@ Then:
 - Keep at least 15 GB free on C:. A network takes about 85 MB while it runs; afterwards all but the first network of each setting are gzipped.
 - **Fallbacks if something fails live:**
   - `./run_pipeline.sh --again results/<a folder>` redoes a stored run without simulating;
-  - `./run_demo.sh --replay --seed 5032 --liars worst` reproduces the report's demo figure in about 7 s.
-- Rehearsed runs (14 Nov) are in `results/`: the standard setting with its video, 140 nodes, and the sweep over 70, 100 and 140 nodes.
+  - `./run_demo.sh --replay --seed 5032 --liars worst` reproduces the report's demo figure in about 7 s, once those
+    networks have been simulated (`./run_demo.sh --seed 5032 --liars worst`, about 40 s).

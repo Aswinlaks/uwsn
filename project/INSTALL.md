@@ -7,39 +7,45 @@
 | Operating system | Ubuntu 22.04 (native or under WSL2) |
 | C++ toolchain | g++ with C++17 support, CMake 3.13 or later, Ninja or Make |
 | Python | 3.10 (for `./ns3` and the analysis scripts) |
-| Python packages | NumPy 1.23.5 (analysis); matplotlib (figures only) |
-| Git | with submodule support |
+| Python packages | NumPy 1.23.5, matplotlib 3.10.9, Pillow 12.3.0, imageio-ffmpeg 0.7.0 (pinned in `analysis/requirements.txt`; `./setup.sh` installs them into `analysis/.pylib`) |
+| Git | any recent version |
 
 Install the build tools on Ubuntu:
 
 ```
 sudo apt update
-sudo apt install -y g++ cmake ninja-build python3 python3-pip git
-python3 -m pip install numpy==1.23.5
+sudo apt install -y build-essential cmake ninja-build python3 python3-pip git
 ```
+
+The pinned NumPy needs Python 3.8 to 3.11. Ubuntu 24.04 ships Python 3.12, so use Ubuntu 22.04 there (for WSL:
+`wsl --install -d Ubuntu-22.04`).
 
 ## 1. Get the code
 
-The Aqua-Sim-NG module is a git submodule, so clone with `--recurse-submodules`:
+Everything, including the Aqua-Sim-NG module, is in the repository:
 
 ```
-git clone --recurse-submodules https://github.com/chethana100/uwsn.git
+git clone https://github.com/Aswinlaks/uwsn.git
 cd uwsn
 ```
 
-If you already cloned without it, run `git submodule update --init --recursive`.
-
-## 2. Configure and build
-
-The project used the default build profile with examples and tests enabled:
+## 2. Set up (once)
 
 ```
-./ns3 configure --enable-examples --enable-tests
-./ns3 build
+./setup.sh
 ```
 
-The first build takes a while. The scenario is compiled from `scratch/uwsn-trustq-attack.cc` into the target
-`uwsn-trustq-attack`.
+It checks the tools, installs the pinned Python packages into `analysis/.pylib` and builds the simulator with the
+settings every run of the project used:
+
+```
+./ns3 configure --build-profile=default --disable-examples --disable-tests --enable-modules='aqua-sim-ng;applications'
+./ns3 build uwsn-trustq-attack
+```
+
+The first build takes about 15-30 minutes. If the computer has little memory, use fewer parallel jobs:
+`JOBS=2 ./setup.sh`. The scenario is compiled from `scratch/uwsn-trustq-attack.cc` into
+`build/scratch/ns3.41-uwsn-trustq-attack-default`.
 
 ## 3. Check the scenario
 
@@ -62,8 +68,17 @@ The run directory then holds `v1_41.tr` (trace), `v1_41_meta.csv`, `v1_41_trust.
 evaluator) are printed to the terminal; redirect them to a file if you want to keep them.
 
 `analysis/runargs.sh` is the wrapper the authors used for every run; it calls the same program with `--tag=v1` and
-writes `stdout.log` and `stderr.log`, but contains the absolute build path of the authors' machine. Adapt its two paths
-before using it elsewhere.
+writes `stdout.log` and `stderr.log` (usage: `analysis/runargs.sh <outdir> --run=41 --routing=trustq --priorityScale=0 ...`).
+
+## 5. Run the whole project
+
+```
+analysis/tools/demo/run_pipeline.sh --networks 2 --video none     # a short first test (about 20 s)
+analysis/tools/demo/run_pipeline.sh                               # the standard run: 12 networks with the video
+```
+
+See [analysis/tools/demo/HOW_TO_RUN.md](../analysis/tools/demo/HOW_TO_RUN.md) for every option, the quick demo, the
+live dashboard and the VS Code tasks.
 
 ## Next steps
 

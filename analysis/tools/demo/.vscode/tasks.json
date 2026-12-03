@@ -1,12 +1,20 @@
 {
   // UASN project (G103): run everything from VS Code.  Terminal > Run Task... (or Ctrl+Shift+P, "Tasks: Run Task").
-  // Ctrl+Shift+B runs task 1.  Every task runs a script in this folder; the same commands work in the terminal.
+  // Ctrl+Shift+B runs task 1. Task 0 starts the live dashboard (shown inside VS Code).  Every task runs a script in this folder; the same commands work in the terminal.
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "UASN 0: Live dashboard inside VS Code (parameters, run, results, graphs, network animation)",
+      "type": "shell",
+      "command": "./live/start_dashboard.sh",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
+    },
+    {
       "label": "UASN 1: Full pipeline, standard setting (simulation, results, graphs, video)",
       "type": "shell",
-      "command": "./run_pipeline.sh --open",
+      "command": "./run_pipeline.sh --vscode",
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": [],
       "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
@@ -14,14 +22,14 @@
     {
       "label": "UASN 2: Full pipeline, choose the setting",
       "type": "shell",
-      "command": "./run_pipeline.sh --nodes ${input:nodes} --attackers ${input:attackers} --drop ${input:drop} --speed ${input:speed} --attack ${input:attack} --liars ${input:liars} --networks ${input:networks} --video ${input:video} --open",
+      "command": "./run_pipeline.sh --nodes ${input:nodes} --attackers ${input:attackers} --drop ${input:drop} --speed ${input:speed} --attack ${input:attack} --sources ${input:sources} --rate ${input:rate} --liars ${input:liars} --networks ${input:networks} --video ${input:video} --vscode",
       "problemMatcher": [],
       "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
     },
     {
       "label": "UASN 3: Vary one setting (graphs against it)",
       "type": "shell",
-      "command": "./run_pipeline.sh --sweep ${input:sweepParam}=${input:sweepValues} --networks ${input:networks} --video ${input:video} --open",
+      "command": "./run_pipeline.sh --sweep ${input:sweepParam}=${input:sweepValues} --networks ${input:networks} --video ${input:video} --vscode",
       "problemMatcher": [],
       "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
     },
@@ -40,9 +48,9 @@
       "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
     },
     {
-      "label": "UASN 6: Open the latest results folder (graphs and video)",
+      "label": "UASN 6: Open the latest run inside VS Code (summary and graphs)",
       "type": "shell",
-      "command": "explorer.exe \"$(wslpath -w \"$(ls -td results/*/ | head -1)\")\" || true",
+      "command": "d=\"$(ls -td results/2*/ | head -1)\"; code -r \"$d/summary.txt\" $(ls \"$d\"figures/fig_overview.png \"$d\"figures/fig_sweep_panels.png \"$d\"figures/fig_map.png 2>/dev/null)",
       "problemMatcher": [],
       "presentation": { "reveal": "silent" }
     },
@@ -60,10 +68,12 @@
     { "id": "drop", "type": "promptString", "description": "Drop probability of an insider (0-1; standard 0.75)", "default": "0.75" },
     { "id": "speed", "type": "promptString", "description": "Median drift speed of the nodes, m/s (0.05-2; standard 0.3)", "default": "0.3" },
     { "id": "attack", "type": "pickString", "description": "Attack: plain, or adaptive (drops only while it has fewer neighbours than usual)", "options": ["plain", "adaptive"], "default": "plain" },
+    { "id": "sources", "type": "promptString", "description": "Source nodes sending data packets (1-40; standard 10)", "default": "10" },
+    { "id": "rate", "type": "promptString", "description": "Packets per second sent by each source (0.01-0.1; standard 0.033, about one every 30 s)", "default": "0.033" },
     { "id": "liars", "type": "pickString", "description": "What the insiders report when they act as observers", "options": ["none", "worst", "camo", "vouch"], "default": "none" },
     { "id": "networks", "type": "promptString", "description": "Networks to simulate per setting (2-48; 12 takes about 1 min)", "default": "12" },
     { "id": "video", "type": "pickString", "description": "Simulation video: quick (1280x720, about 3 min), full (1920x1080, about 7 min) or none", "options": ["quick", "full", "none"], "default": "quick" },
-    { "id": "sweepParam", "type": "pickString", "description": "Setting to vary", "options": ["nodes", "attackers", "drop", "speed"], "default": "nodes" },
+    { "id": "sweepParam", "type": "pickString", "description": "Setting to vary", "options": ["nodes", "attackers", "drop", "speed", "sources", "rate"], "default": "nodes" },
     { "id": "sweepValues", "type": "promptString", "description": "Values, comma-separated (e.g. 70,100,140 for nodes; 10,20,30,40 for attackers; 0.25,0.5,0.75,1 for drop)", "default": "70,100,140" }
   ]
 }

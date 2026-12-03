@@ -11,8 +11,8 @@ import json, os, pickle, sys
 from multiprocessing import Pool
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-MD = os.path.expanduser("~/uwsn-runs/stageF_dev/method_dev_2026-10-28")
-FR = os.path.expanduser("~/uwsn-runs/stageF_dev/final_review_2026-11-10")
+MD = os.path.join(os.environ.get("UWSN_RUNS") or os.path.expanduser("~/uwsn-runs"), "stageF_dev/method_dev_2026-10-28")
+FR = os.path.join(os.environ.get("UWSN_RUNS") or os.path.expanduser("~/uwsn-runs"), "stageF_dev/final_review_2026-11-10")
 sys.path.insert(0, f"{MD}/code"); sys.dont_write_bytecode = True
 import md, fv4, ffig                                                     # noqa: E402
 Q, tau, _, init = pickle.load(open(f"{FR}/demo/cache_setup.pkl", "rb"))

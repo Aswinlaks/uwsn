@@ -1,0 +1,13 @@
+0604fcbbe7b6eb2ee11cd0786cdd9bdb  figstudy/out/figstudy_results.json
+d6e88c061b12a932564e56cbdbddfde2  figstudy/out/figstudy_supp_D2.json
+1cd4cc300d8112af7d423ced2bf402ad  figstudy/out/figstudy_visibility.json
+8c7687f339281c7b5f1eb4f9e95094d9  figstudy/out/FIGSTUDY_REPORT.txt
+a6ab6f8e553e63828a47217d55e943c5  figstudy/out/FIGSTUDY_TABLES.md
+0485e11a7a5b8b9dd332ac50bfccd9d2  figstudy/evaluate.log
+e3b223bdf03947bded44471bbcc1391c  figstudy/supp_D2.log
+7774eb309bdbe2e8a5f3671a2d9e7b12  figstudy/supp_D2_attempt1_manifest_path_error.log
+6f52b5f8aedc8e7dcc1bbe608d87bec7  figstudy/FIGSTUDY_RECORD.md
+71e7295ade8528cc57e46b7cd6c149fe  code/fig_supp.py
+b00ccd69d453ca9c72239ea1b31e3be3  code/fig_visibility.py
+4115d3a56f620ad6184f67126922b381  code/fig_report.py
+d5e2baf46d02c99281d253decab84b8a  code/fig_record_tables.py

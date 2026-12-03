@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MD = os.path.expanduser("~/uwsn-runs/stageF_dev/method_dev_2026-10-28")
+MD = os.path.join(os.environ.get("UWSN_RUNS") or os.path.expanduser("~/uwsn-runs"), "stageF_dev/method_dev_2026-10-28")
 REL, MAN = "sens/out/sens_results.json", "sens/MANIFEST_SENSITIVITY_OUTPUTS.md5"
 want = {l.split()[1]: l.split()[0] for l in open(f"{MD}/{MAN}") if l.strip()}
 assert want[REL] == hashlib.md5(open(f"{MD}/{REL}", "rb").read()).hexdigest(), "results do not match their manifest"

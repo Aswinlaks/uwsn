@@ -15,7 +15,7 @@ from multiprocessing import Pool
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 FR = os.path.abspath(os.path.join(HERE, ".."))
-MD = os.path.expanduser("~/uwsn-runs/stageF_dev/method_dev_2026-10-28")
+MD = os.path.join(os.environ.get("UWSN_RUNS") or os.path.expanduser("~/uwsn-runs"), "stageF_dev/method_dev_2026-10-28")
 sys.path.insert(0, f"{FR}/pylib"); sys.path.insert(0, f"{MD}/code"); sys.dont_write_bytecode = True
 SEED, COND = 5008, "S75"
 RD = f"{FR}/demo/runs/{COND}/run_{SEED}"; TAB = f"{FR}/demo/runs/{COND}/O1_{COND}_run_{SEED}.csv"

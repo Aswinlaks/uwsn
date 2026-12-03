@@ -1,0 +1,60 @@
+--- /home/aswinlaks/ns-allinone-3.41/ns-3.41/src/aqua-sim-ng/model/aqua-sim-phy-cmn.cc	2026-10-02 11:38:08.581110562 +0530
++++ /home/aswinlaks/uwsn-runs/stageF_dev/ca_comparison_2026-10-23/simcopy/ns-3.41/src/aqua-sim-ng/model/aqua-sim-phy-cmn.cc	2026-10-23 12:45:00.731848820 +0530
+@@ -20,6 +20,8 @@
+ 
+ #include <string>
+ #include <vector>
++#include <iomanip>   // [PHYOBS] logging only
++#include <sstream>   // [PHYOBS] logging only
+ 
+ #include "ns3/nstime.h"
+ #include "ns3/simulator.h"
+@@ -41,6 +43,22 @@
+ NS_LOG_COMPONENT_DEFINE("AquaSimPhyCmn");
+ NS_OBJECT_ENSURE_REGISTERED(AquaSimPhyCmn);
+ 
++namespace {
++// [PHYOBS] logging only (development copy, ca_comparison 2026-10-23): one line per arrival, written where its fate is
++// decided. [PHYOBS] holds observer-visible fields only; [PHYEVAL] adds the MAC sender and packet uid for the evaluator.
++void
++PhyFateLog (uint32_t node, Time arrival, Time dur, bool ok, uint32_t tx, uint64_t uid)
++{
++  std::ostringstream a, b;
++  a << std::setprecision (17) << "[PHYOBS] node=" << node << " t=" << arrival.GetSeconds ()
++    << " dur=" << dur.GetSeconds () << " res=" << (ok ? "OK" : "UNDEC");
++  b << std::setprecision (17) << "[PHYEVAL] node=" << node << " t=" << arrival.GetSeconds ()
++    << " res=" << (ok ? "OK" : "UNDEC") << " tx=" << tx << " uid=" << uid;
++  NS_LOG_UNCOND (a.str ());
++  NS_LOG_UNCOND (b.str ());
++}
++} // namespace
++
+ AquaSimPhyCmn::AquaSimPhyCmn(void) :
+     m_powerLevels(1, 0.660),	/*0.660 indicates 1.6 W drained power for transmission*/
+     m_sinrChecker(NULL)
+@@ -493,6 +511,11 @@
+ 
+   MacHeader mach;
+   p->PeekHeader(mach);
++  if (asHeader.GetErrorFlag ())  // [PHYOBS] logging only: arrival undecodable from its start
++    {
++      PhyFateLog (AquaSimAddress::ConvertFrom (GetNetDevice ()->GetAddress ()).GetAsInt (), Simulator::Now (),
++                  CalcTxTime (asHeader.GetSize ()), false, mach.GetSA ().GetAsInt (), p->GetUid ());
++    }
+   if(mach.GetDemuxPType() == MacHeader::UWPTYPE_LOC) {
+     GetNetDevice()->GetMacLoc()->SetPr(pstamp.GetPr());
+   }
+@@ -836,6 +859,13 @@
+   // If some packets were receved during the TxTime of the original packet, then mark it as collided as well
+   //put the packet into the incoming queue  
+   asHeader.SetErrorFlag(m_collision_flag);
++  {  // [PHYOBS] logging only: final fate of an arrival accepted at its start (arrival start = now - transmit time)
++    MacHeader mach;
++    packet->PeekHeader (mach);
++    Time dur = CalcTxTime (asHeader.GetSize ());
++    PhyFateLog (AquaSimAddress::ConvertFrom (GetNetDevice ()->GetAddress ()).GetAsInt (), Simulator::Now () - dur, dur,
++                !m_collision_flag, mach.GetSA ().GetAsInt (), packet->GetUid ());
++  }
+   // Put the net device in RECV state immediately, if the net device was receiving packets after the original one, within the TxTime delay
+   if (m_collision_flag == true)
+   {

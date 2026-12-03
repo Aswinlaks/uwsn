@@ -8,6 +8,7 @@ values, no ground truth), reveal the ground truth, and write this run's results,
   ./run_pipeline.sh --sweep nodes=70,100,140     vary one setting: every graph is drawn against it (same seeds at each value)
   ./run_pipeline.sh --video full                 full-quality video (1920x1080, about 6 min to render); default quick (1280x720)
   ./run_pipeline.sh --again results/<run>        redo an earlier run from its stored simulations (no simulation, same output)
+  ./run_pipeline.sh --sources 20 --rate 0.05     more traffic (needs the demonstration simulator copy ../simlive)
 
 Everything a run writes goes to results/<date>_<time>_<setting>/: summary.txt, results.json, figures/, simulation_video.mp4.
 Seeds come from the demonstration range 5001-5999 (shared with run_demo.sh, never reused); no evaluation used them."""
@@ -18,7 +19,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))                       # demo/pipeline
 DEMO = os.path.dirname(HERE)                                              # demo (run_demo.sh, the simulated networks)
 FR = os.path.dirname(DEMO)
-MD = os.path.expanduser("~/uwsn-runs/stageF_dev/method_dev_2026-10-28")
+MD = os.path.join(os.environ.get("UWSN_RUNS") or os.path.expanduser("~/uwsn-runs"), "stageF_dev/method_dev_2026-10-28")
 sys.path.insert(0, f"{MD}/code"); sys.path.insert(0, DEMO); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 import md, md4, fv4, ffig                                                 # noqa: E402  (ffig: CCMF + adapted methods, one job)
 import run_demo                                                           # noqa: E402  (map, validated result, flag rule)
@@ -27,14 +28,15 @@ RUNS, RESULTS, CACHE = f"{DEMO}/runs", f"{DEMO}/results", f"{DEMO}/cache_setup.p
 FROZEN = json.load(open(f"{MD}/FIGSTUDY_FROZEN.json"))                   # thresholds + tie weights, clean calibration networks
 TH, PI = FROZEN["thresholds"], FROZEN["tie_weights"]
 SIM = f"{MD}/code/runargs_sc2.sh"            # ns-3.41 + Aqua-Sim-NG simulator copy with the numNodes and noise options
+SIM_LIVE = f"{FR}/simlive/runargs_live.sh"   # the same simulator plus --numSources and --packetRate (demonstration copy)
 PART = "PIPE"                                # prefix of this tool's extraction files (run_demo.sh uses DEMO)
-STD = {"nodes": 100, "attackers": 20.0, "drop": 0.75, "speed": 0.3, "attack": "plain", "noise": "off"}
+STD = {"nodes": 100, "attackers": 20.0, "drop": 0.75, "speed": 0.3, "attack": "plain", "noise": "off", "sources": 10, "rate": 0.033}
 METHODS = [("v4", "CCMF (proposed)"), ("g_CA_n2_k1", "Signori et al. (adapted)"), ("DONEGA_n1", "Donega et al. (adapted)"),
            ("WATCHDOG", "Watchdog (Marti et al., adapted)")]
 LIE = {"none": "truthful", "worst": "worst_G", "camo": "camo_G", "vouch": "vouch_G"}
 LIE_TXT = {"none": "truthful observers", "worst": "worst-case lying insiders", "camo": "camouflaged lying insiders",
            "vouch": "colluding (vouching) insiders"}
-SWEEPABLE = {"nodes": int, "attackers": float, "drop": float, "speed": float}
+SWEEPABLE = {"nodes": int, "attackers": float, "drop": float, "speed": float, "sources": int, "rate": float}
 B_BOOT, BOOT_SEED = 2000, 20261114
 B, D, G, R_, Y, Z = "\033[1m", "\033[2m", "\033[32m", "\033[31m", "\033[33m", "\033[0m"
 
@@ -46,12 +48,15 @@ def say(msg):
 # ------------------------------------------------------------------ settings
 def describe(s):
     return (f"{s['nodes']} nodes, {s['attackers']:g}% insiders, drop probability {s['drop']:g}, median speed {s['speed']:g} m/s"
-            + (", adaptive droppers" if s["attack"] == "adaptive" else "") + (", noisy channel" if s["noise"] == "on" else ""))
+            + (", adaptive droppers" if s["attack"] == "adaptive" else "") + (", noisy channel" if s["noise"] == "on" else "")
+            + (f", {s['sources']} sources" if s["sources"] != STD["sources"] else "")
+            + (f", {s['rate']:g} packets/s per source" if s["rate"] != STD["rate"] else ""))
 
 
 def label(s):
     return (f"n{s['nodes']}_a{s['attackers']:g}_p{s['drop']:g}_v{s['speed']:g}" + ("_adaptive" if s["attack"] == "adaptive" else "")
-            + ("_noise" if s["noise"] == "on" else ""))
+            + ("_noise" if s["noise"] == "on" else "") + (f"_src{s['sources']}" if s["sources"] != STD["sources"] else "")
+            + (f"_r{s['rate']:g}" if s["rate"] != STD["rate"] else ""))
 
 
 def sim_args(s):
@@ -66,7 +71,19 @@ def sim_args(s):
         a += " --ns3::AquaSimTrustQVBF::AttackMode=1"
     if s["noise"] == "on":
         a += fv4.NOPT
+    if s["sources"] != STD["sources"]:
+        a += f" --numSources={s['sources']}"
+    if s["rate"] != STD["rate"]:
+        a += f" --packetRate={s['rate']:g}"
     return a
+
+
+def sim_script(s):
+    """the validated simulator copy, unless the traffic differs from the validated one (then the demonstration copy)."""
+    if s["sources"] == STD["sources"] and s["rate"] == STD["rate"]:
+        return SIM
+    assert os.path.exists(SIM_LIVE), "the traffic options need the demonstration simulator copy (../simlive/build_simlive.sh)"
+    return SIM_LIVE
 
 
 def validated_cond(s):
@@ -83,6 +100,8 @@ def check(s):
     assert 0 <= s["attackers"] <= 60, "attackers: percent of the non-sink nodes, 0 to 60"
     assert 0 <= s["drop"] <= 1, "drop: probability, 0 to 1"
     assert 0.05 <= s["speed"] <= 2.0, "speed: median drift speed in m/s, 0.05 to 2"
+    assert 1 <= s["sources"] <= min(40, s["nodes"] - 1), "sources: 1 to 40 (and fewer than the nodes)"
+    assert 0.01 <= s["rate"] <= 0.1, "rate: packets per second per source, 0.01 to 0.1"
 
 
 # ------------------------------------------------------------------ simulation, observers, extraction
@@ -109,7 +128,7 @@ def simulate(jobs, par):
     while todo or run:
         while todo and len(run) < par:
             s, seed, rd = todo.pop(0)
-            cmd = f"{SIM} {rd} --run={seed} --routing=trustq --priorityScale=0{sim_args(s)}"
+            cmd = f"{sim_script(s)} {rd} --run={seed} --routing=trustq --priorityScale=0{sim_args(s)}"
             run.append((subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE, text=True), rd))
         time.sleep(0.5)
         for p, rd in list(run):
@@ -227,6 +246,8 @@ def parse():
     ap.add_argument("--speed", type=float, default=STD["speed"], help="median drift speed of the nodes, m/s (default 0.3)")
     ap.add_argument("--attack", choices=["plain", "adaptive"], default=STD["attack"], help="adaptive: drop only while the node has fewer neighbours than its own running average")
     ap.add_argument("--noise", choices=["off", "on"], default=STD["noise"], help="noisy channel: 7%% extra missed and corrupted receptions")
+    ap.add_argument("--sources", type=int, default=STD["sources"], help="source nodes sending data packets (default 10)")
+    ap.add_argument("--rate", type=float, default=STD["rate"], help="packets per second sent by each source (default 0.033, about one every 30 s)")
     ap.add_argument("--liars", choices=list(LIE), default="none", help="what the insiders report when they act as observers")
     ap.add_argument("--networks", type=int, default=12, help="networks simulated per setting (default 12)")
     ap.add_argument("--sweep", help="vary one setting, e.g. nodes=70,100,140 (nodes, attackers, drop or speed)")
@@ -234,6 +255,7 @@ def parse():
     ap.add_argument("--seed", type=int, help="first seed (default: the next unused demonstration seeds)")
     ap.add_argument("--again", help="results folder of an earlier run: redo it from its stored simulations")
     ap.add_argument("--open", action="store_true", help="open the results folder in Windows Explorer at the end")
+    ap.add_argument("--vscode", action="store_true", help="open the summary and the main graph inside VS Code at the end")
     return ap.parse_args()
 
 
@@ -241,8 +263,8 @@ def main():
     a = parse(); t_start = time.time()
     if a.again:                                                          # same settings, same seeds: nothing is simulated again
         old = json.load(open(os.path.join(a.again, "results.json")))["params"]
-        for k in ("nodes", "attackers", "drop", "speed", "attack", "noise", "liars", "networks", "sweep"):
-            setattr(a, k, old[k])
+        for k in ("nodes", "attackers", "drop", "speed", "attack", "noise", "liars", "networks", "sweep", "sources", "rate"):
+            setattr(a, k, old.get(k, STD.get(k)))
         a.seed = old["seeds"][0]
     base = {k: getattr(a, k) for k in STD}; base["attackers"] = float(base["attackers"])
     settings, sweep = [base], None
@@ -261,7 +283,8 @@ def main():
     stamp = datetime.datetime.now().strftime("%Y-%m-%d_%H%M%S")
     name = f"{stamp}_{label(base) if not sweep else 'sweep_' + sweep['param'] + '_' + '-'.join(f'{v:g}' for v in sweep['values'])}"
     out = f"{RESULTS}/{name}"; os.makedirs(f"{out}/figures")
-    params = {**{k: getattr(a, k) for k in ("nodes", "attackers", "drop", "speed", "attack", "noise", "liars", "networks", "sweep", "video")},
+    params = {**{k: getattr(a, k) for k in ("nodes", "attackers", "drop", "speed", "attack", "noise", "sources", "rate", "liars",
+                                            "networks", "sweep", "video")},
               "seeds": seeds, "settings": settings, "commands": [], "started": stamp}
     say(f"UASN pipeline: {len(settings)} setting(s) x {len(seeds)} networks (seeds {seeds[0]}-{seeds[-1]}); results -> {out}")
     for s in settings:
@@ -271,7 +294,7 @@ def main():
     for s in settings:
         for x in seeds:
             rd = f"{RUNS}/{label(s)}/run_{x}"
-            params["commands"].append(f"runargs_sc2.sh {rd} --run={x} --routing=trustq --priorityScale=0{sim_args(s)}")
+            params["commands"].append(f"{os.path.basename(sim_script(s))} {rd} --run={x} --routing=trustq --priorityScale=0{sim_args(s)}")
             if not os.path.exists(f"{RUNS}/{label(s)}/O1_{label(s)}_run_{x}.csv"):
                 assert not os.path.exists(rd), f"{rd} exists but has no observer table; remove it or use other seeds"
                 jobs.append((s, x, rd))
@@ -334,6 +357,12 @@ def main():
                        "insiders": sum(len(n["mal"]) for n in nets[label(s)]), "droppers": sum(len(n["active"]) for n in nets[label(s)]),
                        "methods": r, "roc": c} for s, r, c in zip(settings, res, curves)]}
     json.dump(R, open(f"{out}/results.json", "w"), indent=1)
+    nan = lambda v: None if v is None or not np.isfinite(v) else round(float(v), 6)                     # noqa: E731
+    json.dump({"methods": [m for m, _ in METHODS], "settings": [{"label": label(s), "networks": [
+        {"seed": x, "insiders": sorted(int(i) for i in n["mal"]), "droppers": sorted(int(i) for i in n["active"]),
+         "universe": sorted(int(i) for i in n["universe"]),
+         "scores": {m: {str(i): nan(v.get(m)) for i, v in Rn.items()} for m, _ in METHODS}}
+        for x, n, Rn in zip(seeds, nets[label(s)], scored[label(s)])]} for s in settings]}, open(f"{out}/scores.json", "w"))
     open(f"{out}/summary.txt", "w").write("\n".join(lines + [e.replace(D, "").replace(Z, "") for e in explain()] + [""] + top) + "\n")
     import plots
     figs = plots.all_figures(R, f"{out}/figures")
@@ -359,6 +388,11 @@ def main():
     print(f"\n{B}Results folder:{Z} {out}\nTotal time: {time.time() - t_start:.0f} s")
     if a.open:
         subprocess.run(f'explorer.exe "$(wslpath -w "{out}")"', shell=True)
+    if a.vscode:                                                         # VS Code's own terminal provides the code command
+        main_fig = f"{out}/figures/fig_sweep_panels.png" if sweep else f"{out}/figures/fig_overview.png"
+        if shutil.which("code"):
+            subprocess.run(["code", "-r", f"{out}/summary.txt", main_fig, f"{out}/figures/fig_map.png"])
+            print("      opened in VS Code: summary.txt and the graphs (the live dashboard also shows this run)")
 
 
 if __name__ == "__main__":

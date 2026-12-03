@@ -10,8 +10,8 @@ The result files are checked against their md5 manifests first (they are locked:
 Usage: ./make_report_figures.sh [--open]"""
 import datetime, hashlib, re, importlib.util, json, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); DEMO = os.path.dirname(HERE); FR = os.path.dirname(DEMO)
-ER = os.path.expanduser("~/uwsn-runs/stageF_dev/external_review_2026-11-16")
-MD = os.path.expanduser("~/uwsn-runs/stageF_dev/method_dev_2026-10-28")
+ER = os.path.join(os.environ.get("UWSN_RUNS") or os.path.expanduser("~/uwsn-runs"), "stageF_dev/external_review_2026-11-16")
+MD = os.path.join(os.environ.get("UWSN_RUNS") or os.path.expanduser("~/uwsn-runs"), "stageF_dev/method_dev_2026-10-28")
 sys.path.insert(0, f"{FR}/pylib"); sys.dont_write_bytecode = True
 import numpy as np                                                       # noqa: E402
 from PIL import Image                                                    # noqa: E402
@@ -64,7 +64,7 @@ def main():
     rows.append(("fig_auc_by_condition", "validation 4 (870 networks)", f"{out}/fig_auc_by_condition.png", f"{FR}/figures/fig_auc_by_condition.png"))
     alone("cmp", out, fs)
     rows.append(("fig_cmp_panels", "comparison across settings (1,200 networks)", f"{out}/comparison/fig_cmp_panels.png", f"{FR}/figures/comparison/fig_cmp_panels.png"))
-    env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}                 # the demo scores with its own numpy
+    env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH" or os.environ.get("UWSN_RUNS")}   # the demo scores with its own numpy (in a checkout: analysis/.pylib)
     r = subprocess.run([f"{DEMO}/run_demo.sh", "--replay", "--seed", "5032", "--liars", "worst"], env=env, capture_output=True, text=True, check=True)
     open(f"{out}/demo_run/demo_output_ansi.txt", "w").write(r.stdout)
     shutil.copy(f"{DEMO}/out/demo_S75_5032-5043_worst.png", f"{out}/demo_map_5032.png")

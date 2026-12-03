@@ -15,7 +15,7 @@ import argparse, glob, json, os, pickle, subprocess, sys, time
 from multiprocessing import Pool
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-MD = os.path.expanduser("~/uwsn-runs/stageF_dev/method_dev_2026-10-28")
+MD = os.path.join(os.environ.get("UWSN_RUNS") or os.path.expanduser("~/uwsn-runs"), "stageF_dev/method_dev_2026-10-28")
 sys.path.insert(0, f"{MD}/code"); sys.dont_write_bytecode = True
 import md, md4, fv2, fv4                                                 # noqa: E402  (fv4 imports md5: lying models)
 

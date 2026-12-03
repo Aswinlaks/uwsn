@@ -1,0 +1,17 @@
+# ns-3 build output (made by ./setup.sh or ./ns3)
+/build/
+/cmake-cache/
+/.lock-ns3*
+/testpy-output/
+# Python
+__pycache__/
+*.pyc
+/analysis/.pylib/
+# Written at run time by the analysis code, the demo, the dashboard and the pipeline
+# (the 10 clean calibration networks E1_E1_12..21 in out/ext and out/ext_dt are part of the repository)
+/analysis/runtime/stageF_dev/method_dev_2026-10-28/out/ext/*
+!/analysis/runtime/stageF_dev/method_dev_2026-10-28/out/ext/E1_E1_*.pkl
+/analysis/runtime/stageF_dev/method_dev_2026-10-28/out/ext_dt/*
+!/analysis/runtime/stageF_dev/method_dev_2026-10-28/out/ext_dt/E1_E1_*.npy
+/analysis/runtime/stageF_dev/method_dev_2026-10-28/out/ext_sp/
+/out/
