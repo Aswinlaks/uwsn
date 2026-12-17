@@ -1,0 +1,28 @@
+{
+ "banner": "Tier 5, V CLU75 against the oracle (descriptive; computed after the evaluation)",
+ "networks": 200,
+ "AUC": {
+  "oracle": 0.8767048266297954,
+  "CCMF_v6": 0.8136362831035799,
+  "CCMF_v5": 0.5629481635623926,
+  "best_adapted": 0.674482141656637,
+  "best_adapted_method": "Donega"
+ },
+ "v6_minus_oracle": -0.06306854352621549,
+ "v6_minus_oracle_ci95": [
+  -0.08915415193847391,
+  -0.04162002012477933
+ ],
+ "oracle_minus_best": 0.20222268497315843,
+ "oracle_minus_best_ci95": [
+  0.18413405486982837,
+  0.22008802084170206
+ ],
+ "v5_minus_oracle": -0.3137566630674028,
+ "v5_minus_oracle_ci95": [
+  -0.366009712987872,
+  -0.26213411985989754
+ ],
+ "insider_observers_per_network": 14.82,
+ "consistency": "v6, v5, v4 and the six adapted methods' AUCs equal tier5_results.json exactly"
+}

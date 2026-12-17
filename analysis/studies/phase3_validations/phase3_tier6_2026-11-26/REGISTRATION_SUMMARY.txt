@@ -1,0 +1,32 @@
+Registration summary (G103, CCMF Phase III, Tier 6 = validation 9)
+
+This registration fixes the plan of one prespecified validation of CCMF v7, for passive multi-observer attribution of
+selective forwarding in HH-VBF underwater acoustic sensor networks (Aqua-Sim-NG on ns-3.41).
+
+CCMF v7 is CCMF v6 (registered validation 8, https://osf.io/jyu5q/) with two changes. (1) In the credibility model,
+the chance that a relay forwarded depends on the event's stratum (the candidate's holding-time rank and position),
+set from the channel's clean commissioning networks, so that vouching insiders who claim that fellow insiders
+always forwarded become implausible; when this model is not confident, v7 keeps v6's own decision (check K9).
+(2) A pooled clear-channel component is fused beside v4's two medians over observers. With v6's discredited set
+and without the pooled component, v7's scoring gives v6's scores exactly (check K8). No new value was tuned.
+
+Comparators: CCMF v6, v5 and v4, and six adapted published methods (Signori et al. 2022, two variants; Donega et al.
+2026; the watchdog, Marti et al. 2000; ATEM, Liu et al. 2024; Almutairi, Carpent and Furnell 2024).
+
+Networks: 13 test conditions x 200 fresh networks (seeds 4101-4300) and 4 clean commissioning channels x 40 networks
+(seeds 4061-4100): the conditions of validation 8. None of these networks has been simulated when this plan is
+registered.
+
+Primary tests (Holm at familywise 0.025 in each family; network-cluster bootstrap B = 10,000, seed 20261127):
+- Family A (46 cells): superiority of CCMF v7 over the best of the six adapted methods in the 33 cells with lying
+  observers (worst-case, camouflaged and vouching liars), and non-inferiority (margin 0.01) in the 13 cells with
+  truthful observers.
+- Family B (46 cells): non-inferiority of CCMF v7 to CCMF v6 (margin 0.01).
+
+Secondary: the contribution of each change; the compact mode; v7 against v5 with vouching observers; v7 against an oracle in every lying cell;
+robustness when only half of the insiders lie or the liars are not insiders; credibility; detection and false alarms;
+reporting bytes; delivery.
+
+Files: TIER6_PLAN.md (the plan), MANIFEST_TIER6_FREEZE.md5 (md5 of every frozen file, including the simulator binary
+and the code), PHASE3_SEED_REGISTRY_TIER6_ADDENDUM.md (the seeds), ccmf_v7.py and m1s_model.py (the method),
+ft6_val.py (the evaluation), DEV_FINDINGS.md (the development record).

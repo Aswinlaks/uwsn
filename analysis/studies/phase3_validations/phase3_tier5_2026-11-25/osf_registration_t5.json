@@ -1,0 +1,19 @@
+{
+ "draft_registration": "6b06ff044ebcea671d1de55a",
+ "registration": "https://osf.io/jyu5q/",
+ "registration_id": "jyu5q",
+ "date_registered": "2026-11-25T15:30:48.700608Z",
+ "pending_embargo_approval": true,
+ "embargo_end_date": null,
+ "archiving": true,
+ "files_md5": {
+  "MANIFEST_TIER5_FREEZE.md5": "7efd0734f855fa13196431072a710e00",
+  "PHASE3_SEED_REGISTRY_TIER5_ADDENDUM.md": "7a2b691e1c9c604fdd40fc3bd0e5183c",
+  "REGISTRATION_SUMMARY.txt": "4f0ec160465bad96289683913ccd4bd3",
+  "TIER5_PLAN.md": "a106a074db02f12f99367cd0db0e37c5",
+  "ccmf_v6.py": "618c3d7a44d6570b32f448103447383c",
+  "ft5_val.py": "04177e102a36d566bef32499328f490a",
+  "m1_model.py": "bb6a804b26e1fd01caed531daafda6d1",
+  "patch_onoff.py": "88c3be557537c1ad3dd6776ea580b225"
+ }
+}

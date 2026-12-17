@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """The whole project in one command: simulate fresh HH-VBF networks with the chosen settings (ns-3.41 + Aqua-Sim-NG), let
-every passive observer record what it overhears, score every node with CCMF and the adapted published methods (frozen
-values, no ground truth), reveal the ground truth, and write this run's results, graphs and simulation video.
+every passive observer record what it overhears, score every node with CCMF v7 (the final method) and the six adapted
+published methods of validation 9 (its frozen code, calibration and thresholds; no ground truth), reveal the ground
+truth, and write this run's results and graphs.
 
   ./run_pipeline.sh                              standard setting: 100 nodes, 20% insiders, drop probability 0.75, 12 networks
   ./run_pipeline.sh --nodes 140 --attackers 30   change any setting (list below); graphs and video follow the new setting
   ./run_pipeline.sh --sweep nodes=70,100,140     vary one setting: every graph is drawn against it (same seeds at each value)
-  ./run_pipeline.sh --video full                 full-quality video (1920x1080, about 6 min to render); default quick (1280x720)
+  ./run_pipeline.sh --video quick                also render the November explanatory video of the first network (it explains
+                                                 CCMF v4, the method of the November review; full = 1920x1080, about 6 min)
   ./run_pipeline.sh --again results/<run>        redo an earlier run from its stored simulations (no simulation, same output)
   ./run_pipeline.sh --sources 20 --rate 0.05     more traffic (needs the demonstration simulator copy ../simlive)
 
-Everything a run writes goes to results/<date>_<time>_<setting>/: summary.txt, results.json, figures/, simulation_video.mp4.
+Everything a run writes goes to results/<date>_<time>_<setting>/: summary.txt, results.json, scores.json, figures/.
 Seeds come from the demonstration range 5001-5999 (shared with run_demo.sh, never reused); no evaluation used them."""
 import argparse, datetime, glob, json, os, pickle, shutil, subprocess, sys, time
 from multiprocessing import Pool
@@ -23,6 +25,7 @@ MD = os.path.join(os.environ.get("UWSN_RUNS") or os.path.expanduser("~/uwsn-runs
 sys.path.insert(0, f"{MD}/code"); sys.path.insert(0, DEMO); sys.path.insert(0, HERE); sys.dont_write_bytecode = True
 import md, md4, fv4, ffig                                                 # noqa: E402  (ffig: CCMF + adapted methods, one job)
 import run_demo                                                           # noqa: E402  (map, validated result, flag rule)
+import final_methods as FM                                                # noqa: E402  (CCMF v7 + validation 9's methods)
 
 RUNS, RESULTS, CACHE = f"{DEMO}/runs", f"{DEMO}/results", f"{DEMO}/cache_setup.pkl"
 FROZEN = json.load(open(f"{MD}/FIGSTUDY_FROZEN.json"))                   # thresholds + tie weights, clean calibration networks
@@ -31,8 +34,8 @@ SIM = f"{MD}/code/runargs_sc2.sh"            # ns-3.41 + Aqua-Sim-NG simulator c
 SIM_LIVE = f"{FR}/simlive/runargs_live.sh"   # the same simulator plus --numSources and --packetRate (demonstration copy)
 PART = "PIPE"                                # prefix of this tool's extraction files (run_demo.sh uses DEMO)
 STD = {"nodes": 100, "attackers": 20.0, "drop": 0.75, "speed": 0.3, "attack": "plain", "noise": "off", "sources": 10, "rate": 0.033}
-METHODS = [("v4", "CCMF (proposed)"), ("g_CA_n2_k1", "Signori et al. (adapted)"), ("DONEGA_n1", "Donega et al. (adapted)"),
-           ("WATCHDOG", "Watchdog (Marti et al., adapted)")]
+METHODS = [(k, lab) for k, lab, *_ in FM.METHODS]       # CCMF v7, Signori, Donega, Watchdog, ATEM, Almutairi, CCMF v4
+LEAD = FM.LEAD                                          # the method the top-10 list, the map and the animation follow
 LIE = {"none": "truthful", "worst": "worst_G", "camo": "camo_G", "vouch": "vouch_G"}
 LIE_TXT = {"none": "truthful observers", "worst": "worst-case lying insiders", "camo": "camouflaged lying insiders",
            "vouch": "colluding (vouching) insiders"}
@@ -155,8 +158,9 @@ def prepare_net(args):
 
 
 def score_net(args):
-    net, lie, Q, tau = args
-    return ffig.job((net, PART, lie if net["mal"] else "truthful", Q, tau))     # without insiders nobody can lie
+    """every method's node scores for each placement of the lies, and CCMF v7's credibility decision (final_methods)."""
+    net, liars, ch = args
+    return FM.score(net, md4.load_sp(net, PART), liars, ch)
 
 
 def compress(rds):
@@ -181,18 +185,59 @@ def roc(P, N):
     return fp.tolist(), tp.tolist()
 
 
-def measures(nets, scored):
-    """per method: pooled AUC, detection and false-alarm rates at the frozen thresholds (tie weights), detection at a matched
-    5% false-alarm rate; 95% network-cluster bootstrap intervals (as in the comparison across settings)."""
+def pools(nets, scored, comp, lie):
+    """per network (droppers' scores, honest nodes' scores) of one method's component at one placement of the lies; a node
+    the method cannot judge scores -inf (lowest), as in validation 9."""
+    out = []
+    for net, (S, _) in zip(nets, scored):
+        d = (S[lie] if lie in S else S["truthful"])[comp]; mal = set(net["mal"])
+        out.append((np.array([d.get(x, -np.inf) for x in sorted(net["active"])], float),
+                    np.array([d.get(x, -np.inf) for x in net["universe"] if x not in mal], float)))
+    return out
+
+
+def choose(nets, scored, liars):
+    """(component, placement) every method is shown with: with lying observers, its worse placement of the lies (GOOD or BAD
+    channel state; the lower pooled AUC), as in validation 9; Signori et al. at the better of its two variants."""
+    lies = FM.FAMILY[liars] if any(len(n["mal"]) for n in nets) else ("truthful",)
+
+    def worse(comp):
+        best = None
+        for lie in lies:
+            PN = pools(nets, scored, comp, lie); P = np.concatenate([p for p, _ in PN]); N = np.concatenate([n for _, n in PN])
+            a = md.auc(P, N) if len(P) and len(N) else None
+            if best is None or (a is not None and (best[1] is None or a < best[1])):
+                best = (lie, a)
+        return best
+    pick = {}
+    for m, _ in METHODS:
+        if m == "Signori":
+            c = [(v,) + worse(v) for v in FM.SIGNORI]; ok = [x for x in c if x[2] is not None]
+            comp, lie, _ = max(ok, key=lambda x: x[2]) if ok else c[-1]
+            pick[m] = (comp, lie)
+        else:
+            pick[m] = (m, worse(m)[0])
+    return pick
+
+
+def as_shown(S, pick):
+    """node -> {method: score} of one network, every method at the component and placement it is shown with."""
+    out = {}
+    for m, (comp, lie) in pick.items():
+        for x, v in (S[lie] if lie in S else S["truthful"])[comp].items():
+            out.setdefault(int(x), {})[m] = v
+    return out
+
+
+def measures(nets, scored, pick, th):
+    """per method: pooled AUC, detection and false-alarm rates at validation 9's thresholds (flagged = score above it),
+    detection at a matched 5% false-alarm rate; 95% network-cluster bootstrap intervals (as in the comparison across settings)."""
     K = len(nets); rng = np.random.Generator(np.random.PCG64(BOOT_SEED))
     draws = [rng.choice(K, size=K, replace=True) for _ in range(B_BOOT)] if K >= 4 else []
     out, curves = {}, {}
     for m, _ in METHODS:
-        PN = []
-        for net, R in zip(nets, scored):
-            mal = set(net["mal"]); g = lambda x: R.get(x, {}).get(m, -np.inf)      # noqa: E731
-            P = np.array([g(x) for x in sorted(net["active"])], float); N = np.array([g(x) for x in net["universe"] if x not in mal], float)
-            PN.append((P, N, flagged(P, TH[m], PI[m]), flagged(N, TH[m], PI[m])))
+        comp, lie = pick[m]
+        PN = [(P, N, flagged(P, th[m], 0.0), flagged(N, th[m], 0.0)) for P, N in pools(nets, scored, comp, lie)]
 
         def stat(ix):
             P = np.concatenate([PN[i][0] for i in ix]); N = np.concatenate([PN[i][1] for i in ix])
@@ -205,7 +250,8 @@ def measures(nets, scored):
         Pa = np.concatenate([p[0] for p in PN]); Na = np.concatenate([p[1] for p in PN])
         out[m] = {"AUC": full[0], "AUC_ci": ci(0), "det": full[1], "det_ci": ci(1), "FA": full[2], "FA_ci": ci(2),
                   "det_at_FA5": full[3], "det_at_FA5_ci": ci(3), "caught": sum(p[2] for p in PN), "active": int(len(Pa)),
-                  "false_alarms": sum(p[3] for p in PN), "honest": int(len(Na)), "threshold": TH[m], "tie_weight": PI[m]}
+                  "false_alarms": sum(p[3] for p in PN), "honest": int(len(Na)), "threshold": th[m], "tie_weight": 0.0,
+                  "component": comp, "placement": lie}
         curves[m] = roc(Pa, Na) if len(Pa) and len(Na) else None
     return out, curves
 
@@ -231,10 +277,26 @@ def table(res, s, liars, K):
 
 def explain():
     return [f"{D}AUC: chance that a true dropper is ranked above an honest node (1.0 perfect, 0.5 guessing), pooled over the networks.",
-            "Caught / false alarms: each method's frozen threshold (5% of honest nodes flagged on clean calibration networks); a node",
-            "exactly at a threshold counts with the frozen tie weight (only Donega's score ties there, at its maximum 1.0, weight 0.552).",
+            "Caught / false alarms: each method's threshold from validation 9 (it flags 5% of honest nodes on 40 clean networks of",
+            "this channel); a node is flagged when its score is above it. Lying observers: every method is shown at its worse",
+            "placement of the lies (GOOD or BAD channel state), as in the paper; Signori et al. at the better of its two variants.",
             "Caught at 5% f.a.: each method's ROC curve read at exactly 5% false alarms (the budget is matched, not calibrated).",
             f"95% intervals: network-cluster bootstrap ({B_BOOT} resamples); on a dozen networks they are wide.{Z}"]
+
+
+def validated9(cond, liars):
+    """validation 9's locked result for this condition and observer behaviour (final_methods checked the file's md5)."""
+    fam = {"none": "T", "worst": "W", "camo": "K", "vouch": "V"}[liars]; k = f"{fam}|{cond}"
+    e, p = FM.R6["cells"].get(k), FM.R6["primary_A_v7_vs_best"].get(k)
+    if not e or not p:
+        print(f"\n{D}Validation 9 tested {cond} with truthful observers only, not with {LIE_TXT[liars]}.{Z}"); return
+    best = {"Signori_n1": "Signori et al.", "Signori_n2": "Signori et al.", "Donega": "Donega et al.", "Watchdog": "Watchdog",
+            "ATEM": "ATEM", "Almutairi": "Almutairi et al."}[e["best_comp"]]
+    lo, hi = p["ci95"]
+    print(f"\n{B}Validated result (validation 9, {e['networks']} new networks of this condition, evaluated once){Z}")
+    print(f"  CCMF v7 {e['AUC']['CCMF_v7']:.3f} vs best published ({best}) {e['AUC_best_comp']:.3f}: difference {p['delta']:+.3f}, "
+          f"95% interval [{lo:+.3f}, {hi:+.3f}]; " + ("non-inferior" if p["kind"] == "noninf" else "better")
+          + (" (supported under Holm)" if p["supported_holm"] else " (NOT supported)"))
 
 
 # ------------------------------------------------------------------ main
@@ -251,7 +313,8 @@ def parse():
     ap.add_argument("--liars", choices=list(LIE), default="none", help="what the insiders report when they act as observers")
     ap.add_argument("--networks", type=int, default=12, help="networks simulated per setting (default 12)")
     ap.add_argument("--sweep", help="vary one setting, e.g. nodes=70,100,140 (nodes, attackers, drop or speed)")
-    ap.add_argument("--video", choices=["quick", "full", "none"], default="quick", help="simulation video of the first network")
+    ap.add_argument("--video", choices=["quick", "full", "none"], default="none",
+                    help="also render the November explanatory video of the first network (it explains CCMF v4)")
     ap.add_argument("--seed", type=int, help="first seed (default: the next unused demonstration seeds)")
     ap.add_argument("--again", help="results folder of an earlier run: redo it from its stored simulations")
     ap.add_argument("--open", action="store_true", help="open the results folder in Windows Explorer at the end")
@@ -311,22 +374,23 @@ def main():
     with Pool(6) as pool:
         for s in settings:
             nets[label(s)] = pool.map(prepare_net, [(label(s), x) for x in seeds])
-    say("[3/5] Scoring every node: CCMF and the adapted published methods (frozen values) ...")
-    scored = {}
-    with Pool(6, initializer=fv4._init, initargs=init) as pool:
+    say("[3/5] Scoring every node: CCMF v7 and the adapted published methods (validation 9's frozen code and values) ...")
+    ch = FM.channel(base["noise"]); scored = {}
+    with Pool(6) as pool:
         for s in settings:
-            scored[label(s)] = pool.map(score_net, [(n, LIE[a.liars], Q, tau) for n in nets[label(s)]])
+            scored[label(s)] = pool.map(score_net, [(n, a.liars, ch) for n in nets[label(s)]])
     fv4._init(*init)
     compress([f"{RUNS}/{label(s)}/run_{x}" for s in settings for x in seeds[1:]])     # first network of each setting stays as is
 
-    res, curves, lines = [], [], []
+    res, curves, lines, picks, ths = [], [], [], [], []
     allnets = [n for s in settings for n in nets[label(s)]]
     say(f"[4/5] Ground truth revealed (only now): {sum(len(n['mal']) for n in allnets)} insiders in {len(allnets)} networks, "
         f"{sum(len(n['active']) for n in allnets)} of them actually dropped packets\n")
     for s in settings:
         L = label(s); nn = nets[L]
         nact = sum(len(n["active"]) for n in nn)
-        r, c = measures(nn, scored[L]); res.append(r); curves.append(c)
+        pk = choose(nn, scored[L], a.liars); th = {m: FM.THRESHOLDS[ch][pk[m][0]] for m, _ in METHODS}
+        r, c = measures(nn, scored[L], pk, th); res.append(r); curves.append(c); picks.append(pk); ths.append(th)
         T = table(r, s, a.liars, len(nn)); lines += T + [""]
         print(B + T[0] + Z); print(T[1])
         for k, row in enumerate(T[2:]):
@@ -336,37 +400,45 @@ def main():
         print()
     for e in explain():
         print(e)
-    s0, n0, R0 = settings[0], nets[label(settings[0])][0], scored[label(settings[0])][0]
+    s0, n0 = settings[0], nets[label(settings[0])][0]
+    R0 = as_shown(scored[label(s0)][0][0], picks[0])                   # node -> {method: score}, each as it is shown
     act, mal = set(n0["active"]), set(n0["mal"])
-    rank = sorted(((v.get("v4"), x) for x, v in R0.items() if v.get("v4") is not None), reverse=True)
-    top = [f"Network {seeds[0]} ({describe(s0)}): most suspicious nodes according to CCMF"]
+    rank = sorted(((v.get(LEAD), x) for x, v in R0.items() if v.get(LEAD) is not None), reverse=True)
+    top = [f"Network {seeds[0]} ({describe(s0)}): most suspicious nodes according to CCMF v7"]
     for i, (sc, x) in enumerate(rank[:10], 1):
         truth = "dropper" if x in act else ("insider, did not drop" if x in mal else "honest")
-        top.append(f"  {i:2d}. node {x:3d}  score {sc:6.2f}  {'FLAGGED' if sc > TH['v4'] else '       '}  -> {truth}")
+        top.append(f"  {i:2d}. node {x:3d}  score {sc:6.2f}  {'FLAGGED' if sc > ths[0][LEAD] else '       '}  -> {truth}")
     print("\n" + B + top[0] + Z); print("\n".join(top[1:]))
     vc = validated_cond(s0) if not sweep else None
     if vc:
-        run_demo.validated(vc, a.liars)
+        validated9(vc, a.liars)
     else:
         print(f"\n{D}No validation was run with exactly this setting; the report's comparison across settings (100 networks per point)"
               f"\nvaried the share of insiders, the drop probability, the speed and the number of nodes one at a time.{Z}")
 
-    say("\n[5/5] Graphs and simulation video of this run ...")
-    R = {"params": params, "frozen": {"thresholds": TH, "tie_weights": PI, "bootstrap": [B_BOOT, BOOT_SEED]}, "sweep": sweep,
+    say("\n[5/5] Graphs of this run" + (" and the November explanatory video" if a.video != "none" else "") + " ...")
+    R = {"params": params, "lead": LEAD, "methods_meta": FM.METHODS, "channel": ch,
+         "frozen": {"thresholds": ths[0], "tie_weights": {m: 0.0 for m, _ in METHODS}, "bootstrap": [B_BOOT, BOOT_SEED],
+                    "source": f"validation 9 (osf.io/wuqbz): every method's threshold flags 5% of the honest nodes of 40 clean "
+                              f"networks of the {'noisy' if ch == 'NOISE' else 'standard'} channel"},
+         "sweep": sweep,
          "settings": [{"label": label(s), "setting": s, "description": describe(s), "networks": len(seeds), "seeds": seeds,
                        "insiders": sum(len(n["mal"]) for n in nets[label(s)]), "droppers": sum(len(n["active"]) for n in nets[label(s)]),
-                       "methods": r, "roc": c} for s, r, c in zip(settings, res, curves)]}
+                       "methods": r, "roc": c, "thresholds": th, "credibility": [cr for _, cr in scored[label(s)]]}
+                      for s, r, c, th in zip(settings, res, curves, ths)]}
     json.dump(R, open(f"{out}/results.json", "w"), indent=1)
     nan = lambda v: None if v is None or not np.isfinite(v) else round(float(v), 6)                     # noqa: E731
-    json.dump({"methods": [m for m, _ in METHODS], "settings": [{"label": label(s), "networks": [
+    json.dump({"methods": [m for m, _ in METHODS], "lead": LEAD, "settings": [{"label": label(s), "networks": [
         {"seed": x, "insiders": sorted(int(i) for i in n["mal"]), "droppers": sorted(int(i) for i in n["active"]),
-         "universe": sorted(int(i) for i in n["universe"]),
-         "scores": {m: {str(i): nan(v.get(m)) for i, v in Rn.items()} for m, _ in METHODS}}
-        for x, n, Rn in zip(seeds, nets[label(s)], scored[label(s)])]} for s in settings]}, open(f"{out}/scores.json", "w"))
+         "universe": sorted(int(i) for i in n["universe"]), "discredited": cr["discredited"],
+         "scores": {m: {str(i): nan(v.get(m)) for i, v in as_shown(Sn, pk).items()} for m, _ in METHODS}}
+        for x, n, (Sn, cr) in zip(seeds, nets[label(s)], scored[label(s)])]} for s, pk in zip(settings, picks)]},
+              open(f"{out}/scores.json", "w"))
     open(f"{out}/summary.txt", "w").write("\n".join(lines + [e.replace(D, "").replace(Z, "") for e in explain()] + [""] + top) + "\n")
     import plots
     figs = plots.all_figures(R, f"{out}/figures")
-    run_demo.figure(n0, R0, TH, f"{RUNS}/{label(s0)}/run_{seeds[0]}", seeds[0], label(s0), a.liars, f"{out}/figures/fig_map.png")
+    run_demo.figure(n0, {x: {"v4": v[LEAD]} for x, v in R0.items() if LEAD in v}, {"v4": ths[0][LEAD]},   # the map shows CCMF v7
+                    f"{RUNS}/{label(s0)}/run_{seeds[0]}", seeds[0], label(s0), a.liars, f"{out}/figures/fig_map.png")
     figs.append(f"{out}/figures/fig_map.png")
     print("      graphs: " + ", ".join(os.path.basename(f) for f in figs if f.endswith(".png")))
     if True:                                                             # the configuration is written even without a video
@@ -381,6 +453,7 @@ def main():
                              f"false alarms {run_demo.count(r0[m]['false_alarms'])} of {r0[m]['honest']}" for m, name in METHODS]}
         json.dump(cfg, open(f"{out}/video_config.json", "w"), indent=1)
     if a.video != "none":
+        print(f"{D}      the video explains CCMF v4, the method of the November review; the numbers above are CCMF v7's{Z}")
         v0 = time.time()
         subprocess.run([sys.executable, "-B", f"{HERE}/video.py", "all", f"{out}/video_config.json"], check=True,
                        env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})

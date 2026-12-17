@@ -1,0 +1,6 @@
+/home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier5_2026-11-25/dev/determinism/sc3/S75/run_3741 exit=0
+/home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier5_2026-11-25/dev/determinism/sc5/S75/run_3741 exit=0
+determinism S75 3741: files True (8), differing: none; .tr unmasked differs: True
+/home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier5_2026-11-25/dev/determinism/sc3/CAD75/run_3741 exit=0
+/home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier5_2026-11-25/dev/determinism/sc5/CAD75/run_3741 exit=0
+determinism CAD75 3741: files True (8), differing: none; .tr unmasked differs: True

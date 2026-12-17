@@ -31,10 +31,30 @@ function rgba(hex, a) {
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${clamp(a, 0, 1).toFixed(3)})`;
 }
 
-const METHODS = ["v4", "g_CA_n2_k1", "DONEGA_n1", "WATCHDOG"];
-const MN = { v4: "CCMF (proposed)", g_CA_n2_k1: "Signori et al. (adapted)", DONEGA_n1: "Donegà et al. (adapted)",
-             WATCHDOG: "Watchdog (Marti et al., adapted)" };
-const MC = { v4: "#4a9bff", g_CA_n2_k1: "#f08a5d", DONEGA_n1: "#3cc995", WATCHDOG: "#b0aea7" };
+// The methods of the run shown. Runs of the final methods (17 Dec on) list them in results.json: CCMF v7 first, the six
+// adapted published methods of validation 9 (Signori et al. as the better of its two variants), CCMF v4 for reference.
+// Runs made before then used CCMF v4 and three adapted methods, and still display as they did.
+const OLD_METHODS = { list: ["v4", "g_CA_n2_k1", "DONEGA_n1", "WATCHDOG"], lead: "v4",
+  names: { v4: "CCMF (proposed)", g_CA_n2_k1: "Signori et al. (adapted)", DONEGA_n1: "Donegà et al. (adapted)",
+           WATCHDOG: "Watchdog (Marti et al., adapted)" },
+  colours: { v4: "#4a9bff", g_CA_n2_k1: "#f08a5d", DONEGA_n1: "#3cc995", WATCHDOG: "#b0aea7" } };
+const DARK = { CCMF_v7: "#4a9bff", Signori: "#f08a5d", Donega: "#3cc995", Watchdog: "#b0aea7", ATEM: "#e070a8",
+               Almutairi: "#a98bff", CCMF_v4: "#9cc4f2" };                 // the same hues, brightened for the dark page
+let METHODS = OLD_METHODS.list, MN = OLD_METHODS.names, MC = OLD_METHODS.colours, LEAD = OLD_METHODS.lead;
+function setMethods(R) {
+  if (R && R.methods_meta && R.lead) {
+    METHODS = R.methods_meta.map(m => m[0]); LEAD = R.lead;
+    MN = Object.fromEntries(R.methods_meta.map(m => [m[0], m[1]]));
+    MC = Object.fromEntries(R.methods_meta.map(m => [m[0], DARK[m[0]] || m[2]]));
+  } else { METHODS = OLD_METHODS.list; MN = OLD_METHODS.names; MC = OLD_METHODS.colours; LEAD = OLD_METHODS.lead; }
+}
+const SHORT = m => MN[m].split(" (")[0] + (m === LEAD ? " (proposed)" : "");
+function how(r) {                                   // which variant and placement of the lies a method is shown with
+  const v = r.component === "Signori_n1" ? "pairs with 1+ opportunities" : r.component === "Signori_n2" ? "pairs with 2+ opportunities" : "";
+  const p = r.placement && r.placement !== "truthful" ? `lies in ${r.placement.endsWith("_B") ? "BAD" : "GOOD"} state` : "";
+  const t = [v, p].filter(Boolean).join("; ");
+  return t ? ` <span class="muted small">(${esc(t)})</span>` : "";
+}
 const LIE_TXT = { none: "truthful observers", worst: "worst-case lying insiders", camo: "camouflaged lying insiders",
                   vouch: "colluding (vouching) insiders" };
 const C = { box: "#2b4466", surf: "#3f79b5", honest: "#8396b0", source: "#6cc0ff", sink: "#ffd166", insider: "#ff9b8f",
@@ -210,7 +230,7 @@ function renderState(st) {
     else showNote("parameters.ini changed on disk while you were editing the form.", "Load the file's values", () => setForm(UI.state.params));
     const t = st.params.threshold;
     UI.thrFromFile = (typeof t === "number") ? t : null;
-    if (UI.run) { UI.thr = UI.thrFromFile ?? UI.run.results.frozen.thresholds.v4; renderThreshold(); if (anim) anim.setThreshold(UI.thr); }
+    if (UI.run) { UI.thr = UI.thrFromFile ?? UI.run.results.frozen.thresholds[LEAD]; renderThreshold(); if (anim) anim.setThreshold(UI.thr); }
   }
   const pe = st.param_errors || [];
   const msg = $("#paramMsg");
@@ -275,7 +295,7 @@ async function loadRun(name) {
   UI.runName = name;
   const { status, data } = await get(`/api/run?name=${encodeURIComponent(name)}`);
   if (status !== 200) { $("#runDesc").textContent = "This run cannot be read: " + (data.error || status); return; }
-  UI.run = data; UI.scores = null;
+  UI.run = data; UI.scores = null; setMethods(data.results);
   const K = data.results.settings.length, RS = data.results.sweep;
   UI.setIdx = UI.pendingSet !== null && UI.pendingSet >= 0 && UI.pendingSet < K ? UI.pendingSet : 0; UI.pendingSet = null;
   if (RS && K > 1) {
@@ -283,7 +303,7 @@ async function loadRun(name) {
     $("#setSel").value = String(UI.setIdx); $("#setBox").classList.remove("hidden");
   } else $("#setBox").classList.add("hidden");
   if (data.info.scores) { const r = await get(`/api/scores?name=${encodeURIComponent(name)}`); if (r.status === 200) UI.scores = r.data; }
-  UI.thr = UI.thrFromFile ?? data.results.frozen.thresholds.v4;
+  UI.thr = UI.thrFromFile ?? data.results.frozen.thresholds[LEAD];
   const R = data.results, p = R.params;
   $("#runDesc").innerHTML = `<b>${esc(cap(data.info.description))}</b> · ${esc(LIE_TXT[p.liars])} · ${p.networks} networks per setting ` +
     `(seeds ${p.seeds[0]}–${p.seeds[p.seeds.length - 1]}) · run ${esc(name)}`;
@@ -302,7 +322,7 @@ async function loadAnim(name, k = 0) {
     const r = await fetch(`/api/anim?name=${encodeURIComponent(name)}&k=${k}`, { cache: "no-store" });
     if (r.status === 200) { const A = await r.json(); if (UI.runName === name && UI.setIdx === k) { anim.load(A); anim.setThreshold(UI.thr); } return; }
     let j = {}; try { j = await r.json(); } catch (e) { /* */ }
-    if (r.status === 202) { anim.message(`Preparing the network animation${which} from this run's own logs (about 15 s) ...`); await sleep(2000); continue; }
+    if (r.status === 202) { anim.message(`Preparing the network animation${which} from this run's own logs (about 20 s) ...`); await sleep(2000); continue; }
     anim.message(`No animation for this run: ${j.state || "not available"}.<br><br>Results and graphs are on the other tabs. ` +
                  `Start a new run (left) to see its network animated.`);
     return;
@@ -320,7 +340,7 @@ function renderResults() {
          `<th>CCMF: droppers caught</th><th>CCMF: honest nodes flagged</th></tr></thead><tbody>`;
     R.settings.forEach((S, i) => {
       const a = m => S.methods[m] && fin(S.methods[m].AUC) ? S.methods[m].AUC : null;
-      const best = Math.max(...METHODS.map(m => a(m) ?? -1)), c = S.methods.v4;
+      const best = Math.max(...METHODS.map(m => a(m) ?? -1)), c = S.methods[LEAD];
       h += `<tr><td class="mono">${R.sweep.values[i]}</td>` + METHODS.map(m => `<td class="${a(m) !== null && a(m) === best ? "best" : ""}">${f3(a(m))}</td>`).join("") +
            `<td>${c ? `${cnt(c.caught)} of ${c.active} (${pct(c.det)})` : "–"}</td><td>${c ? `${cnt(c.false_alarms)} of ${c.honest} (${pct(c.FA, 1)})` : "–"}</td></tr>`;
     });
@@ -334,7 +354,7 @@ function renderResults() {
          `<th>False alarms (honest nodes flagged)</th><th>Caught at 5% false alarms</th></tr></thead><tbody>`;
     for (const m of METHODS) {
       const r = S.methods[m]; if (!r) continue;
-      h += `<tr class="${m === "v4" ? "lead" : ""}"><td><span class="sw" style="background:${MC[m]}"></span>${esc(MN[m])}</td>` +
+      h += `<tr class="${m === LEAD ? "lead" : ""}"><td><span class="sw" style="background:${MC[m]}"></span>${esc(MN[m])}${how(r)}</td>` +
            `<td>${f3(r.AUC)} <span class="muted">${r.AUC_ci ? `[${f3(r.AUC_ci[0], 2)}, ${f3(r.AUC_ci[1], 2)}]` : ""}</span></td>` +
            `<td>${cnt(r.caught)} of ${r.active} (${pct(r.det)})</td><td>${cnt(r.false_alarms)} of ${r.honest} (${pct(r.FA, 1)})</td>` +
            `<td>${pct(r.det_at_FA5)}</td></tr>`;
@@ -342,8 +362,13 @@ function renderResults() {
     h += `</tbody></table></div>`;
   });
   h += `<div class="explain">AUC: the chance that a true dropper is ranked above an honest node (1.0 perfect, 0.5 guessing), pooled over the networks. ` +
-       `Droppers caught and false alarms: each method's frozen threshold, set once on clean networks so that about 5% of honest nodes are flagged ` +
-       `(a node exactly at a threshold counts with the frozen tie weight; only Donegà's score ties there, at its maximum 1.0). ` +
+       (LEAD === "v4"
+        ? `Droppers caught and false alarms: each method's frozen threshold, set once on clean networks so that about 5% of honest nodes are flagged ` +
+          `(a node exactly at a threshold counts with the frozen tie weight; only Donegà's score ties there, at its maximum 1.0). `
+        : `Droppers caught and false alarms: each method's threshold from validation 9, set once on 40 clean networks of this channel so that ` +
+          `5% of their honest nodes are flagged; a node is flagged when its score is above it (Donegà et al.'s threshold equals its highest ` +
+          `possible score, so it never flags). With lying observers, every method is shown at its worse placement of the lies (GOOD or BAD ` +
+          `channel state), as in the paper, and Signori et al. at the better of its two variants. `) +
        `Caught at 5% false alarms: each method's ROC curve read at exactly 5% false alarms, the same budget for every method. ` +
        `95% intervals: network-cluster bootstrap; with a dozen networks they are wide.</div>`;
   $("#resTables").innerHTML = h;
@@ -353,7 +378,7 @@ function renderResults() {
 function scorePools(si) {
   const nets = UI.scores.settings[si].networks, P = [], N = [];
   for (const nt of nets) {
-    const s = nt.scores.v4, ins = new Set(nt.insiders), val = x => (s[x] === null || s[x] === undefined) ? -Infinity : s[x];
+    const s = nt.scores[LEAD], ins = new Set(nt.insiders), val = x => (s[x] === null || s[x] === undefined) ? -Infinity : s[x];
     for (const d of nt.droppers) P.push(val(d));
     for (const u of nt.universe) if (!ins.has(u)) N.push(val(u));
   }
@@ -366,7 +391,7 @@ function renderThreshold() {
     box.innerHTML = `<p class="muted">This run was made before every node's score was stored (23 Nov), so the threshold cannot be changed for it. ` +
                     `Start a new run to use the slider.</p>`; return;
   }
-  const R = UI.run.results, si = UI.setIdx, { P, N } = scorePools(si), frozen = R.frozen.thresholds.v4;
+  const R = UI.run.results, si = UI.setIdx, { P, N } = scorePools(si), frozen = R.frozen.thresholds[LEAD];
   const all = P.concat(N).filter(isFinite), lo = Math.min(...all, frozen), hi = Math.max(...all, frozen);
   const pad = (hi - lo) * 0.03 || 0.1;
   const sets = valueText(si) ? `<p class="small" style="margin:0 0 6px">Shown: the networks with <b>${esc(valueText(si))}</b> ` +
@@ -382,7 +407,7 @@ function renderThreshold() {
       <div class="kv" id="thrKV"></div>
       <p class="muted small">Pooled over all networks of the run: droppers = insiders that actually dropped packets; honest nodes = scored nodes that are not insiders.
       The animation uses the same threshold for its flagged nodes.</p>
-    </div><div><canvas id="roc"></canvas><div class="muted small" style="margin-top:4px">ROC curves of the four methods on this run (pooled).
+    </div><div><canvas id="roc"></canvas><div class="muted small" style="margin-top:4px">ROC curves of the methods on this run (pooled).
       Filled dot: CCMF at the threshold above; ring: CCMF at its frozen threshold.</div></div></div>`;
   const s = $("#thr"); s.value = UI.thr;
   const upd = () => {
@@ -426,21 +451,21 @@ function drawRoc(si, tp, fp, tpF, fpF) {
   const roc = UI.run.results.settings[si].roc;
   for (const mth of METHODS.slice().reverse()) {
     const r = roc[mth]; if (!r) continue;
-    c.strokeStyle = MC[mth]; c.lineWidth = mth === "v4" ? 2.4 : 1.6; c.beginPath();
+    c.strokeStyle = MC[mth]; c.lineWidth = mth === LEAD ? 2.4 : 1.6; c.beginPath();
     r[0].forEach((x, i) => { const px = X(x), py = Y(r[1][i]); i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke();
   }
-  const SHORT = { v4: "CCMF (proposed)", g_CA_n2_k1: "Signori et al.", DONEGA_n1: "Donegà et al.", WATCHDOG: "Watchdog" };
-  let ly = m.t + ph - 4 * 15 - 4;
-  for (const mth of METHODS) { c.fillStyle = MC[mth]; c.fillRect(X(0.58), ly - 8, 14, 3); c.fillStyle = C.text; c.textAlign = "left"; c.fillText(SHORT[mth], X(0.58) + 20, ly - 3); ly += 15; }
-  if (fin(fpF) && fin(tpF)) { c.strokeStyle = MC.v4; c.lineWidth = 2; c.beginPath(); c.arc(X(fpF), Y(tpF), 6, 0, 7); c.stroke(); }
-  if (fin(fp) && fin(tp)) { c.fillStyle = MC.v4; c.strokeStyle = "#fff"; c.lineWidth = 1.5; c.beginPath(); c.arc(X(fp), Y(tp), 5, 0, 7); c.fill(); c.stroke(); }
+  let ly = m.t + ph - METHODS.length * 15 - 4;
+  c.fillStyle = "rgba(13,21,36,0.88)"; c.fillRect(X(0.56), ly - 15, X(1) - X(0.56), METHODS.length * 15 + 6);   // legend backdrop
+  for (const mth of METHODS) { c.fillStyle = MC[mth]; c.fillRect(X(0.58), ly - 8, 14, 3); c.fillStyle = C.text; c.textAlign = "left"; c.fillText(SHORT(mth), X(0.58) + 20, ly - 3); ly += 15; }
+  if (fin(fpF) && fin(tpF)) { c.strokeStyle = MC[LEAD]; c.lineWidth = 2; c.beginPath(); c.arc(X(fpF), Y(tpF), 6, 0, 7); c.stroke(); }
+  if (fin(fp) && fin(tp)) { c.fillStyle = MC[LEAD]; c.strokeStyle = "#fff"; c.lineWidth = 1.5; c.beginPath(); c.arc(X(fp), Y(tp), 5, 0, 7); c.fill(); c.stroke(); }
   c.fillStyle = C.muted; c.textAlign = "left"; c.fillText("5%", X(0.05) + 3, m.t + 10);
 }
 function renderTop() {
   const box = $("#topBox");
   if (!UI.scores) { box.innerHTML = `<pre class="log" style="height:auto">${esc((UI.run.summary.split("\n\n").pop()) || "")}</pre>`; return; }
-  const n0 = UI.scores.settings[UI.setIdx].networks[0], s = n0.scores.v4, ins = new Set(n0.insiders), drp = new Set(n0.droppers);
-  $("#topTitle").textContent = "Network 1" + (valueText(UI.setIdx) ? ` with ${valueText(UI.setIdx)}` : "") + ": the most suspicious nodes according to CCMF";
+  const n0 = UI.scores.settings[UI.setIdx].networks[0], s = n0.scores[LEAD], ins = new Set(n0.insiders), drp = new Set(n0.droppers);
+  $("#topTitle").textContent = "Network 1" + (valueText(UI.setIdx) ? ` with ${valueText(UI.setIdx)}` : "") + ": the most suspicious nodes according to " + SHORT(LEAD).replace(" (proposed)", "");
   const rows = Object.entries(s).filter(([, v]) => v !== null).map(([k, v]) => [Number(k), v]).sort((a, b) => b[1] - a[1]).slice(0, 10);
   box.innerHTML = `<p class="muted small" style="margin-top:0">Network ${n0.seed}. Truth: <span class="truth-d">dropper</span> = insider that dropped packets; ` +
     `<span class="truth-i">insider, did not drop</span>; <span class="truth-h">honest</span>. Flagged at the threshold in use (${f3(UI.thr)}).</p>` +
@@ -523,7 +548,7 @@ async function loadValidated() {
   data.studies.forEach((s, k) => {
     const bad = s.files.filter(f => f.status !== "verified").length;
     h += `<details class="study" ${k === 0 ? "open" : ""}><summary><span>${esc(s.title)}</span>` +
-         `<span class="badge ${bad ? "no" : "ok"}">${bad ? bad + " not verified" : "all " + s.files.length + " files verified"}</span></summary><div class="inner">`;
+         `<span class="badge ${bad ? "no" : "ok"}">${bad ? bad + " not verified" : s.files.length === 1 ? "verified" : "all " + s.files.length + " files verified"}</span></summary><div class="inner">`;
     for (const f of s.files) {
       h += `<div class="filehead"><div><b>${esc(f.label)}</b> <span class="path">${esc(f.path || "")}${f.md5 ? " · md5 " + f.md5 : ""}</span></div>` +
            `<span class="badge ${f.status === "verified" ? "ok" : "no"}">${esc(f.status)}</span></div>`;
@@ -588,7 +613,7 @@ class NetAnim {
     for (let i = 0; i < this.o.t.length; i++) { this.ns[this.o.x[i]].about[this.o.out[i] === 0 ? 0 : (this.o.bad[i] ? 2 : 1)]++; this.ns[this.o.o[i]].made++; }
     A.sources.forEach(a => { if (this.ns[a]) this.ns[a].src = true; });
     this.ins = new Set(A.truth.insiders); this.drp = new Set(A.truth.droppers); this.uni = new Set(A.universe);
-    this.evT = A.evol.T; this.ev = A.evol.v4;
+    this.evT = A.evol.T; this.ev = A.evol[A.lead || "v4"];
     this.t = 0; this.follow = null; this.sel = null; this.playing = false; this.updatePlay();
     $("#time").max = this.T; $("#animMsg").classList.add("hidden"); $("#story").classList.add("hidden"); $("#f_off").classList.add("hidden");
     $("#f_del").disabled = !A.examples.deliver; $("#f_drop").disabled = !A.examples.drop; $("#f_col").disabled = !A.examples.collision;
@@ -647,7 +672,7 @@ class NetAnim {
   // ---------------------------------------------------------------- scores
   scoreAt(a, t) {
     if (!this.A) return null;
-    if (t >= this.T - 1e-6) { const v = this.A.final.v4[a]; return v === undefined ? null : v; }
+    if (t >= this.T - 1e-6) { const v = this.A.final[this.A.lead || "v4"][a]; return v === undefined ? null : v; }
     const k = upperBound(this.evT, t) - 1; if (k < 0) return null;
     const v = this.ev[k][a]; return v === undefined ? null : v;
   }

@@ -1,0 +1,38 @@
+Registration summary (G103, CCMF Phase III, Tier 5)
+
+This registration fixes the plan of one prespecified validation of CCMF v6, for passive multi-observer attribution of
+selective forwarding in HH-VBF underwater acoustic sensor networks (Aqua-Sim-NG on ns-3.41).
+
+CCMF v6 is CCMF v5 with a new credibility step. Every node gets one latent class (honest or insider) for both of its
+roles. An insider observer's claims depend on the class of the node it reports on (a Dawid-Skene-style model), fitted
+by exact local search from several starts that include v5's own labels. v6 overrides v5's decision only when the fit
+is confident; otherwise it keeps v5's decision.
+
+Comparators: CCMF v5, CCMF v4 and six adapted published methods (Signori et al. 2022, two variants; Donega et al. 2026;
+the watchdog, Marti et al. 2000; ATEM, Liu et al. 2024; Almutairi, Carpent and Furnell 2024).
+
+Networks: 13 test conditions x 200 fresh networks (seeds 3841-4040), and 4 clean commissioning channels x 40 networks
+(seeds 3801-3840). The 13 conditions are the 12 conditions of Tier 4 plus a new on-off dropper, which drops only during
+the ON half of each 600 s cycle. None of these networks has been simulated when this plan is registered.
+
+Primary tests (Holm at familywise 0.025 in each family; network-cluster bootstrap B = 10,000, seed 20261126):
+- Family A (46 cells): superiority of CCMF v6 over the best of the six adapted methods in the 33 cells with lying
+  observers (worst-case, camouflaged and vouching liars), and non-inferiority (margin 0.01) in the 13 cells with
+  truthful observers.
+- Family B (11 cells): superiority of CCMF v6 over CCMF v5 with vouching observers.
+
+Secondary:
+- v6 non-inferior to v5 in the other cells;
+- the compact reporting mode;
+- robustness when only half of the insiders lie or the liars are not insiders;
+- credibility accuracy;
+- detection and false alarms;
+- reporting bytes;
+- delivery.
+
+Files: TIER5_PLAN.md (the plan), MANIFEST_TIER5_FREEZE.md5 (md5 of every frozen file, including the simulator binary
+and the code), PHASE3_SEED_REGISTRY_TIER5_ADDENDUM.md (the seeds), ccmf_v6.py and m1_model.py (the method),
+ft5_val.py (the evaluation), patch_onoff.py (the simulator change).
+
+Frozen 2026-11-25 20:59 IST: MANIFEST_TIER5_FREEZE.md5 (md5 7efd0734f855fa13196431072a710e00) lists 115 files with their md5s, including the plan, the code,
+the simulator binary and the development records.

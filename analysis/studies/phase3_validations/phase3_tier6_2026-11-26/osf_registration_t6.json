@@ -1,0 +1,21 @@
+{
+ "draft_registration": "6b087212dc896ee4d2f72d27",
+ "registration": "https://osf.io/wuqbz/",
+ "registration_id": "wuqbz",
+ "date_registered": "2026-11-26T18:09:44.797473Z",
+ "pending_embargo_approval": true,
+ "embargo_end_date": "2027-12-31T00:00:00Z",
+ "archiving": false,
+ "files_md5": {
+  "DEV_FINDINGS.md": "a610c09d78152853b56771bf13a51c28",
+  "MANIFEST_TIER6_FREEZE.md5": "9cfcfdf8114ae81843fec141f332ad85",
+  "PHASE3_SEED_REGISTRY_TIER6_ADDENDUM.md": "bfd30ec92ff7062bcccbba908677a542",
+  "REGISTRATION_SUMMARY.txt": "5ca2312416e49881121fd68cf364e038",
+  "TIER6_PLAN.md": "526441285453a342b17670a1e738a3b9",
+  "ccmf_v7.py": "6875bae44a7fb8917cac3775ae1f2d6d",
+  "ft6_val.py": "2d26ce2abe59f3bd813fba9596dce8a7",
+  "m1s_model.py": "742c27df3129312146246b75d98f40a4"
+ },
+ "archived_files_md5_equal": true,
+ "note": "The registration POST (attempt 5 of the retry loop, about 23:40 IST on 2026-11-26) returned HTTP 500, but OSF had created the registration (date_registered 18:09:44 UTC = 23:39:44 IST); later attempts were refused with 'This draft has already been registered'. Found and verified read-only at about 00:35 IST on 2026-11-27, before any Tier 6 network was simulated: the 8 archived files ('Archive of OSF Storage') have the frozen md5s."
+}

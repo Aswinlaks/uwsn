@@ -12,7 +12,7 @@
       "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
     },
     {
-      "label": "UASN 1: Full pipeline, standard setting (simulation, results, graphs, video)",
+      "label": "UASN 1: Full pipeline, standard setting (simulation, results, graphs; CCMF v7)",
       "type": "shell",
       "command": "./run_pipeline.sh --vscode",
       "group": { "kind": "build", "isDefault": true },
@@ -34,7 +34,7 @@
       "presentation": { "reveal": "always", "panel": "dedicated", "clear": true }
     },
     {
-      "label": "UASN 4: Quick demo (12 networks, about 40 s, no graphs or video)",
+      "label": "UASN 4: Quick demo of the November version (CCMF v4; 12 networks, about 40 s, table only)",
       "type": "shell",
       "command": "./run_demo.sh --liars ${input:liars}",
       "problemMatcher": [],
@@ -72,7 +72,7 @@
     { "id": "rate", "type": "promptString", "description": "Packets per second sent by each source (0.01-0.1; standard 0.033, about one every 30 s)", "default": "0.033" },
     { "id": "liars", "type": "pickString", "description": "What the insiders report when they act as observers", "options": ["none", "worst", "camo", "vouch"], "default": "none" },
     { "id": "networks", "type": "promptString", "description": "Networks to simulate per setting (2-48; 12 takes about 1 min)", "default": "12" },
-    { "id": "video", "type": "pickString", "description": "Simulation video: quick (1280x720, about 3 min), full (1920x1080, about 7 min) or none", "options": ["quick", "full", "none"], "default": "quick" },
+    { "id": "video", "type": "pickString", "description": "Also render the November explanatory video (it explains CCMF v4): none, quick (1280x720, about 3 min) or full (1920x1080, about 7 min)", "options": ["none", "quick", "full"], "default": "none" },
     { "id": "sweepParam", "type": "pickString", "description": "Setting to vary", "options": ["nodes", "attackers", "drop", "speed", "sources", "rate"], "default": "nodes" },
     { "id": "sweepValues", "type": "promptString", "description": "Values, comma-separated (e.g. 70,100,140 for nodes; 10,20,30,40 for attackers; 0.25,0.5,0.75,1 for drop)", "default": "70,100,140" }
   ]

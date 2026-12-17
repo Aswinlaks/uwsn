@@ -1,0 +1,17 @@
+a0731cb7b77a9b6a0da9862876ef6805  TIER5_RECORD.md
+2c646e70b43515e07e5240d90a9d6bff  tier5_report.txt
+e4fc4bd954d2bf70113976f1755b23ae  val/out/tier5_results.json
+980bb97a785003211c03d5410c00cd34  val/out/tier5_scores.pkl
+64227086f1b0bf9421424297ce0c3bed  val/report.log
+846f91767eed7747a5fe7f05af8fc7fe  val_run.log
+3e02b4700de5914cda306d1169757c1e  val_run_attempt1_failed.log
+0d43197baf3ea926ede1aca643bf50e9  val_eval.log
+385b2dcf8e5bc6c2f383de9f8c3472bd  val_eval_attempt1_interrupted.log
+8131df468b8a8f9b14cbf93761a64f4e  val/run_started.txt
+d04fe7f818528d0cd8e793cd7d601e03  val/run_finished.txt
+3c89047214d36c4d8a1a99a9fac1cb21  post/t5_clu75_oracle.py
+d1219253b4d9483d589b4d0ea9ddb49f  post/clu75_oracle.json
+5dcee3d3946295afa2a3ee9364b5cd67  post/clu75_oracle.log
+fb550135ed4179c10da2b3856bf450f1  osf_draft_t5.json
+eeba51231c43d7dc51fb657d39dbe23e  osf_registration_t5.json
+330b40886fdf989164b1d18d5382fb8e  OSF_APPROVAL_CHECK.txt

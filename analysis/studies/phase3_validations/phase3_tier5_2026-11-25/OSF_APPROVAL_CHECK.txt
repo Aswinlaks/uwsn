@@ -1,0 +1,2 @@
+2026-11-25 check of https://osf.io/jyu5q/: {"embargoed": true, "embargo_end_date": "2027-12-31T00:00:00Z", "pending_embargo_approval": false, "archiving": false, "date_registered": "2026-11-25T15:30:48.700608Z", "withdrawn": false}; archived files 1; md5 identical 0/8
+files are archived inside the folder above: 8 files, md5 identical 8/8

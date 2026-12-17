@@ -1,0 +1,35 @@
+TIER 2 VALIDATION (TIER2_PLAN.md)
+checks: {"K1": "every network DONE (markers checked before emulation)", "K2_max_fate_difference": {"PHYS13": 0.0003317710409656144, "PHYS8": 0.001585743784270649}, "K3": "asserted in every row of every network and lying model", "K4_max_abs_difference": 0.0, "K5_manifest_files_verified": 68}
+
+Primary tests (Holm over 8, familywise 0.025):
+  H1 T|PHYS13_S75    noninf  delta +0.0330 [+0.0275, +0.0365] p 0.00010  SUPPORTED
+  H2 W|PHYS13_S75    sup     delta +0.1066 [+0.0949, +0.1183] p 0.00010  SUPPORTED
+  H3 T|PHYS13_S30    sup     delta +0.0395 [+0.0283, +0.0472] p 0.00010  SUPPORTED
+  H4 W|PHYS13_S30    sup     delta +0.1544 [+0.1439, +0.1650] p 0.00010  SUPPORTED
+  H5 T|PHYS8_S75     sup     delta +0.0293 [+0.0214, +0.0373] p 0.00010  SUPPORTED
+  H6 W|PHYS8_S75     sup     delta +0.1292 [+0.1155, +0.1417] p 0.00010  SUPPORTED
+  H7 T|CAD75         sup     delta +0.0054 [-0.0063, +0.0141] p 0.21108  not supported
+  H8 W|CAD75         sup     delta +0.0829 [+0.0685, +0.0964] p 0.00010  SUPPORTED
+
+cell             g_CA_n1_k1  g_CA_n2_k1   DONEGA_n1        CCMF     CCMF_E1    delta [95%]   delta(E1 CCMF)
+T|PHYS13_S75          0.842       0.841       0.797       0.875       0.864  +0.033 [+0.028,+0.037]  +0.022
+W|PHYS13_S75          0.729       0.735       0.582       0.842       0.830  +0.107 [+0.095,+0.118]  +0.095
+T|PHYS13_S30          0.681       0.688       0.693       0.732       0.752  +0.039 [+0.028,+0.047]  +0.060
+W|PHYS13_S30          0.524       0.537       0.484       0.691       0.713  +0.154 [+0.144,+0.165]  +0.176
+T|PHYS8_S75           0.757       0.739       0.617       0.786       0.711  +0.029 [+0.021,+0.037]  -0.046
+W|PHYS8_S75           0.564       0.570       0.346       0.699       0.613  +0.129 [+0.116,+0.142]  +0.043
+T|CAD75               0.793       0.792       0.773       0.798       0.798  +0.005 [-0.006,+0.014]  +0.005
+W|CAD75               0.671       0.675       0.603       0.758       0.758  +0.083 [+0.069,+0.096]  +0.083
+T|CLU75               0.889       0.876       0.900       0.908       0.908  +0.008 [+0.002,+0.014]  +0.008
+W|CLU75               0.377       0.376       0.550       0.430       0.430  -0.119 [-0.152,-0.087]  -0.119
+V|CLU75               0.416       0.413       0.645       0.405       0.405  -0.241 [-0.273,-0.208]  -0.241
+
+Delivery / drops / forwards per network:
+  PHYS13_S75  delivery  31.8%  drops  263.2  forwards  1473.9
+  PHYS13_S30  delivery  34.4%  drops  107.6  forwards  1672.2
+  PHYS8_S75   delivery  18.4%  drops  201.0  forwards  1097.9
+  CAD75       delivery  43.2%  drops   78.2  forwards  1952.7
+  CLU75       delivery  38.1%  drops  345.1  forwards  1681.6
+  PHYS13_CL   delivery  35.5%  drops    0.0  forwards  1937.3
+  PHYS8_CL    delivery  21.8%  drops    0.0  forwards  1432.2
+

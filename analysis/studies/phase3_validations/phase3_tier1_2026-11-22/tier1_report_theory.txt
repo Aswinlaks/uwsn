@@ -1,0 +1,20 @@
+TIER 1 PART D: DETECTABILITY MODEL (descriptive; fitted on S75 only, truthful observers)
+check C8: 6.4e-12; fitted on 583 droppers
+M1: e = 0.6481 * p_true      M2: P(flag) = Phi(0.2464 * e * sqrt(n_G) + (-0.8568))
+
+cond       active        observed (95% CI)  predicted  inside  med n_G  med p  M1 R2
+S75          2397    71.3% (69.4-73.0%)      70.4%    True      166   0.00 -13.39
+S30           445    16.2% (13.1-19.9%)      50.2%   False      287   0.00  -1.20
+ENV           359    15.9% (12.5-20.0%)      44.1%   False      303   0.00  -0.50
+V06           629    58.8% (54.9-62.6%)      66.4%   False      124   0.00 -12.80
+AF30         3631    71.4% (69.9-72.8%)      70.3%    True      182   0.00 -10.01
+NOISE_S75     469    46.3% (41.8-50.8%)      64.6%   False      109   0.00 -23.74
+NOISE_S30     456     8.3% ( 6.1-11.2%)      57.0%   False      210   0.00  -3.80
+
+GOOD opportunities needed for a 50% / 90% chance of being flagged:
+  p = 0.25: n_50 = 461, n_90 = 2870
+  p =  0.3: n_50 = 320, n_90 = 1993
+  p =  0.5: n_50 = 115, n_90 = 717
+  p = 0.75: n_50 = 51, n_90 = 319
+  p =  1.0: n_50 = 29, n_90 = 179
+accurate in every other condition: False

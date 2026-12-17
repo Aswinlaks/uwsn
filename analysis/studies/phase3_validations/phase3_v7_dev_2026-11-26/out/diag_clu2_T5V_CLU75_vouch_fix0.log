@@ -1,0 +1,8 @@
+new gates (full mode): {'STD': 407.7, 'NOISE': 275.5, 'PHYS13': 107.1, 'PHYS8': 529.5} | v6 gates: {'STD': 154.2, 'NOISE': 240.5, 'PHYS13': 203.9, 'PHYS8': 169.5}
+T5V_CLU75_vouch_fix0: 200 networks, 492 s
+  AUC v6        0.8136   discredited liars/honest per net  9.68 / 0.58
+  AUC new       0.8309   discredited liars/honest per net 10.08 / 0.34
+  AUC new_lab3  0.8450   discredited liars/honest per net 10.56 / 0.41
+  AUC orc       0.8767   discredited liars/honest per net 14.82 / 0.00
+  new: gate passed 0.79, fallback 0.21
+  networks where the new labelled set is mostly honest (margin, liars, honest): 10 [(30.6, 0, 1), (5.9, 0, 5), (383.2, 0, 1), (55.2, 2, 4), (125.9, 0, 2), (inf, 0, 2), (327.2, 0, 11), (35.0, 1, 7), (35.1, 0, 1), (189.8, 0, 4)]

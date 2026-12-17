@@ -1,0 +1,61 @@
+pooled references {'STD': {'full': (-0.14231716440113357, 0.05772902666314411), 'compact': (-0.13567559181969213, 0.06414945355567042)}, 'NOISE': {'full': (0.0724335814469856, 0.19544255803928529), 'compact': (0.1372959561877151, 0.2014890967272752)}, 'PHYS13': {'full': (-0.0616606991627343, 0.2755603016481008), 'compact': (0.006512039372266726, 0.26590902188947385)}, 'PHYS8': {'full': (0.008814928257203295, 0.17215256071627716), 'compact': (0.06026070323366045, 0.14278812689433437)}} 862 s
+  T|S75            v7 0.995 v6 0.995 best 0.984 (Almutairi) oracle 0.995 v7-v6 +0.0000 p_A 0.005 p_B 0.005
+  W|S75            v7 0.997 v6 0.995 best 0.897 (Signori_n1) oracle 0.997 v7-v6 +0.0027 p_A 0.005 p_B 0.005
+  K|S75            v7 0.997 v6 0.995 best 0.942 (Signori_n1) oracle 0.997 v7-v6 +0.0027 p_A 0.005 p_B 0.005
+  V|S75            v7 0.997 v6 0.995 best 0.987 (Almutairi) oracle 0.997 v7-v6 +0.0027 p_A 0.264 p_B 0.005
+  T|S30            v7 0.801 v6 0.817 best 0.764 (Almutairi) oracle 0.801 v7-v6 -0.0159 p_A 0.005 p_B 0.756
+  W|S30            v7 0.825 v6 0.817 best 0.690 (Almutairi) oracle 0.825 v7-v6 +0.0080 p_A 0.005 p_B 0.005
+  K|S30            v7 0.825 v6 0.822 best 0.703 (Almutairi) oracle 0.825 v7-v6 +0.0027 p_A 0.005 p_B 0.005
+  V|S30            v7 0.804 v6 0.812 best 0.729 (Almutairi) oracle 0.825 v7-v6 -0.0080 p_A 0.005 p_B 0.264
+  T|ENV            v7 0.741 v6 0.747 best 0.693 (Almutairi) oracle 0.741 v7-v6 -0.0057 p_A 0.005 p_B 0.005
+  W|ENV            v7 0.761 v6 0.764 best 0.598 (Almutairi) oracle 0.761 v7-v6 -0.0029 p_A 0.005 p_B 0.005
+  K|ENV            v7 0.764 v6 0.764 best 0.621 (Almutairi) oracle 0.761 v7-v6 +0.0000 p_A 0.005 p_B 0.005
+  V|ENV            v7 0.764 v6 0.761 best 0.661 (Almutairi) oracle 0.761 v7-v6 +0.0029 p_A 0.005 p_B 0.284
+  T|V06            v7 0.972 v6 0.979 best 0.942 (Signori_n1) oracle 0.972 v7-v6 -0.0069 p_A 0.005 p_B 0.254
+  W|V06            v7 0.976 v6 0.985 best 0.837 (Signori_n2) oracle 0.976 v7-v6 -0.0092 p_A 0.005 p_B 0.254
+  K|V06            v7 0.976 v6 0.985 best 0.915 (Donega) oracle 0.976 v7-v6 -0.0092 p_A 0.005 p_B 0.254
+  V|V06            v7 0.976 v6 0.985 best 0.915 (Signori_n1) oracle 0.976 v7-v6 -0.0092 p_A 0.005 p_B 0.254
+  T|AF30           v7 0.990 v6 0.998 best 0.981 (Almutairi) oracle 0.990 v7-v6 -0.0072 p_A 0.224 p_B 0.224
+  W|AF30           v7 0.988 v6 0.990 best 0.812 (Almutairi) oracle 0.988 v7-v6 -0.0024 p_A 0.005 p_B 0.005
+  K|AF30           v7 0.988 v6 0.990 best 0.959 (Donega) oracle 0.988 v7-v6 -0.0024 p_A 0.224 p_B 0.005
+  V|AF30           v7 0.988 v6 0.990 best 0.882 (Almutairi) oracle 0.988 v7-v6 -0.0024 p_A 0.005 p_B 0.005
+  T|NOISE_S75      v7 0.976 v6 0.978 best 0.945 (Almutairi) oracle 0.976 v7-v6 -0.0022 p_A 0.005 p_B 0.005
+  T|NOISE_S30      v7 0.699 v6 0.710 best 0.664 (Donega) oracle 0.699 v7-v6 -0.0113 p_A 0.005 p_B 0.682
+  T|PHYS13_S75     v7 0.974 v6 0.963 best 0.974 (Almutairi) oracle 0.974 v7-v6 +0.0110 p_A 0.189 p_B 0.005
+  W|PHYS13_S75     v7 0.985 v6 0.974 best 0.877 (Almutairi) oracle 0.985 v7-v6 +0.0110 p_A 0.005 p_B 0.005
+  K|PHYS13_S75     v7 0.985 v6 0.974 best 0.844 (Watchdog) oracle 0.985 v7-v6 +0.0110 p_A 0.005 p_B 0.005
+  V|PHYS13_S75     v7 0.985 v6 0.974 best 0.901 (Almutairi) oracle 0.985 v7-v6 +0.0110 p_A 0.303 p_B 0.005
+  T|PHYS13_S30     v7 0.692 v6 0.649 best 0.667 (Almutairi) oracle 0.692 v7-v6 +0.0430 p_A 0.209 p_B 0.005
+  W|PHYS13_S30     v7 0.672 v6 0.663 best 0.541 (Almutairi) oracle 0.672 v7-v6 +0.0090 p_A 0.005 p_B 0.005
+  K|PHYS13_S30     v7 0.672 v6 0.663 best 0.570 (Almutairi) oracle 0.672 v7-v6 +0.0090 p_A 0.005 p_B 0.005
+  V|PHYS13_S30     v7 0.676 v6 0.661 best 0.615 (Signori_n1) oracle 0.672 v7-v6 +0.0158 p_A 0.209 p_B 0.005
+  T|PHYS8_S75      v7 0.956 v6 0.941 best 0.949 (Almutairi) oracle 0.956 v7-v6 +0.0154 p_A 0.269 p_B 0.005
+  W|PHYS8_S75      v7 0.936 v6 0.921 best 0.741 (Almutairi) oracle 0.936 v7-v6 +0.0154 p_A 0.005 p_B 0.005
+  K|PHYS8_S75      v7 0.910 v6 0.899 best 0.796 (Watchdog) oracle 0.936 v7-v6 +0.0110 p_A 0.005 p_B 0.005
+  V|PHYS8_S75      v7 0.927 v6 0.923 best 0.857 (Almutairi) oracle 0.936 v7-v6 +0.0044 p_A 0.522 p_B 0.269
+  T|CAD75          v7 0.818 v6 0.847 best 0.833 (Almutairi) oracle 0.818 v7-v6 -0.0296 p_A 0.786 p_B 0.786
+  W|CAD75          v7 0.842 v6 0.857 best 0.690 (Signori_n2) oracle 0.842 v7-v6 -0.0148 p_A 0.264 p_B 0.741
+  K|CAD75          v7 0.842 v6 0.857 best 0.734 (Signori_n2) oracle 0.842 v7-v6 -0.0148 p_A 0.264 p_B 0.741
+  V|CAD75          v7 0.828 v6 0.847 best 0.793 (Almutairi) oracle 0.842 v7-v6 -0.0197 p_A 0.264 p_B 0.786
+  T|CLU75          v7 0.967 v6 0.970 best 0.976 (Signori_n1) oracle 0.967 v7-v6 -0.0030 p_A 0.264 p_B 0.005
+  W|CLU75          v7 0.527 v6 0.533 best 0.423 (Donega) oracle 0.882 v7-v6 -0.0061 p_A 0.005 p_B 0.005
+  K|CLU75          v7 0.906 v6 0.909 best 0.839 (Donega) oracle 0.882 v7-v6 -0.0030 p_A 0.239 p_B 0.005
+  V|CLU75          v7 0.882 v6 0.876 best 0.527 (Donega) oracle 0.882 v7-v6 +0.0061 p_A 0.005 p_B 0.005
+  T|OO75           v7 0.798 v6 0.801 best 0.740 (Almutairi) oracle 0.798 v7-v6 -0.0027 p_A 0.005 p_B 0.005
+  W|OO75           v7 0.809 v6 0.804 best 0.682 (Almutairi) oracle 0.809 v7-v6 +0.0053 p_A 0.005 p_B 0.005
+  K|OO75           v7 0.809 v6 0.804 best 0.695 (Almutairi) oracle 0.809 v7-v6 +0.0053 p_A 0.005 p_B 0.005
+  V|OO75           v7 0.798 v6 0.798 best 0.727 (Almutairi) oracle 0.809 v7-v6 +0.0000 p_A 0.005 p_B 0.005
+  ROB Vhalf|S75      v7-best +0.008 v7-v6 +0.000 v7-oracle +0.000
+  ROB Whalf|S75      v7-best +0.027 v7-v6 +0.000 v7-oracle +0.000
+  ROB Vout|S75       v7-best +0.008 v7-v6 +0.000 v7-oracle +0.000
+  ROB Wout|S75       v7-best +0.016 v7-v6 +0.000 v7-oracle +0.000
+  ROB Vhalf|AF30     v7-best +0.012 v7-v6 -0.007 v7-oracle +0.000
+  ROB Whalf|AF30     v7-best +0.022 v7-v6 -0.007 v7-oracle +0.000
+  ROB Vout|AF30      v7-best +0.010 v7-v6 -0.007 v7-oracle +0.000
+  ROB Wout|AF30      v7-best +0.019 v7-v6 -0.007 v7-oracle +0.000
+  ROB Vhalf|CLU75    v7-best +0.036 v7-v6 +0.000 v7-oracle +0.000
+  ROB Whalf|CLU75    v7-best +0.121 v7-v6 +0.000 v7-oracle +0.000
+  ROB Vout|CLU75     v7-best +0.000 v7-v6 -0.003 v7-oracle +0.003
+  ROB Wout|CLU75     v7-best +0.030 v7-v6 +0.000 v7-oracle +0.000
+K4 0.0 K3/K6/K7/K8/K9 asserted; 26 networks 1280 s
+exit=0

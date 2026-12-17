@@ -1,0 +1,15 @@
+/home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier1_2026-11-22/code/ft1_ablation.py:45: RuntimeWarning: invalid value encountered in divide
+  nG = sm(G); sc = sm((yf - q) * G) / (sm(G.astype(float)) + md2.SHRINK_W)
+/home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier1_2026-11-22/code/ft1_ablation.py:45: RuntimeWarning: invalid value encountered in divide
+  nG = sm(G); sc = sm((yf - q) * G) / (sm(G.astype(float)) + md2.SHRINK_W)
+/home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier1_2026-11-22/code/ft1_ablation.py:45: RuntimeWarning: invalid value encountered in divide
+  nG = sm(G); sc = sm((yf - q) * G) / (sm(G.astype(float)) + md2.SHRINK_W)
+/home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier1_2026-11-22/code/ft1_ablation.py:45: RuntimeWarning: invalid value encountered in divide
+  nG = sm(G); sc = sm((yf - q) * G) / (sm(G.astype(float)) + md2.SHRINK_W)
+/home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier1_2026-11-22/code/ft1_ablation.py:45: RuntimeWarning: invalid value encountered in divide
+  nG = sm(G); sc = sm((yf - q) * G) / (sm(G.astype(float)) + md2.SHRINK_W)
+/home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier1_2026-11-22/code/ft1_ablation.py:45: RuntimeWarning: invalid value encountered in divide
+  nG = sm(G); sc = sm((yf - q) * G) / (sm(G.astype(float)) + md2.SHRINK_W)
+/home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier1_2026-11-22/code/ft1_ablation.py:45: RuntimeWarning: invalid value encountered in divide
+  nG = sm(G); sc = sm((yf - q) * G) / (sm(G.astype(float)) + md2.SHRINK_W)
+written /home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier1_2026-11-22/out/theory_results_a1.json (37 s)

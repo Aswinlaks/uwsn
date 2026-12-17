@@ -1,0 +1,358 @@
+1/34 24 s
+problems: []
+written /home/aswinlaks/uwsn-runs/stageF_dev/phase3_tier6_2026-11-26/dev/dryrun/out/tier6_results.json (210 s)
+TIER 6 = VALIDATION 9 (TIER6_PLAN.md)
+checks: {"K1": "every network DONE", "K2_max_fate_difference": {"PHYS13": 0.007192110280727848, "PHYS8": 0.014572380081689418}, "K3": "asserted in every row and lying model", "K4_max_abs_difference": 0.0, "K5_manifest_files_verified": "skipped (dry run: no manifest yet)", "K6": "asserted in every network (truthful)", "K7": "asserted wherever v6 fell back to v5 (scores identical)", "K8": "asserted in every network, lie and mode: v7's scoring with v6's discredited set and without the pooled component equals v6", "K9": "asserted wherever v7 was not confident: its discredited set equals v6's decision"}
+
+Primary A: CCMF v7 vs the best of six adapted methods (Holm over 46, familywise 0.025):
+  T|S75            noninf delta +0.0441 [+0.0333, +0.0526] p 0.00010 SUPPORTED  (best: Donega)
+  W|S75            sup    delta +0.0987 [+0.0500, +0.1368] p 0.00010 SUPPORTED  (best: Donega)
+  K|S75            sup    delta +0.0441 [+0.0333, +0.0526] p 0.00010 SUPPORTED  (best: Donega)
+  V|S75            sup    delta +0.0882 [+0.0500, +0.1053] p 0.00010 SUPPORTED  (best: Signori_n2)
+  T|S30            noninf delta +0.0714 [+0.0526, +0.1000] p 0.00010 SUPPORTED  (best: Almutairi)
+  W|S30            sup    delta +0.1429 [+0.1158, +0.1667] p 0.00010 SUPPORTED  (best: Almutairi)
+  K|S30            sup    delta +0.1303 [+0.1263, +0.1667] p 0.00010 SUPPORTED  (best: Signori_n2)
+  V|S30            sup    delta +0.0924 [+0.0632, +0.1667] p 0.00010 SUPPORTED  (best: Signori_n2)
+  T|ENV            noninf delta -0.0294 [-0.0667, -0.0294] p 1.00000 not supported  (best: ATEM)
+  W|ENV            sup    delta +0.0176 [-0.0175, +0.0333] p 0.25497 not supported  (best: Almutairi)
+  K|ENV            sup    delta +0.0294 [-0.0333, +0.0294] p 0.24448 not supported  (best: ATEM)
+  V|ENV            sup    delta -0.0235 [-0.0667, -0.0175] p 1.00000 not supported  (best: Almutairi)
+  T|V06            noninf delta +0.0750 [+0.0588, +0.0870] p 0.00010 SUPPORTED  (best: Donega)
+  W|V06            sup    delta +0.1357 [+0.1130, +0.1471] p 0.00010 SUPPORTED  (best: Signori_n2)
+  K|V06            sup    delta +0.0929 [+0.0783, +0.1176] p 0.00010 SUPPORTED  (best: Donega)
+  V|V06            sup    delta +0.1000 [+0.0870, +0.1471] p 0.00010 SUPPORTED  (best: Signori_n2)
+  T|AF30           noninf delta +0.0645 [+0.0333, +0.0938] p 0.00010 SUPPORTED  (best: Donega)
+  W|AF30           sup    delta +0.1371 [+0.1167, +0.1758] p 0.00010 SUPPORTED  (best: Signori_n1)
+  K|AF30           sup    delta +0.0839 [+0.0333, +0.1172] p 0.00010 SUPPORTED  (best: Donega)
+  V|AF30           sup    delta +0.0968 [+0.0500, +0.1172] p 0.00010 SUPPORTED  (best: Signori_n1)
+  T|NOISE_S75      noninf delta +0.0451 [+0.0208, +0.0451] p 0.00010 SUPPORTED  (best: Almutairi)
+  T|NOISE_S30      noninf delta +0.0873 [+0.0600, +0.0873] p 0.00010 SUPPORTED  (best: Signori_n1)
+  T|PHYS13_S75     noninf delta +0.0174 [-0.0208, +0.0174] p 0.24968 not supported  (best: Almutairi)
+  W|PHYS13_S75     sup    delta +0.0729 [+0.0417, +0.0900] p 0.00010 SUPPORTED  (best: Almutairi)
+  K|PHYS13_S75     sup    delta +0.0590 [+0.0417, +0.0800] p 0.00010 SUPPORTED  (best: Signori_n1)
+  V|PHYS13_S75     sup    delta +0.0382 [+0.0382, +0.0500] p 0.00010 SUPPORTED  (best: Almutairi)
+  T|PHYS13_S30     noninf delta -0.0079 [-0.1094, -0.0079] p 0.49515 not supported  (best: Signori_n1)
+  W|PHYS13_S30     sup    delta +0.0794 [+0.0500, +0.1094] p 0.00010 SUPPORTED  (best: Signori_n1)
+  K|PHYS13_S30     sup    delta +0.0595 [+0.0000, +0.0595] p 0.23818 not supported  (best: Signori_n2)
+  V|PHYS13_S30     sup    delta +0.0238 [+0.0100, +0.0312] p 0.00010 SUPPORTED  (best: Signori_n2)
+  T|PHYS8_S75      noninf delta -0.0201 [-0.0938, -0.0167] p 1.00000 not supported  (best: Watchdog)
+  W|PHYS8_S75      sup    delta +0.0679 [-0.0167, +0.0679] p 0.25077 not supported  (best: Signori_n2)
+  K|PHYS8_S75      sup    delta -0.0031 [-0.0729, -0.0031] p 1.00000 not supported  (best: Watchdog)
+  V|PHYS8_S75      sup    delta +0.0170 [-0.0500, +0.0312] p 0.25077 not supported  (best: Signori_n2)
+  T|CAD75          noninf delta +0.0735 [-0.0667, +0.0735] p 0.24458 not supported  (best: Signori_n2)
+  W|CAD75          sup    delta +0.0588 [-0.0526, +0.0588] p 0.49115 not supported  (best: Almutairi)
+  K|CAD75          sup    delta -0.0588 [-0.2105, -0.0588] p 1.00000 not supported  (best: ATEM)
+  V|CAD75          sup    delta +0.0147 [-0.1053, +0.0147] p 0.49115 not supported  (best: ATEM)
+  T|CLU75          noninf delta +0.0137 [+0.0134, +0.0312] p 0.00010 SUPPORTED  (best: Signori_n1)
+  W|CLU75          sup    delta +0.0957 [+0.0625, +0.1071] p 0.00010 SUPPORTED  (best: Donega)
+  K|CLU75          sup    delta +0.0137 [+0.0089, +0.0625] p 0.00010 SUPPORTED  (best: Donega)
+  V|CLU75          sup    delta +0.0625 [+0.0625, +0.0670] p 0.00010 SUPPORTED  (best: Donega)
+  T|OO75           noninf delta +0.0546 [-0.0105, +0.1333] p 0.25367 not supported  (best: ATEM)
+  W|OO75           sup    delta +0.1008 [+0.0316, +0.1667] p 0.00010 SUPPORTED  (best: Almutairi)
+  K|OO75           sup    delta +0.0924 [+0.0316, +0.1333] p 0.00010 SUPPORTED  (best: Almutairi)
+  V|OO75           sup    delta +0.0714 [+0.0211, +0.1333] p 0.00010 SUPPORTED  (best: Almutairi)
+
+Primary B: CCMF v7 non-inferior to CCMF v6, margin 0.01 (Holm over 46, familywise 0.025):
+  T|S75            delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  W|S75            delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  K|S75            delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  V|S75            delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  T|S30            delta +0.0126 [+0.0000, +0.0211] p 0.00010 SUPPORTED  (superiority p 0.2455, not tested)
+  W|S30            delta +0.0210 [+0.0210, +0.0333] p 0.00010 SUPPORTED  (superiority p 0.0001, not tested)
+  K|S30            delta +0.0210 [+0.0210, +0.0333] p 0.00010 SUPPORTED  (superiority p 0.0001, not tested)
+  V|S30            delta +0.0252 [+0.0252, +0.0333] p 0.00010 SUPPORTED  (superiority p 0.0001, not tested)
+  T|ENV            delta +0.0118 [-0.0175, +0.1333] p 0.25497 not supported  (superiority p 0.2550, not tested)
+  W|ENV            delta +0.0000 [-0.0175, +0.0000] p 0.25497 not supported  (superiority p 1.0000, not tested)
+  K|ENV            delta +0.0000 [-0.0175, +0.0000] p 0.25497 not supported  (superiority p 1.0000, not tested)
+  V|ENV            delta -0.0118 [-0.0351, +0.0333] p 0.75562 not supported  (superiority p 0.7556, not tested)
+  T|V06            delta +0.0036 [+0.0000, +0.0087] p 0.00010 SUPPORTED  (superiority p 0.2480, not tested)
+  W|V06            delta -0.0036 [-0.0036, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  K|V06            delta -0.0036 [-0.0036, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  V|V06            delta -0.0036 [-0.0036, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  T|AF30           delta +0.0032 [+0.0000, +0.0078] p 0.00010 SUPPORTED  (superiority p 0.2558, not tested)
+  W|AF30           delta +0.0032 [+0.0000, +0.0078] p 0.00010 SUPPORTED  (superiority p 0.2558, not tested)
+  K|AF30           delta +0.0032 [+0.0000, +0.0078] p 0.00010 SUPPORTED  (superiority p 0.2558, not tested)
+  V|AF30           delta +0.0032 [+0.0000, +0.0078] p 0.00010 SUPPORTED  (superiority p 0.2558, not tested)
+  T|NOISE_S75      delta +0.0035 [+0.0000, +0.0100] p 0.00010 SUPPORTED  (superiority p 0.2393, not tested)
+  T|NOISE_S30      delta -0.0079 [-0.0100, +0.0000] p 0.24908 not supported  (superiority p 1.0000, not tested)
+  T|PHYS13_S75     delta +0.0035 [+0.0000, +0.0100] p 0.00010 SUPPORTED  (superiority p 0.2497, not tested)
+  W|PHYS13_S75     delta +0.0104 [+0.0000, +0.0200] p 0.00010 SUPPORTED  (superiority p 0.2497, not tested)
+  K|PHYS13_S75     delta +0.0069 [+0.0000, +0.0100] p 0.00010 SUPPORTED  (superiority p 0.2497, not tested)
+  V|PHYS13_S75     delta +0.0069 [+0.0000, +0.0200] p 0.00010 SUPPORTED  (superiority p 0.2497, not tested)
+  T|PHYS13_S30     delta -0.0119 [-0.0119, +0.0000] p 0.50495 not supported  (superiority p 1.0000, not tested)
+  W|PHYS13_S30     delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  K|PHYS13_S30     delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  V|PHYS13_S30     delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  T|PHYS8_S75      delta -0.0062 [-0.0208, +0.0083] p 0.25167 not supported  (superiority p 0.7493, not tested)
+  W|PHYS8_S75      delta +0.0062 [+0.0000, +0.0167] p 0.00010 SUPPORTED  (superiority p 0.2517, not tested)
+  K|PHYS8_S75      delta +0.0062 [+0.0000, +0.0167] p 0.00010 SUPPORTED  (superiority p 0.2517, not tested)
+  V|PHYS8_S75      delta -0.0154 [-0.0167, +0.0000] p 0.74843 not supported  (superiority p 1.0000, not tested)
+  T|CAD75          delta -0.0147 [-0.0667, +0.0000] p 0.75342 not supported  (superiority p 1.0000, not tested)
+  W|CAD75          delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  K|CAD75          delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  V|CAD75          delta +0.0000 [-0.0667, +0.0000] p 0.24458 not supported  (superiority p 1.0000, not tested)
+  T|CLU75          delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  W|CLU75          delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  K|CLU75          delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  V|CLU75          delta +0.0000 [+0.0000, +0.0000] p 0.00010 SUPPORTED  (superiority p 1.0000, not tested)
+  T|OO75           delta +0.0084 [+0.0000, +0.0105] p 0.00010 SUPPORTED  (superiority p 0.2518, not tested)
+  W|OO75           delta +0.0084 [-0.0333, +0.0211] p 0.25177 not supported  (superiority p 0.2518, not tested)
+  K|OO75           delta +0.0084 [-0.0333, +0.0211] p 0.25177 not supported  (superiority p 0.2518, not tested)
+  V|OO75           delta +0.0042 [-0.0333, +0.0211] p 0.25177 not supported  (superiority p 0.2518, not tested)
+
+cell             Signori_n1 Signori_n2     Donega   Watchdog       ATEM  Almutairi    CCMF_v4    CCMF_v5    CCMF_v6    CCMF_v7 CCMF_v7_co CCMF_v7_no  oracle_v7   v7-v6 [95%]
+T|S75                 0.887      0.916      0.956      0.912      0.899      0.912      1.000      1.000      1.000      1.000      1.000      1.000      1.000   +0.0000 [+0.0000,+0.0000]
+W|S75                 0.853      0.853      0.901      0.832      0.861      0.849      1.000      1.000      1.000      1.000      1.000      1.000      1.000   +0.0000 [+0.0000,+0.0000]
+K|S75                 0.882      0.912      0.956      0.895      0.853      0.866      1.000      1.000      1.000      1.000      1.000      1.000      1.000   +0.0000 [+0.0000,+0.0000]
+V|S75                 0.882      0.912      0.910      0.878      0.887      0.903      1.000      1.000      1.000      1.000      1.000      1.000      1.000   +0.0000 [+0.0000,+0.0000]
+T|S30                 0.718      0.752      0.605      0.660      0.756      0.769      0.828      0.828      0.828      0.840      0.836      0.828      0.840   +0.0126 [+0.0000,+0.0211]
+W|S30                 0.681      0.685      0.395      0.471      0.672      0.693      0.811      0.815      0.815      0.836      0.828      0.815      0.836   +0.0210 [+0.0210,+0.0333]
+K|S30                 0.693      0.706      0.563      0.597      0.676      0.693      0.794      0.815      0.815      0.836      0.828      0.815      0.836   +0.0210 [+0.0210,+0.0333]
+V|S30                 0.714      0.748      0.542      0.613      0.714      0.735      0.786      0.807      0.815      0.840      0.828      0.815      0.836   +0.0252 [+0.0252,+0.0333]
+T|ENV                 0.653      0.665      0.471      0.535      0.694      0.688      0.653      0.653      0.653      0.665      0.653      0.653      0.665   +0.0118 [-0.0175,+0.1333]
+W|ENV                 0.518      0.524      0.224      0.359      0.494      0.635      0.647      0.653      0.653      0.653      0.635      0.653      0.653   +0.0000 [-0.0175,+0.0000]
+K|ENV                 0.559      0.559      0.376      0.471      0.624      0.618      0.653      0.653      0.653      0.653      0.635      0.653      0.653   +0.0000 [-0.0175,+0.0000]
+V|ENV                 0.571      0.588      0.371      0.465      0.565      0.665      0.629      0.653      0.653      0.641      0.629      0.653      0.653   -0.0118 [-0.0351,+0.0333]
+T|V06                 0.850      0.896      0.925      0.854      0.761      0.804      0.996      0.996      0.996      1.000      0.993      0.996      1.000   +0.0036 [+0.0000,+0.0087]
+W|V06                 0.832      0.857      0.821      0.775      0.700      0.743      0.996      0.996      0.996      0.993      0.993      0.996      0.993   -0.0036 [-0.0036,+0.0000]
+K|V06                 0.832      0.882      0.900      0.843      0.696      0.725      0.996      0.996      0.996      0.993      0.993      0.996      0.993   -0.0036 [-0.0036,+0.0000]
+V|V06                 0.843      0.893      0.857      0.825      0.754      0.789      0.996      0.996      0.996      0.993      0.993      0.996      0.993   -0.0036 [-0.0036,+0.0000]
+T|AF30                0.913      0.913      0.935      0.903      0.890      0.910      0.997      0.997      0.997      1.000      1.000      0.997      1.000   +0.0032 [+0.0000,+0.0078]
+W|AF30                0.863      0.835      0.855      0.719      0.739      0.752      0.994      0.997      0.997      1.000      1.000      0.997      1.000   +0.0032 [+0.0000,+0.0078]
+K|AF30                0.910      0.910      0.916      0.871      0.794      0.823      0.987      0.997      0.997      1.000      1.000      0.997      1.000   +0.0032 [+0.0000,+0.0078]
+V|AF30                0.903      0.881      0.884      0.823      0.832      0.884      0.974      0.994      0.997      1.000      1.000      0.997      1.000   +0.0032 [+0.0000,+0.0078]
+T|NOISE_S75           0.747      0.750      0.766      0.783      0.802      0.816      0.861      0.858      0.858      0.861      0.861      0.858      0.861   +0.0035 [+0.0000,+0.0100]
+T|NOISE_S30           0.687      0.675      0.619      0.623      0.615      0.683      0.782      0.782      0.782      0.774      0.766      0.782      0.774   -0.0079 [-0.0100,+0.0000]
+T|PHYS13_S75          0.747      0.731      0.733      0.764      0.712      0.774      0.799      0.788      0.788      0.792      0.795      0.788      0.792   +0.0035 [+0.0000,+0.0100]
+W|PHYS13_S75          0.724      0.719      0.587      0.667      0.663      0.726      0.792      0.788      0.788      0.799      0.792      0.788      0.799   +0.0104 [+0.0000,+0.0200]
+K|PHYS13_S75          0.743      0.720      0.696      0.733      0.663      0.733      0.781      0.788      0.795      0.802      0.792      0.795      0.799   +0.0069 [+0.0000,+0.0100]
+V|PHYS13_S75          0.747      0.724      0.595      0.708      0.660      0.760      0.788      0.781      0.792      0.799      0.785      0.792      0.799   +0.0069 [+0.0000,+0.0200]
+T|PHYS13_S30          0.679      0.679      0.643      0.631      0.556      0.659      0.683      0.683      0.683      0.671      0.698      0.675      0.671   -0.0119 [-0.0119,+0.0000]
+W|PHYS13_S30          0.599      0.587      0.534      0.429      0.512      0.560      0.667      0.675      0.679      0.679      0.683      0.679      0.679   +0.0000 [+0.0000,+0.0000]
+K|PHYS13_S30          0.611      0.615      0.615      0.540      0.488      0.571      0.663      0.671      0.675      0.675      0.683      0.675      0.679   +0.0000 [+0.0000,+0.0000]
+V|PHYS13_S30          0.655      0.659      0.569      0.528      0.496      0.647      0.675      0.679      0.683      0.683      0.694      0.683      0.679   +0.0000 [+0.0000,+0.0000]
+T|PHYS8_S75           0.790      0.790      0.605      0.840      0.648      0.738      0.826      0.826      0.826      0.819      0.804      0.826      0.819   -0.0062 [-0.0208,+0.0083]
+W|PHYS8_S75           0.727      0.748      0.406      0.665      0.654      0.744      0.810      0.813      0.810      0.816      0.798      0.810      0.816   +0.0062 [+0.0000,+0.0167]
+K|PHYS8_S75           0.762      0.764      0.583      0.819      0.654      0.728      0.810      0.798      0.810      0.816      0.789      0.810      0.816   +0.0062 [+0.0000,+0.0167]
+V|PHYS8_S75           0.778      0.781      0.434      0.708      0.667      0.750      0.816      0.816      0.813      0.798      0.776      0.813      0.816   -0.0154 [-0.0167,+0.0000]
+T|CAD75               0.706      0.735      0.691      0.618      0.691      0.735      0.824      0.824      0.824      0.809      0.794      0.824      0.809   -0.0147 [-0.0667,+0.0000]
+W|CAD75               0.456      0.471      0.456      0.456      0.632      0.662      0.647      0.721      0.721      0.721      0.706      0.721      0.721   +0.0000 [+0.0000,+0.0000]
+K|CAD75               0.603      0.618      0.662      0.603      0.779      0.632      0.691      0.721      0.721      0.721      0.706      0.721      0.721   +0.0000 [+0.0000,+0.0000]
+V|CAD75               0.559      0.574      0.662      0.603      0.721      0.721      0.706      0.735      0.735      0.735      0.691      0.735      0.721   +0.0000 [-0.0667,+0.0000]
+T|CLU75               0.955      0.955      0.953      0.941      0.918      0.926      0.969      0.969      0.969      0.969      0.969      0.969      0.969   +0.0000 [+0.0000,+0.0000]
+W|CLU75               0.545      0.545      0.850      0.691      0.820      0.711      0.676      0.945      0.945      0.945      0.945      0.945      0.945   +0.0000 [+0.0000,+0.0000]
+K|CLU75               0.930      0.922      0.932      0.906      0.855      0.898      0.934      0.945      0.945      0.945      0.949      0.945      0.945   +0.0000 [+0.0000,+0.0000]
+V|CLU75               0.572      0.576      0.887      0.766      0.852      0.762      0.629      0.953      0.949      0.949      0.949      0.949      0.945   +0.0000 [+0.0000,+0.0000]
+T|OO75                0.706      0.735      0.576      0.643      0.739      0.731      0.786      0.786      0.786      0.794      0.786      0.786      0.794   +0.0084 [+0.0000,+0.0105]
+W|OO75                0.655      0.655      0.437      0.492      0.647      0.668      0.761      0.761      0.761      0.769      0.752      0.761      0.769   +0.0084 [-0.0333,+0.0211]
+K|OO75                0.655      0.660      0.521      0.588      0.672      0.676      0.756      0.761      0.761      0.769      0.752      0.761      0.769   +0.0084 [-0.0333,+0.0211]
+V|OO75                0.672      0.702      0.542      0.605      0.672      0.706      0.748      0.765      0.773      0.777      0.761      0.773      0.769   +0.0042 [-0.0333,+0.0211]
+
+Secondary: compact v7 vs best adapted method (own Holm family):
+  T|S75            delta +0.0441 [+0.0333, +0.0526] supported
+  W|S75            delta +0.0987 [+0.0500, +0.1368] supported
+  K|S75            delta +0.0441 [+0.0333, +0.0526] supported
+  V|S75            delta +0.0882 [+0.0500, +0.1053] supported
+  T|S30            delta +0.0672 [+0.0526, +0.1000] supported
+  W|S30            delta +0.1345 [+0.1053, +0.1667] supported
+  K|S30            delta +0.1218 [+0.1158, +0.1667] supported
+  V|S30            delta +0.0798 [+0.0421, +0.1667] supported
+  T|ENV            delta -0.0412 [-0.1333, -0.0351] not supported
+  W|ENV            delta +0.0000 [-0.0333, +0.0000] not supported
+  K|ENV            delta +0.0118 [-0.1000, +0.0175] not supported
+  V|ENV            delta -0.0353 [-0.1000, -0.0175] not supported
+  T|V06            delta +0.0679 [+0.0588, +0.0783] supported
+  W|V06            delta +0.1357 [+0.1130, +0.1471] supported
+  K|V06            delta +0.0929 [+0.0783, +0.1176] supported
+  V|V06            delta +0.1000 [+0.0870, +0.1471] supported
+  T|AF30           delta +0.0645 [+0.0333, +0.0938] supported
+  W|AF30           delta +0.1371 [+0.1167, +0.1758] supported
+  K|AF30           delta +0.0839 [+0.0333, +0.1172] supported
+  V|AF30           delta +0.0968 [+0.0500, +0.1172] supported
+  T|NOISE_S75      delta +0.0451 [+0.0208, +0.0451] supported
+  T|NOISE_S30      delta +0.0794 [+0.0500, +0.0794] supported
+  T|PHYS13_S75     delta +0.0208 [-0.0208, +0.0208] not supported
+  W|PHYS13_S75     delta +0.0660 [+0.0417, +0.0660] supported
+  K|PHYS13_S75     delta +0.0486 [+0.0417, +0.0600] supported
+  V|PHYS13_S75     delta +0.0243 [+0.0200, +0.0417] supported
+  T|PHYS13_S30     delta +0.0198 [-0.0781, +0.0200] not supported
+  W|PHYS13_S30     delta +0.0833 [+0.0700, +0.1094] supported
+  K|PHYS13_S30     delta +0.0675 [+0.0000, +0.0700] not supported
+  V|PHYS13_S30     delta +0.0357 [+0.0312, +0.0500] supported
+  T|PHYS8_S75      delta -0.0355 [-0.1146, -0.0250] not supported
+  W|PHYS8_S75      delta +0.0494 [-0.0333, +0.0494] not supported
+  K|PHYS8_S75      delta -0.0309 [-0.1146, -0.0250] not supported
+  V|PHYS8_S75      delta -0.0046 [-0.0667, -0.0046] not supported
+  T|CAD75          delta +0.0588 [-0.0667, +0.0588] not supported
+  W|CAD75          delta +0.0441 [-0.0526, +0.0441] not supported
+  K|CAD75          delta -0.0735 [-0.2105, -0.0667] not supported
+  V|CAD75          delta -0.0294 [-0.1579, +0.0000] not supported
+  T|CLU75          delta +0.0137 [+0.0134, +0.0312] supported
+  W|CLU75          delta +0.0957 [+0.0625, +0.1071] supported
+  K|CLU75          delta +0.0176 [+0.0089, +0.0625] supported
+  V|CLU75          delta +0.0625 [+0.0625, +0.0670] supported
+  T|OO75           delta +0.0462 [-0.0105, +0.1333] not supported
+  W|OO75           delta +0.0840 [+0.0105, +0.1667] supported
+  K|OO75           delta +0.0756 [+0.0105, +0.1333] supported
+  V|OO75           delta +0.0546 [+0.0000, +0.1333] not supported
+
+Secondary: v7 vs v5 with vouching observers (own Holm family):
+  V|S75            delta +0.0000 [+0.0000, +0.0000] not supported
+  V|S30            delta +0.0336 [+0.0316, +0.0336] supported
+  V|ENV            delta -0.0118 [-0.0351, +0.0333] not supported
+  V|V06            delta -0.0036 [-0.0036, +0.0000] not supported
+  V|AF30           delta +0.0065 [+0.0000, +0.0078] not supported
+  V|PHYS13_S75     delta +0.0174 [+0.0000, +0.0500] not supported
+  V|PHYS13_S30     delta +0.0040 [+0.0000, +0.0100] not supported
+  V|PHYS8_S75      delta -0.0185 [-0.0185, +0.0000] not supported
+  V|CAD75          delta +0.0000 [-0.0667, +0.0000] not supported
+  V|CLU75          delta -0.0039 [-0.0089, +0.0000] not supported
+  V|OO75           delta +0.0126 [+0.0000, +0.0211] not supported
+
+Descriptive: v7 against the oracle (every insider observer discredited, v7's scoring), lying cells:
+  W|S75            oracle 1.000  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  K|S75            oracle 1.000  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  V|S75            oracle 1.000  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  W|S30            oracle 0.836  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  K|S30            oracle 0.836  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  V|S30            oracle 0.836  v7 - oracle +0.0042 [+0.0000, +0.0042]
+  W|ENV            oracle 0.653  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  K|ENV            oracle 0.653  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  V|ENV            oracle 0.653  v7 - oracle -0.0118 [-0.0333, +0.0000]
+  W|V06            oracle 0.993  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  K|V06            oracle 0.993  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  V|V06            oracle 0.993  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  W|AF30           oracle 1.000  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  K|AF30           oracle 1.000  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  V|AF30           oracle 1.000  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  W|PHYS13_S75     oracle 0.799  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  K|PHYS13_S75     oracle 0.799  v7 - oracle +0.0035 [+0.0000, +0.0035]
+  V|PHYS13_S75     oracle 0.799  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  W|PHYS13_S30     oracle 0.679  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  K|PHYS13_S30     oracle 0.679  v7 - oracle -0.0040 [-0.0040, +0.0000]
+  V|PHYS13_S30     oracle 0.679  v7 - oracle +0.0040 [+0.0000, +0.0200]
+  W|PHYS8_S75      oracle 0.816  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  K|PHYS8_S75      oracle 0.816  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  V|PHYS8_S75      oracle 0.816  v7 - oracle -0.0185 [-0.0333, +0.0000]
+  W|CAD75          oracle 0.721  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  K|CAD75          oracle 0.721  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  V|CAD75          oracle 0.721  v7 - oracle +0.0147 [+0.0000, +0.0147]
+  W|CLU75          oracle 0.945  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  K|CLU75          oracle 0.945  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  V|CLU75          oracle 0.945  v7 - oracle +0.0039 [+0.0000, +0.0089]
+  W|OO75           oracle 0.769  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  K|OO75           oracle 0.769  v7 - oracle +0.0000 [+0.0000, +0.0000]
+  V|OO75           oracle 0.769  v7 - oracle +0.0084 [+0.0000, +0.0211]
+
+Robustness (descriptive): AUC of Signori_n1, Signori_n2, Donega, Watchdog, ATEM, Almutairi, CCMF_v5, CCMF_v6, CCMF_v7, oracle_v7; v7 - best; v7 - v6; v7 - oracle
+  Vhalf|S75    0.887 0.916 0.926 0.887 0.891 0.903 1.000 1.000 1.000 1.000 | +0.074 +0.000 +0.000
+  Whalf|S75    0.887 0.887 0.910 0.857 0.866 0.849 1.000 1.000 1.000 1.000 | +0.090 +0.000 +0.000
+  Vout|S75     0.874 0.903 0.863 0.845 0.819 0.912 1.000 1.000 1.000 1.000 | +0.088 +0.000 +0.000
+  Wout|S75     0.849 0.878 0.836 0.840 0.828 0.908 1.000 1.000 1.000 1.000 | +0.092 +0.000 +0.000
+  Vhalf|AF30   0.913 0.890 0.884 0.855 0.887 0.910 0.997 0.997 1.000 1.000 | +0.087 +0.003 +0.000
+  Whalf|AF30   0.903 0.874 0.874 0.787 0.823 0.823 0.997 0.997 1.000 1.000 | +0.097 +0.003 +0.000
+  Vout|AF30    0.906 0.906 0.887 0.855 0.884 0.910 0.997 0.997 1.000 1.000 | +0.090 +0.003 +0.000
+  Wout|AF30    0.906 0.906 0.863 0.852 0.865 0.910 0.997 0.997 1.000 1.000 | +0.090 +0.003 +0.000
+  Vhalf|CLU75  0.951 0.951 0.936 0.906 0.922 0.926 0.965 0.965 0.969 0.969 | +0.018 +0.004 +0.000
+  Whalf|CLU75  0.926 0.926 0.936 0.879 0.895 0.922 0.965 0.965 0.969 0.969 | +0.033 +0.004 +0.000
+  Vout|CLU75   0.953 0.953 0.936 0.936 0.914 0.926 0.969 0.969 0.969 0.969 | +0.016 +0.000 +0.000
+  Wout|CLU75   0.953 0.953 0.936 0.936 0.914 0.922 0.969 0.969 0.969 0.969 | +0.016 +0.000 +0.000
+
+Decomposition (descriptive): credibility effect = v7 without pooling - v6; pooling effect = v7 - v7 without pooling
+  T|S75            cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  W|S75            cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  K|S75            cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  V|S75            cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  T|S30            cred +0.0000 [+0.0000,+0.0000]  pool +0.0126 [+0.0000,+0.0211]
+  W|S30            cred +0.0000 [+0.0000,+0.0000]  pool +0.0210 [+0.0210,+0.0333]
+  K|S30            cred +0.0000 [+0.0000,+0.0000]  pool +0.0210 [+0.0210,+0.0333]
+  V|S30            cred +0.0000 [+0.0000,+0.0000]  pool +0.0252 [+0.0252,+0.0333]
+  T|ENV            cred +0.0000 [+0.0000,+0.0000]  pool +0.0118 [-0.0175,+0.1333]
+  W|ENV            cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [-0.0175,+0.0000]
+  K|ENV            cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [-0.0175,+0.0000]
+  V|ENV            cred +0.0000 [+0.0000,+0.0000]  pool -0.0118 [-0.0351,+0.0333]
+  T|V06            cred +0.0000 [+0.0000,+0.0000]  pool +0.0036 [+0.0000,+0.0087]
+  W|V06            cred +0.0000 [+0.0000,+0.0000]  pool -0.0036 [-0.0036,+0.0000]
+  K|V06            cred +0.0000 [+0.0000,+0.0000]  pool -0.0036 [-0.0036,+0.0000]
+  V|V06            cred +0.0000 [+0.0000,+0.0000]  pool -0.0036 [-0.0036,+0.0000]
+  T|AF30           cred +0.0000 [+0.0000,+0.0000]  pool +0.0032 [+0.0000,+0.0078]
+  W|AF30           cred +0.0000 [+0.0000,+0.0000]  pool +0.0032 [+0.0000,+0.0078]
+  K|AF30           cred +0.0000 [+0.0000,+0.0000]  pool +0.0032 [+0.0000,+0.0078]
+  V|AF30           cred +0.0000 [+0.0000,+0.0000]  pool +0.0032 [+0.0000,+0.0078]
+  T|NOISE_S75      cred +0.0000 [+0.0000,+0.0000]  pool +0.0035 [+0.0000,+0.0100]
+  T|NOISE_S30      cred +0.0000 [+0.0000,+0.0000]  pool -0.0079 [-0.0100,+0.0000]
+  T|PHYS13_S75     cred +0.0000 [+0.0000,+0.0000]  pool +0.0035 [+0.0000,+0.0100]
+  W|PHYS13_S75     cred +0.0000 [+0.0000,+0.0000]  pool +0.0104 [+0.0000,+0.0200]
+  K|PHYS13_S75     cred +0.0000 [+0.0000,+0.0000]  pool +0.0069 [+0.0000,+0.0100]
+  V|PHYS13_S75     cred +0.0000 [+0.0000,+0.0000]  pool +0.0069 [+0.0000,+0.0200]
+  T|PHYS13_S30     cred -0.0079 [-0.0312,+0.0200]  pool -0.0040 [-0.0200,+0.0312]
+  W|PHYS13_S30     cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  K|PHYS13_S30     cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  V|PHYS13_S30     cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  T|PHYS8_S75      cred +0.0000 [+0.0000,+0.0000]  pool -0.0062 [-0.0208,+0.0083]
+  W|PHYS8_S75      cred +0.0000 [+0.0000,+0.0000]  pool +0.0062 [+0.0000,+0.0167]
+  K|PHYS8_S75      cred +0.0000 [+0.0000,+0.0000]  pool +0.0062 [+0.0000,+0.0167]
+  V|PHYS8_S75      cred +0.0000 [+0.0000,+0.0000]  pool -0.0154 [-0.0167,+0.0000]
+  T|CAD75          cred +0.0000 [+0.0000,+0.0000]  pool -0.0147 [-0.0667,+0.0000]
+  W|CAD75          cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  K|CAD75          cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  V|CAD75          cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [-0.0667,+0.0000]
+  T|CLU75          cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  W|CLU75          cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  K|CLU75          cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  V|CLU75          cred +0.0000 [+0.0000,+0.0000]  pool +0.0000 [+0.0000,+0.0000]
+  T|OO75           cred +0.0000 [+0.0000,+0.0000]  pool +0.0084 [+0.0000,+0.0105]
+  W|OO75           cred +0.0000 [+0.0000,+0.0000]  pool +0.0084 [-0.0333,+0.0211]
+  K|OO75           cred +0.0000 [+0.0000,+0.0000]  pool +0.0084 [-0.0333,+0.0211]
+  V|OO75           cred +0.0000 [+0.0000,+0.0000]  pool +0.0042 [-0.0333,+0.0211]
+
+Credibility per network (discredited liars / honest): v5 | v6 | v7 | v7 compact; observing liars
+  S75         truthful 0.0/0.0 | 0.0/0.0 | 0.0/0.0 | 0.0/0.0 (9.0)  worst_G 8.5/0.0 | 9.0/0.0 | 9.0/0.0 | 8.5/0.0 (9.0)  worst_B 8.5/0.0 | 9.0/0.0 | 9.0/0.0 | 8.5/0.0 (9.0)  camo_G 8.0/0.0 | 8.5/0.5 | 8.5/0.5 | 8.0/0.0 (9.0)  camo_B 8.0/0.0 | 8.5/0.5 | 8.5/0.5 | 8.0/0.0 (9.0)  vouch_G 4.0/0.0 | 4.0/0.5 | 4.0/0.5 | 4.0/0.0 (9.0)  vouch_B 4.0/0.0 | 4.0/0.5 | 4.0/0.5 | 4.0/0.0 (9.0)
+  S30         truthful 0.0/0.0 | 0.0/0.0 | 0.0/0.0 | 0.0/0.0 (9.0)  worst_G 8.5/0.0 | 9.0/0.0 | 9.0/0.0 | 8.5/0.0 (9.0)  worst_B 8.5/0.0 | 9.0/0.0 | 9.0/0.0 | 8.5/0.0 (9.0)  camo_G 8.0/0.0 | 8.5/0.5 | 8.5/0.5 | 8.0/0.0 (9.0)  camo_B 8.0/0.0 | 8.5/0.5 | 8.5/0.5 | 8.0/0.0 (9.0)  vouch_G 2.5/0.0 | 4.0/0.5 | 4.0/0.5 | 3.5/0.0 (9.0)  vouch_B 2.5/0.0 | 4.0/0.5 | 4.0/0.5 | 3.5/0.0 (9.0)
+  ENV         truthful 0.0/0.0 | 0.0/0.0 | 0.0/0.0 | 0.0/0.0 (9.0)  worst_G 8.5/0.0 | 9.0/0.5 | 9.0/0.5 | 8.5/0.0 (9.0)  worst_B 8.5/0.0 | 9.0/0.5 | 9.0/0.5 | 8.5/0.0 (9.0)  camo_G 7.5/0.0 | 8.5/0.5 | 8.5/0.5 | 8.0/0.0 (9.0)  camo_B 7.5/0.0 | 8.5/0.5 | 8.5/0.5 | 8.0/0.0 (9.0)  vouch_G 2.0/0.0 | 2.0/0.5 | 2.0/0.0 | 2.0/0.0 (9.0)  vouch_B 2.0/0.0 | 2.0/0.5 | 2.0/0.0 | 2.0/0.0 (9.0)
+  V06         truthful 0.0/0.0 | 0.0/0.0 | 0.0/0.0 | 0.0/0.0 (12.5)  worst_G 9.0/0.0 | 11.5/0.0 | 11.5/0.0 | 9.0/1.0 (12.5)  worst_B 9.0/0.0 | 11.5/0.0 | 11.5/0.0 | 9.0/1.0 (12.5)  camo_G 8.5/0.0 | 11.0/0.0 | 11.0/0.0 | 8.5/1.0 (12.5)  camo_B 8.5/0.0 | 11.0/0.0 | 11.0/0.0 | 8.5/1.0 (12.5)  vouch_G 4.0/0.0 | 4.0/0.0 | 4.0/0.0 | 4.0/0.0 (12.5)  vouch_B 4.0/0.0 | 4.0/0.0 | 4.0/0.0 | 4.0/0.0 (12.5)
+  AF30        truthful 0.0/0.0 | 0.0/0.0 | 0.0/0.0 | 0.0/0.0 (15.0)  worst_G 15.0/0.0 | 15.0/0.0 | 15.0/0.0 | 15.0/0.0 (15.0)  worst_B 15.0/0.0 | 15.0/0.0 | 15.0/0.0 | 15.0/0.0 (15.0)  camo_G 12.5/0.0 | 15.0/0.0 | 15.0/0.0 | 12.5/0.0 (15.0)  camo_B 12.5/0.0 | 15.0/0.0 | 15.0/0.0 | 12.5/0.0 (15.0)  vouch_G 6.5/3.0 | 8.0/0.0 | 8.0/0.0 | 7.5/0.0 (15.0)  vouch_B 6.5/3.0 | 8.0/0.0 | 8.0/0.0 | 7.5/0.0 (15.0)
+  NOISE_S75   truthful 0.0/4.5 | 0.0/4.5 | 0.0/4.5 | 0.0/4.5 (10.0)
+  NOISE_S30   truthful 0.0/0.0 | 0.0/0.0 | 0.0/0.0 | 0.0/0.0 (10.0)
+  PHYS13_S75  truthful 0.0/6.0 | 0.0/6.0 | 0.0/6.0 | 0.0/6.0 (10.0)  worst_G 9.0/0.0 | 10.0/0.0 | 10.0/0.0 | 8.5/0.0 (10.0)  worst_B 9.0/0.0 | 10.0/0.0 | 10.0/0.0 | 8.5/0.0 (10.0)  camo_G 6.0/4.0 | 9.5/1.5 | 9.5/1.5 | 5.5/1.0 (10.0)  camo_B 6.0/4.0 | 9.5/1.5 | 9.5/1.5 | 5.5/1.0 (10.0)  vouch_G 2.0/5.0 | 4.0/0.0 | 4.0/1.0 | 3.0/0.0 (10.0)  vouch_B 2.0/5.0 | 4.0/0.0 | 4.0/1.0 | 3.0/0.0 (10.0)
+  PHYS13_S30  truthful 0.0/0.0 | 0.0/0.0 | 0.0/10.5 | 0.0/0.0 (10.0)  worst_G 8.5/0.5 | 10.0/1.0 | 10.0/0.0 | 8.0/0.0 (10.0)  worst_B 8.5/0.5 | 10.0/1.0 | 10.0/0.0 | 8.0/0.0 (10.0)  camo_G 7.0/5.0 | 9.0/1.5 | 9.0/1.0 | 6.0/0.0 (10.0)  camo_B 7.0/5.0 | 9.0/1.5 | 9.0/1.0 | 6.0/0.0 (10.0)  vouch_G 2.5/0.5 | 4.0/1.5 | 4.0/2.0 | 3.5/0.0 (10.0)  vouch_B 2.5/0.5 | 4.0/1.5 | 4.0/2.0 | 3.5/0.0 (10.0)
+  PHYS8_S75   truthful 0.0/0.0 | 0.0/0.0 | 0.0/0.0 | 0.0/1.0 (10.0)  worst_G 6.5/5.0 | 10.0/0.5 | 9.5/0.5 | 5.5/0.5 (10.0)  worst_B 6.5/5.0 | 10.0/0.5 | 9.5/0.5 | 5.5/0.5 (10.0)  camo_G 3.0/5.0 | 8.0/2.5 | 8.0/1.0 | 3.0/2.0 (10.0)  camo_B 3.0/5.0 | 8.0/2.5 | 8.0/1.0 | 3.0/2.0 (10.0)  vouch_G 0.0/0.0 | 1.5/1.5 | 1.5/1.5 | 1.5/0.0 (10.0)  vouch_B 0.0/0.0 | 1.5/1.5 | 1.5/1.5 | 1.5/0.0 (10.0)
+  CAD75       truthful 0.0/0.0 | 0.0/0.0 | 0.0/0.0 | 0.0/0.0 (9.0)  worst_G 8.0/0.0 | 9.0/0.5 | 9.0/0.5 | 8.0/0.0 (9.0)  worst_B 8.0/0.0 | 9.0/0.5 | 9.0/0.5 | 8.0/0.0 (9.0)  camo_G 7.0/0.0 | 8.5/0.5 | 8.5/0.5 | 7.5/0.0 (9.0)  camo_B 7.0/0.0 | 8.5/0.5 | 8.5/0.5 | 7.5/0.0 (9.0)  vouch_G 1.5/0.0 | 2.0/0.0 | 2.0/0.0 | 1.5/0.0 (9.0)  vouch_B 1.5/0.0 | 2.0/0.0 | 2.0/0.0 | 1.5/0.0 (9.0)
+  CLU75       truthful 0.0/0.0 | 0.0/0.0 | 0.0/0.0 | 0.0/0.0 (12.5)  worst_G 11.5/0.0 | 12.5/0.0 | 12.5/0.0 | 11.5/0.0 (12.5)  worst_B 11.5/0.0 | 12.5/0.0 | 12.5/0.0 | 11.5/0.0 (12.5)  camo_G 11.0/0.0 | 12.5/0.0 | 12.5/0.0 | 11.0/0.0 (12.5)  camo_B 11.0/0.0 | 12.5/0.0 | 12.5/0.0 | 11.0/0.0 (12.5)  vouch_G 8.0/0.0 | 10.0/0.0 | 10.0/0.0 | 8.0/0.0 (12.5)  vouch_B 8.0/0.0 | 10.0/0.0 | 10.0/0.0 | 8.0/0.0 (12.5)
+  OO75        truthful 0.0/0.0 | 0.0/0.0 | 0.0/0.0 | 0.0/0.0 (9.0)  worst_G 8.5/0.0 | 9.0/0.0 | 9.0/0.0 | 8.5/0.0 (9.0)  worst_B 8.5/0.0 | 9.0/0.0 | 9.0/0.0 | 8.5/0.0 (9.0)  camo_G 8.0/0.0 | 8.5/0.5 | 8.5/0.5 | 8.0/0.0 (9.0)  camo_B 8.0/0.0 | 8.5/0.5 | 8.5/0.5 | 8.0/0.0 (9.0)  vouch_G 2.0/0.0 | 4.0/0.5 | 4.0/0.5 | 3.0/0.0 (9.0)  vouch_B 2.0/0.0 | 4.0/0.5 | 4.0/0.5 | 3.0/0.0 (9.0)
+
+Reporting bytes per network (median): full / per-pair counts / compact
+  S75             90182     4356    14530
+  S30             98350     4432    15636
+  ENV             97536     3814    14786
+  V06            114274     7716    19872
+  AF30            87728     4221    14169
+  NOISE_S75       77852     6887    15476
+  NOISE_S30       89018     7200    16830
+  PHYS13_S75      72760     6640    14660
+  PHYS13_S30      82568     6976    16387
+  PHYS8_S75       39318     6090    10722
+  CAD75           98586     3804    14856
+  CLU75           90030     3881    14351
+  OO75            95110     4389    14964
+
+Delivery / drops / forwards per network:
+  S75         delivery  48.1%  drops  326.0  forwards  1466.0
+  S30         delivery  49.9%  drops  131.5  forwards  1655.0
+  ENV         delivery  50.7%  drops   54.5  forwards  1723.0
+  V06         delivery  41.8%  drops  304.5  forwards  1569.0
+  AF30        delivery  46.1%  drops  394.0  forwards  1371.0
+  NOISE_S75   delivery  40.4%  drops  283.5  forwards  1324.0
+  NOISE_S30   delivery  45.3%  drops  113.0  forwards  1537.0
+  PHYS13_S75  delivery  36.9%  drops  280.0  forwards  1341.5
+  PHYS13_S30  delivery  42.2%  drops  111.5  forwards  1549.5
+  PHYS8_S75   delivery  22.5%  drops  205.0  forwards  1076.0
+  CAD75       delivery  48.8%  drops  109.0  forwards  1673.0
+  CLU75       delivery  47.8%  drops  298.5  forwards  1462.5
+  OO75        delivery  50.1%  drops  168.5  forwards  1613.5
+  STD_CL      delivery  60.1%  drops    0.0  forwards  2063.5
+  NOISE_CL    delivery  52.5%  drops    0.0  forwards  1915.0
+  PHYS13_CL   delivery  46.1%  drops    0.0  forwards  1858.0
+  PHYS8_CL    delivery  26.1%  drops    0.0  forwards  1406.0
+
+exit=0

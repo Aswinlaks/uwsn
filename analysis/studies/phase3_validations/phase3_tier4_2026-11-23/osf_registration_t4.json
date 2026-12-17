@@ -1,0 +1,19 @@
+{
+ "draft_registration": "6b03ebd16098103668c910be",
+ "registration": "https://osf.io/akhwz/",
+ "registration_id": "akhwz",
+ "date_registered": "2026-11-23T07:32:12.222426Z",
+ "pending_embargo_approval": true,
+ "embargo_end_date": null,
+ "archiving": true,
+ "files_md5": {
+  "MANIFEST_TIER4_FREEZE.md5": "9537de6d913d7619d06afd9b978b796d",
+  "PHASE3_SEED_REGISTRY_TIER4_ADDENDUM.md": "1d23a1907cbed33597e14f92522c0fab",
+  "REGISTRATION_SUMMARY.txt": "0033670986038f2f3df7c8139db2654b",
+  "TIER4_PLAN.md": "bd6157530afe332e8c74fba33d482d16",
+  "ccmf_v5.py": "9d9ad6cd6665f55f2c7699f74474f3c7",
+  "ft4_comp.py": "79343c7d685d5de86cfcf983f7ac8661",
+  "ft4_cred.py": "5e25d309252dd10b5822524cec7b57e6",
+  "ft4_val.py": "7aa56b6787bbd15450b616a16deeed47"
+ }
+}

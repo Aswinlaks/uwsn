@@ -1,0 +1,17 @@
+TIER 3 VALIDATION (TIER3_PLAN.md)
+
+S75 (200 networks): loss to droppers +4.04 points [+3.15, +4.99]; ccmf gain +2.90 [+2.32, +3.51], p 0.00010
+   clean   delivery  42.4%  tx/delivered   7.69  delay  2.51 s
+   none    delivery  38.4%  tx/delivered   7.49  delay  2.41 s
+   ccmf    delivery  41.3%  tx/delivered   8.28  delay  2.54 s   recovery   71.8%
+   oracle  delivery  41.5%  tx/delivered   8.21  delay  2.56 s   recovery   78.4%
+   wide    delivery  73.0%  tx/delivered  12.14  delay  3.63 s   recovery  857.5%
+   flags per network: {'true': 2.825, 'false': 0.685, 'networks_without_flags': 2}
+AF30 (200 networks): loss to droppers +7.48 points [+6.55, +8.42]; ccmf gain +3.86 [+3.25, +4.48], p 0.00010
+   clean   delivery  46.4%  tx/delivered   7.13  delay  2.57 s
+   none    delivery  39.0%  tx/delivered   6.96  delay  2.39 s
+   ccmf    delivery  42.8%  tx/delivered   7.65  delay  2.57 s   recovery   51.6%
+   oracle  delivery  43.7%  tx/delivered   7.73  delay  2.61 s   recovery   63.4%
+   wide    delivery  67.6%  tx/delivered  10.91  delay  3.47 s   recovery  382.9%
+   flags per network: {'true': 4.305, 'false': 0.715, 'networks_without_flags': 3}
+tests: {'R1': {'cond': 'S75', 'p': 9.999000099990002e-05, 'supported_holm': True}, 'R2': {'cond': 'AF30', 'p': 9.999000099990002e-05, 'supported_holm': True}}

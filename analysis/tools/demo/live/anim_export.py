@@ -7,8 +7,10 @@ Everything is read from that network's own outputs, with the readers of the run'
   - receptions: [RXHDR] lines; undecodable receptions (collisions): [PHYEVAL] res=UNDEC lines;
   - the passive observers' records: the O1 table (MATCH / SILENT), with each observer's own collision flag.
 CCMF's score of every node is recomputed from the evidence available at 300, 600, ..., 3000 s (frozen values, the run's
-own observer behaviour), so the dashboard can show suspicion building up. The final scores of the four methods are the
-run's own (scores.json, written by pipeline.py), or recomputed the same way for runs made before that file existed.
+own observer behaviour), so the dashboard can show suspicion building up: CCMF v7 with validation 9's frozen code and
+values for runs of the final methods (17 Dec on; the ten time points in parallel), CCMF v4 for earlier runs. The final
+scores of the methods are the run's own (scores.json, written by pipeline.py), or recomputed for runs made before that
+file existed.
 Ground truth (insiders, actual droppers) is stored separately and is shown only when the dashboard reveals it.
 
   python3 anim_export.py <results folder>        -> <results folder>/anim.json
@@ -128,12 +130,17 @@ def main(out, si=0):
     obs = sorted(rows, key=lambda r: r["t0"])
 
     # scores: the run's own final scores if the pipeline stored them, else recomputed the same way
-    final = None
+    final, methods, lead, TH0, PI0, lead_lie, ch, disc = None, METHODS, "v4", TH, PI, None, None, []
     sp = f"{out}/scores.json"
     if os.path.exists(sp):
         S = json.load(open(sp)); n0 = S["settings"][si]["networks"][0]
         if n0["seed"] == V.SEED:
-            final = {m: {int(k): v for k, v in n0["scores"][m].items()} for m in METHODS}
+            methods, lead, disc = S.get("methods", METHODS), S.get("lead", "v4"), n0.get("discredited", [])
+            final = {m: {int(k): v for k, v in n0["scores"][m].items()} for m in methods}
+    if lead != "v4":                       # a run of the final methods: thresholds and CCMF v7's placement from results.json
+        RJ = json.load(open(f"{out}/results.json")); MS = RJ["settings"][si]["methods"]
+        TH0 = {m: MS[m]["threshold"] for m in methods}; PI0 = {m: 0.0 for m in methods}
+        lead_lie, ch = MS[lead]["placement"], RJ["channel"]
     if final is None:
         R = ffig.job((net, V.PART, lie, Q, tau))
         final = {m: {int(x): r3(v.get(m)) for x, v in R.items()} for m in METHODS}
@@ -146,19 +153,17 @@ def main(out, si=0):
     for f in stale:                                                         # the extractors reuse existing files
         if os.path.exists(f):
             os.remove(f)
-    for T in CHECK_T:
-        tab = f"{work}/O1_T{T}.csv"
-        with opener(V.TAB) as fi, open(tab, "w") as fo:
-            hd = fi.readline(); fo.write(hd); it = hd.strip().split(",").index("t0")
-            for line in fi:
-                if float(line.split(",")[it]) <= T:
-                    fo.write(line)
-        cond = f"{V.COND}T{T}"; job = (cond, V.SEED, V.RD, tab, PART_T)
-        md.extract_one(job); md.extract_dt_one(job); md4.extract_sp_one(job)
-        made += [f"{md.EXT}/{PART_T}_{cond}_{V.SEED}.pkl", f"{MD}/out/ext_dt/{PART_T}_{cond}_{V.SEED}.npy"]
-        n2 = pickle.load(open(made[-2], "rb")); n2["dt"] = np.load(made[-1])
-        R2 = ffig.job((n2, PART_T, lie, Q, tau))
-        evol[T] = {int(x): r3(v.get("v4")) for x, v in R2.items()}
+    if lead == "v4":                                                         # a run made before 17 Dec: CCMF v4
+        for T in CHECK_T:
+            _, _, mk = cut(work, T); made += mk
+            n2 = pickle.load(open(mk[0], "rb")); n2["dt"] = np.load(mk[1])
+            R2 = ffig.job((n2, PART_T, lie, Q, tau))
+            evol[T] = {int(x): r3(v.get("v4")) for x, v in R2.items()}
+    else:                                                                    # CCMF v7, the ten time points in parallel
+        from multiprocessing import Pool
+        with Pool(5) as pool:
+            for T, ev, mk in pool.map(_cut_v7, [(work, T, cfg["liars"], ch, lead, lead_lie) for T in CHECK_T]):
+                evol[T] = ev; made += mk
     for f in made + [p for p in _sp_files(md4, PART_T, V.COND, V.SEED)]:   # temporary files of this script only
         if os.path.exists(f):
             os.remove(f)
@@ -199,8 +204,8 @@ def main(out, si=0):
         "obs": {"t": [ms(r["t0"]) for r in obs], "o": [r["o"] for r in obs], "x": [r["x"] for r in obs],
                 "pkt": [pid.get((r["s"], r["p"]), -1) for r in obs], "out": [0 if r["out"] == "MATCH" else 1 for r in obs],
                 "bad": [1 if r["bad"] else 0 for r in obs]},
-        "evol": {"T": list(CHECK_T), "v4": [evol[T] for T in CHECK_T]},
-        "final": final, "methods": METHODS, "threshold": {m: TH[m] for m in METHODS}, "tie_weight": {m: PI[m] for m in METHODS},
+        "lead": lead, "evol": {"T": list(CHECK_T), lead: [evol[T] for T in CHECK_T]}, "discredited": disc,
+        "final": final, "methods": methods, "threshold": {m: TH0[m] for m in methods}, "tie_weight": {m: PI0[m] for m in methods},
         "universe": sorted(int(x) for x in net["universe"]),
         "truth": {"insiders": sorted(int(x) for x in net["mal"]), "droppers": sorted(int(x) for x in net["active"])},
         "examples": examples,
@@ -215,7 +220,32 @@ def main(out, si=0):
         json.dump(A, f, separators=(",", ":"))
     os.replace(tmp, anim_file(out, si))
     print(f"      animation data: network {V.SEED}, {len(keys)} packets, {len(decs)} decisions, {len(obs)} observer records, "
-          f"{len(unds)} collisions ({os.path.getsize(f'{out}/anim.json') / 1e6:.1f} MB, {time.time() - t_start:.0f} s)")
+          f"{len(unds)} collisions ({os.path.getsize(anim_file(out, si)) / 1e6:.1f} MB, {time.time() - t_start:.0f} s)")
+
+
+def cut(work, T):
+    """the observers' records made by time T, extracted like a whole network (PLIV_ files; main removes them)."""
+    import md, md4
+    tab = f"{work}/O1_T{T}.csv"
+    with opener(V.TAB) as fi, open(tab, "w") as fo:
+        hd = fi.readline(); fo.write(hd); it = hd.strip().split(",").index("t0")
+        for line in fi:
+            if float(line.split(",")[it]) <= T:
+                fo.write(line)
+    cond = f"{V.COND}T{T}"; job = (cond, V.SEED, V.RD, tab, PART_T)
+    md.extract_one(job); md.extract_dt_one(job); md4.extract_sp_one(job)
+    return tab, cond, [f"{md.EXT}/{PART_T}_{cond}_{V.SEED}.pkl", f"{MD}/out/ext_dt/{PART_T}_{cond}_{V.SEED}.npy"]
+
+
+def _cut_v7(args):
+    """CCMF v7's node scores from the records made by time T (a run of the final methods; runs in a worker process)."""
+    work, T, liars, ch, lead, lie = args
+    import md, md4, final_methods as FM
+    md._init()
+    _, _, mk = cut(work, T)
+    n2 = pickle.load(open(mk[0], "rb")); n2["dt"] = np.load(mk[1])
+    S, _ = FM.score(n2, md4.load_sp(n2, PART_T), liars, ch)
+    return T, {int(x): r3(v) for x, v in (S[lie] if lie in S else S["truthful"])[lead].items()}, mk
 
 
 def _sp_files(md4, part, cond, seed):

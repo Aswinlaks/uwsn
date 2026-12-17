@@ -1,0 +1,14 @@
+TIER 1 PART B: REPORTING COST (descriptive; truthful records of validations 4 and 5)
+check C7 (components from counts = from rows): 7.6e-15 in 1670 networks
+
+cond         nets  records  R_full kB  R_count kB  full/pkt  count/pkt  full/data  count/data
+S75           500    19350      116.4         5.8    122.5B       6.1B      56.1%        2.8%
+S30           100    18882      114.5         5.8    120.6B       6.1B      55.3%        2.7%
+ENV           100    19063      114.0         5.6    119.9B       5.9B      53.4%        2.5%
+V06           100    21106      129.8        10.5    136.6B      11.0B      59.7%        5.0%
+AF30          500    17682      106.0         6.0    111.6B       6.3B      54.9%        3.1%
+NOISE_S75     100    16592       98.3         9.1    103.4B       9.6B      50.7%        4.5%
+NOISE_S30     100    18796      108.9         9.6    114.7B      10.1B      52.4%        4.5%
+CL03           50    17815      110.0         4.7    115.8B       5.0B      51.2%        2.3%
+CL06           50    22970      137.3        10.2    144.5B      10.8B      61.1%        4.4%
+NOISE_CL03     70    19480      113.1         9.6    119.1B      10.1B      52.5%        4.2%

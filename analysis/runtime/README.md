@@ -13,6 +13,9 @@ This folder holds the part of that tree the tools need, in the same layout, and 
 | `stageF_dev/bpipe_dev/` | the offline observer emulator, and the clean calibration networks' observer tables (`out/O1/`) |
 | `stageF_dev/bpeval_dev/scores/O1/` | the calibration networks' saved scores, from which the frozen expectations are recovered |
 | `stageF_dev/prospective_validation_2026-10-23/`, `stageF_dev/ca_comparison_2026-10-23/` | the unchanged Study B and Study C code that CCMF imports, with its frozen values |
+| `stageF_dev/phase3_tier*/code/` | validation 9's frozen scoring code (CCMF v7, `ft6_val.py`) and the frozen validation 6–8 and Tier 1 modules it imports; the pipeline's `final_methods.py` calls it |
+| `stageF_dev/phase3_tier6_2026-11-26/val/out/tier6_results.json` | validation 9's locked results: the pipeline reads each channel's calibration and every method's threshold from it, after checking its MD5 against `MANIFEST_TIER6_OUTPUTS.md5` |
+| `stageF_dev/phase3_tier*/` (records, reports, output manifests) | the records and reports of the Phase III studies, shown in the dashboard's "Validated results" tab (exact copies; the study copies are in `analysis/studies/phase3_validations`) |
 
 The files are copies of the originals; only the paths to the project machine's folders were changed. Every run
 reproduces the original outputs exactly (checked on the standard setting, a sweep over 60, 100 and 140 nodes, the noisy

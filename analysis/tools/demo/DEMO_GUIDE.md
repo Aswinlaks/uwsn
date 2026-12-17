@@ -1,5 +1,10 @@
 # Live demo: how to run it
 
+> **17 Dec 2026:** the live dashboard (task UASN 0) and the pipeline (tasks 1-3) now show **CCMF v7, the final method
+> of the paper**, against the six adapted methods of validation 9 (see HOW_TO_RUN.md, "What changed on 17 Dec").
+> This guide was written for the November review: its `run_demo.sh` numbers and the simulation video describe
+> CCMF v4. The comparison graphs below are the paper's Fig. 4 (comparison across settings, CCMF v4) and remain valid.
+
 > 14 Nov 2026: the one-command pipeline (simulation, results, graphs and video for any setting, also as VS Code tasks) is
 > described in HOW_TO_RUN.md. The demo now counts nodes tied at a threshold with the frozen tie weight, so Donega's
 > caught / false alarms are expected counts instead of 0 / 0 (HOW_TO_RUN.md, section 7), and the map draws every node

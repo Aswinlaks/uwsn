@@ -1,0 +1,59 @@
+  T|S75              v6 0.954 v5 0.954 v4 0.954 best 0.957 (Donega) delta -0.003 v6-v5 +0.000 p 0.363
+  W|S75              v6 0.956 v5 0.954 v4 0.901 best 0.763 (Donega) delta +0.192 v6-v5 +0.002 p 0.045
+  K|S75              v6 0.944 v5 0.944 v4 0.936 best 0.929 (Donega) delta +0.015 v6-v5 +0.000 p 0.284
+  V|S75              v6 0.905 v5 0.905 v4 0.839 best 0.819 (Almutairi) delta +0.086 v6-v5 +0.000 p 0.284
+  T|S30              v6 0.811 v5 0.811 v4 0.811 best 0.780 (Donega) delta +0.031 v6-v5 +0.000 p 0.249
+  W|S30              v6 0.758 v5 0.758 v4 0.754 best 0.604 (Almutairi) delta +0.154 v6-v5 +0.000 p 0.104
+  K|S30              v6 0.788 v5 0.788 v4 0.766 best 0.694 (Signori_n2) delta +0.094 v6-v5 +0.000 p 0.219
+  V|S30              v6 0.815 v5 0.768 v4 0.709 best 0.686 (Donega) delta +0.129 v6-v5 +0.047 p 0.055
+  T|ENV              v6 0.808 v5 0.808 v4 0.808 best 0.789 (Donega) delta +0.019 v6-v5 +0.000 p 0.124
+  W|ENV              v6 0.797 v5 0.797 v4 0.786 best 0.585 (Almutairi) delta +0.212 v6-v5 +0.000 p 0.005
+  K|ENV              v6 0.797 v5 0.797 v4 0.759 best 0.683 (Donega) delta +0.114 v6-v5 +0.000 p 0.060
+  V|ENV              v6 0.799 v5 0.803 v4 0.732 best 0.684 (Donega) delta +0.116 v6-v5 -0.004 p 0.109
+  T|V06              v6 0.851 v5 0.851 v4 0.851 best 0.859 (Signori_n1) delta -0.008 v6-v5 +0.000 p 0.398
+  W|V06              v6 0.851 v5 0.851 v4 0.835 best 0.798 (Signori_n1) delta +0.053 v6-v5 +0.000 p 0.045
+  K|V06              v6 0.851 v5 0.851 v4 0.849 best 0.843 (Signori_n1) delta +0.008 v6-v5 +0.000 p 0.299
+  V|V06              v6 0.852 v5 0.798 v4 0.845 best 0.849 (Signori_n1) delta +0.004 v6-v5 +0.054 p 0.348
+  T|AF30             v6 0.968 v5 0.968 v4 0.968 best 0.945 (Signori_n1) delta +0.022 v6-v5 +0.000 p 0.005
+  W|AF30             v6 0.952 v5 0.971 v4 0.906 best 0.768 (Donega) delta +0.184 v6-v5 -0.019 p 0.005
+  K|AF30             v6 0.958 v5 0.962 v4 0.946 best 0.914 (Donega) delta +0.044 v6-v5 -0.004 p 0.164
+  V|AF30             v6 0.915 v5 0.914 v4 0.909 best 0.869 (Almutairi) delta +0.046 v6-v5 +0.001 p 0.164
+  T|NOISE_S75        v6 0.841 v5 0.841 v4 0.841 best 0.809 (Almutairi) delta +0.032 v6-v5 +0.000 p 0.204
+  T|NOISE_S30        v6 0.638 v5 0.638 v4 0.638 best 0.676 (Donega) delta -0.038 v6-v5 +0.000 p 0.751
+  T|PHYS13_S75       v6 0.763 v5 0.763 v4 0.721 best 0.787 (Watchdog) delta -0.024 v6-v5 +0.000 p 0.866
+  W|PHYS13_S75       v6 0.693 v5 0.693 v4 0.680 best 0.654 (ATEM) delta +0.039 v6-v5 +0.000 p 0.045
+  K|PHYS13_S75       v6 0.747 v5 0.730 v4 0.670 best 0.758 (Watchdog) delta -0.011 v6-v5 +0.018 p 0.602
+  V|PHYS13_S75       v6 0.744 v5 0.738 v4 0.654 best 0.702 (Watchdog) delta +0.042 v6-v5 +0.006 p 0.114
+  T|PHYS13_S30       v6 0.738 v5 0.738 v4 0.738 best 0.678 (Signori_n2) delta +0.060 v6-v5 +0.000 p 0.005
+  W|PHYS13_S30       v6 0.681 v5 0.679 v4 0.633 best 0.554 (ATEM) delta +0.127 v6-v5 +0.002 p 0.005
+  K|PHYS13_S30       v6 0.683 v5 0.646 v4 0.645 best 0.595 (ATEM) delta +0.087 v6-v5 +0.037 p 0.005
+  V|PHYS13_S30       v6 0.720 v5 0.688 v4 0.688 best 0.603 (ATEM) delta +0.117 v6-v5 +0.032 p 0.005
+  T|PHYS8_S75        v6 0.723 v5 0.723 v4 0.723 best 0.760 (Watchdog) delta -0.037 v6-v5 +0.000 p 0.925
+  W|PHYS8_S75        v6 0.639 v5 0.657 v4 0.602 best 0.512 (Almutairi) delta +0.127 v6-v5 -0.018 p 0.154
+  K|PHYS8_S75        v6 0.694 v5 0.638 v4 0.638 best 0.705 (Watchdog) delta -0.010 v6-v5 +0.056 p 0.781
+  V|PHYS8_S75        v6 0.589 v5 0.589 v4 0.551 best 0.602 (Almutairi) delta -0.013 v6-v5 +0.000 p 0.741
+  T|CAD75            v6 0.930 v5 0.930 v4 0.930 best 0.938 (Watchdog) delta -0.008 v6-v5 +0.000 p 0.398
+  W|CAD75            v6 0.943 v5 0.927 v4 0.907 best 0.815 (Signori_n2) delta +0.128 v6-v5 +0.016 p 0.025
+  K|CAD75            v6 0.943 v5 0.943 v4 0.934 best 0.899 (Watchdog) delta +0.044 v6-v5 +0.000 p 0.025
+  V|CAD75            v6 0.900 v5 0.900 v4 0.900 best 0.913 (Watchdog) delta -0.012 v6-v5 +0.000 p 0.861
+  T|CLU75            v6 0.821 v5 0.821 v4 0.821 best 0.811 (Donega) delta +0.009 v6-v5 +0.000 p 0.050
+  W|CLU75            v6 0.653 v5 0.457 v4 0.334 best 0.387 (Watchdog) delta +0.266 v6-v5 +0.196 p 0.050
+  K|CLU75            v6 0.792 v5 0.791 v4 0.777 best 0.782 (Donega) delta +0.010 v6-v5 +0.001 p 0.383
+  V|CLU75            v6 0.739 v5 0.288 v4 0.288 best 0.536 (Donega) delta +0.203 v6-v5 +0.451 p 0.005
+  T|OO75             v6 0.712 v5 0.712 v4 0.712 best 0.679 (Almutairi) delta +0.034 v6-v5 +0.000 p 0.015
+  W|OO75             v6 0.703 v5 0.703 v4 0.658 best 0.555 (Almutairi) delta +0.148 v6-v5 +0.000 p 0.005
+  K|OO75             v6 0.700 v5 0.697 v4 0.660 best 0.613 (Almutairi) delta +0.087 v6-v5 +0.003 p 0.005
+  V|OO75             v6 0.700 v5 0.670 v4 0.667 best 0.665 (Almutairi) delta +0.035 v6-v5 +0.030 p 0.065
+  ROB Vhalf|S75      v6-best +0.043 v6-v5 +0.001
+  ROB Whalf|S75      v6-best +0.062 v6-v5 +0.002
+  ROB Vout|S75       v6-best +0.024 v6-v5 -0.030
+  ROB Wout|S75       v6-best +0.068 v6-v5 +0.000
+  ROB Vhalf|AF30     v6-best +0.076 v6-v5 +0.055
+  ROB Whalf|AF30     v6-best +0.062 v6-v5 -0.020
+  ROB Vout|AF30      v6-best +0.029 v6-v5 +0.000
+  ROB Wout|AF30      v6-best +0.056 v6-v5 +0.000
+  ROB Vhalf|CLU75    v6-best +0.061 v6-v5 +0.230
+  ROB Whalf|CLU75    v6-best +0.105 v6-v5 +0.000
+  ROB Vout|CLU75     v6-best +0.014 v6-v5 +0.000
+  ROB Wout|CLU75     v6-best +0.022 v6-v5 +0.000
+K4 0.0 K3/K6/K7 asserted; 45 networks 134 s

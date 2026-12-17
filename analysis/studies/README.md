@@ -10,6 +10,7 @@ in the copies replaces absolute paths that named the authors' home directory wit
 | `study_b_prospective/` | **B** — median fusion vs the max-pair rule; coverage dependence (seeds 211–240) | the evaluator `code/pv.py`, the pre-run gate `code/gate_check.py`, the frozen scoring code and models in `frozen/`, and the study's plan, gate record, report and deviations |
 | `study_c_channel_aware/` | **C** — comparison with an adapted channel-aware trust model (seeds 241–280) | the evaluator `code/cv.py`, the instrumentation and construct-validity gates (`validate.py`, `gate.py`), the recovery checks, the logging-only physical-layer patch and frozen thresholds in `frozen/`, and the plan, amendments, recovery record and report |
 | `ccmf_method/` | **CCMF** — the method, five validations, a scenario test and a comparison across settings (seeds 301–1230 and 1301–1400) | development and evaluation code, frozen values, plans, records, reports and result files (see its [README](ccmf_method/README.md)) |
+| `phase3_validations/` | **CCMF v5–v7** — Phase III: validations 6–9 and Tiers 1 and 3 (seeds 1501–4300) | exact copies of the plans, code, simulator changes, freeze and output manifests, records, reports and result files, registered on OSF (see its [README](phase3_validations/README.md)) |
 
 The passive observer itself (`observer.py`, `geom.py`) is in `analysis/stageE/e1/`.
 
@@ -36,5 +37,5 @@ was executed exactly once; so was every validation of CCMF. Study C was interrup
 
 ## Results
 
-The results of Studies A–C are summarised in [project/RESULTS.md](../../project/RESULTS.md), and those of CCMF in
-[ccmf_method/README.md](ccmf_method/README.md).
+The results of Studies A–C are summarised in [project/RESULTS.md](../../project/RESULTS.md), those of CCMF v1–v4 in
+[ccmf_method/README.md](ccmf_method/README.md) and those of CCMF v5–v7 in [phase3_validations/README.md](phase3_validations/README.md).

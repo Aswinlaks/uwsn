@@ -1,0 +1,4 @@
+OSF approval check, 2026-11-23 17:38 IST
+Registration https://osf.io/akhwz/: pending_embargo_approval False, embargoed True until 2027-12-31, archiving False (done).
+Archived files: 8 of 8, names and md5s identical to osf_registration_t4.json (folder "Archive of OSF Storage").
+~/.osf_token deleted after this check.

@@ -1,0 +1,559 @@
+# Simulator changes of Phase III, generated from the copies as built (line endings ignored).
+# Part 1: validation 4's simulator copy (simcopy2) -> validations 6 and 7 (simcopy3: fading channels PHYS13/PHYS8,
+#         channel-aware droppers CAD, clustered insiders CLU; all off by default).
+# Part 2: simcopy3 -> validations 8 and 9 (simcopy5: on-off droppers, attack mode 4; made by patch_onoff.py).
+--- simcopy2/scratch/uwsn-trustq-attack.cc
++++ simcopy3/scratch/uwsn-trustq-attack.cc
+@@ -141,6 +141,7 @@
+   double priorityScale = -1.0;
+   double attackerFraction = 0.0;
+   double dropProbability = 0.0;
++  std::string insiderPlacement = "random";   // [CLU dev] random | clustered
+   bool adversarialMotion = false;
+   bool pactEnabled = false;
+   bool mobilityLog = true;  // [DIAG] A1
+@@ -153,6 +154,8 @@
+   cmd.AddValue ("priorityScale", "Override PriorityScale attribute (-1 = use class default)", priorityScale);
+   cmd.AddValue ("attackerFraction", "Fraction of non-sink nodes marked malicious. Default 0.0.", attackerFraction);
+   cmd.AddValue ("dropProbability", "Probability a malicious node drops a won packet. Default 0.0.", dropProbability);
++  cmd.AddValue ("insiderPlacement", "[CLU dev] random (default) | clustered: the insiders are two groups of nodes, each "
++                "nearest (at t = 0) to one of two randomly chosen insiders", insiderPlacement);
+   cmd.AddValue ("adversarialMotion", "[EAQTE Step 3] If true, malicious nodes reverse drift direction to suppress SS_ij. Default false.", adversarialMotion);
+   cmd.AddValue ("pactEnabled", "[PACT] If true, use peer-referenced continuous attenuation instead of EAQTE binary freeze. Default false.", pactEnabled);
+   cmd.AddValue ("mobilityLog", "[DIAG] Write <tag>_<run>_mobility.csv (exact node state, 1 s). Default true.", mobilityLog);
+@@ -287,6 +290,42 @@
+   uint32_t numMalicious = static_cast<uint32_t> (std::round (attackerFraction * allNonSinkIndices.size ()));
+   std::vector<uint32_t> maliciousIndices (shuffledForMalicious.begin (),
+                                            shuffledForMalicious.begin () + std::min<size_t> (numMalicious, shuffledForMalicious.size ()));
++  NS_ABORT_MSG_UNLESS (insiderPlacement == "random" || insiderPlacement == "clustered",
++                       "--insiderPlacement must be random or clustered, got " << insiderPlacement);   // [CLU dev]
++  if (insiderPlacement == "clustered" && numMalicious >= 2)   // [CLU dev] no random number is drawn here
++    {
++      uint32_t c[2] = {shuffledForMalicious[0], shuffledForMalicious[1]};
++      std::vector<std::vector<uint32_t> > near (2);
++      for (int g = 0; g < 2; ++g)
++        {
++          Vector pc = nodes.Get (c[g])->GetObject<MobilityModel> ()->GetPosition ();
++          std::vector<std::pair<double, uint32_t> > dl;
++          for (uint32_t i : allNonSinkIndices)
++            {
++              dl.push_back (std::make_pair (CalculateDistance (pc, nodes.Get (i)->GetObject<MobilityModel> ()->GetPosition ()), i));
++            }
++          std::sort (dl.begin (), dl.end ());
++          for (auto &e : dl)
++            {
++              near[g].push_back (e.second);
++            }
++        }
++      std::vector<uint32_t> chosen;
++      std::vector<size_t> pos (2, 0);
++      for (int g = 0; chosen.size () < numMalicious; g = 1 - g)
++        {
++          while (pos[g] < near[g].size () && std::find (chosen.begin (), chosen.end (), near[g][pos[g]]) != chosen.end ())
++            {
++              pos[g]++;
++            }
++          if (pos[g] < near[g].size ())
++            {
++              chosen.push_back (near[g][pos[g]++]);
++            }
++        }
++      maliciousIndices = chosen;
++      NS_LOG_UNCOND ("[SCEN] insiderPlacement=clustered centres=" << c[0] << "," << c[1]);
++    }
+   std::sort (maliciousIndices.begin (), maliciousIndices.end ());
+ 
+ 
+--- simcopy2/src/aqua-sim-ng/model/aqua-sim-phy-cmn.h
++++ simcopy3/src/aqua-sim-ng/model/aqua-sim-phy-cmn.h
+@@ -33,6 +33,7 @@
+ #include "ns3/object.h"
+ #include "ns3/traced-callback.h"
+ #include "ns3/random-variable-stream.h"   // [NOISE dev]
++#include <map>                               // [PHYS dev]
+ 
+ #include "aqua-sim-phy.h"
+ #include "aqua-sim-sinr-checker.h"
+@@ -204,6 +205,22 @@
+   double m_noiseCrcProb = 0.0;    // an otherwise clean reception fails to decode (recorded as undecodable)
+   Ptr<UniformRandomVariable> m_noiseRv;
+   double NoiseDraw (void);
++  // [PHYS dev] Phase III Tier 2 (2026-11-22): distance-dependent fading losses inside the reception range, off by default.
++  // Mean SNR(d) = PhysSnrRefDb + TL(PhysRefDist) - TL(d), TL(d) = 10 k log10 d + a(f) d / 1000 (Thorp a(f), dB/km);
++  // Rayleigh fading: instantaneous SNR = mean SNR * X, X ~ Exp(1). Below PhysDetectDb: not detected (no record);
++  // below PhysDecodeDb: detected but undecodable (recorded). Collisions are handled exactly as before.
++  bool m_physChannel = false;
++  double m_physSnrRefDb = 13.0;
++  double m_physRefDist = 1000.0;
++  double m_physK = 1.5;
++  double m_physFreqKhz = 25.0;
++  double m_physDetectDb = 5.0;
++  double m_physDecodeDb = 10.0;
++  Ptr<UniformRandomVariable> m_physRv;
++  double PhysTl (double d) const;
++  int PhysFate (Ptr<Packet> p, uint32_t sa);   // 0 decodable, 1 not detected, 2 undecodable
++public:
++  static double LastUndecodableStart (uint32_t addr);   // [CAD dev] latest start of an undecodable arrival at addr
+ 
+ }; //AquaSimPhyCmn
+ 
+--- simcopy2/src/aqua-sim-ng/model/aqua-sim-phy-cmn.cc
++++ simcopy3/src/aqua-sim-ng/model/aqua-sim-phy-cmn.cc
+@@ -35,6 +35,13 @@
+ #include "aqua-sim-header-mac.h"
+ #include "aqua-sim-energy-model.h"
+ #include "aqua-sim-phy-cmn.h"
++#include "ns3/boolean.h"            // [PHYS dev]
++#include "ns3/abort.h"              // [PHYS dev]
++#include "ns3/node-list.h"          // [PHYS dev]
++#include "ns3/mobility-model.h"     // [PHYS dev]
++#include "ns3/tag.h"                // [PHYS dev]
++#include "aqua-sim-net-device.h"   // [PHYS dev]
++#include <cmath>                     // [PHYS dev]
+ 
+ //Aqua Sim Phy Cmn
+ 
+@@ -44,6 +51,8 @@
+ NS_OBJECT_ENSURE_REGISTERED(AquaSimPhyCmn);
+ 
+ namespace {
++std::map<uint32_t, double> g_lastUndec;   // [CAD dev] node address -> latest arrival start of an UNDEC fate (no RNG used)
++std::map<uint32_t, Ptr<Node> > g_addrNode;   // [PHYS dev] Aqua-Sim address -> node, built once on first use
+ // [PHYOBS] logging only (development copy, ca_comparison 2026-10-23): one line per arrival, written where its fate is
+ // decided. [PHYOBS] holds observer-visible fields only; [PHYEVAL] adds the MAC sender and packet uid for the evaluator.
+ void
+@@ -56,9 +65,42 @@
+     << " res=" << (ok ? "OK" : "UNDEC") << " tx=" << tx << " uid=" << uid;
+   NS_LOG_UNCOND (a.str ());
+   NS_LOG_UNCOND (b.str ());
++  if (!ok)   // [CAD dev] remembered for the channel-aware attacker (read only when AttackMode = 3)
++    {
++      std::map<uint32_t, double>::iterator it = g_lastUndec.find (node);
++      if (it == g_lastUndec.end () || it->second < arrival.GetSeconds ())
++        {
++          g_lastUndec[node] = arrival.GetSeconds ();
++        }
++    }
+ }
+ } // namespace
+ 
++// [PHYS dev] marks an arrival that is detected but will fail to decode (carried with the packet to CollisionCheck)
++class AquaSimPhysCrcTag : public Tag
++{
++public:
++  static TypeId GetTypeId (void)
++  {
++    static TypeId tid = TypeId ("ns3::AquaSimPhysCrcTag").SetParent<Tag> ().SetGroupName ("AquaSimNG")
++      .AddConstructor<AquaSimPhysCrcTag> ();
++    return tid;
++  }
++  virtual TypeId GetInstanceTypeId (void) const { return GetTypeId (); }
++  virtual uint32_t GetSerializedSize (void) const { return 0; }
++  virtual void Serialize (TagBuffer) const {}
++  virtual void Deserialize (TagBuffer) {}
++  virtual void Print (std::ostream &os) const { os << "PhysCrc"; }
++};
++NS_OBJECT_ENSURE_REGISTERED (AquaSimPhysCrcTag);
++
++double
++AquaSimPhyCmn::LastUndecodableStart (uint32_t addr)   // [CAD dev]
++{
++  std::map<uint32_t, double>::const_iterator it = g_lastUndec.find (addr);
++  return it == g_lastUndec.end () ? -1e300 : it->second;
++}
++
+ AquaSimPhyCmn::AquaSimPhyCmn(void) :
+     m_powerLevels(1, 0.660),	/*0.660 indicates 1.6 W drained power for transmission*/
+     m_sinrChecker(NULL)
+@@ -173,6 +215,21 @@
+       DoubleValue(0.0),
+       MakeDoubleAccessor(&AquaSimPhyCmn::m_noiseCrcProb),
+       MakeDoubleChecker<double>(0.0, 1.0))
++    .AddAttribute("PhysChannel", "[PHYS dev] distance-dependent Rayleigh-fading losses inside the reception range (default false).",
++      BooleanValue(false), MakeBooleanAccessor(&AquaSimPhyCmn::m_physChannel), MakeBooleanChecker())
++    .AddAttribute("PhysSnrRefDb", "[PHYS dev] mean SNR (dB) at the reference distance.",
++      DoubleValue(13.0), MakeDoubleAccessor(&AquaSimPhyCmn::m_physSnrRefDb), MakeDoubleChecker<double>())
++    .AddAttribute("PhysRefDist", "[PHYS dev] reference distance (m).",
++      DoubleValue(1000.0), MakeDoubleAccessor(&AquaSimPhyCmn::m_physRefDist), MakeDoubleChecker<double>(1.0))
++    .AddAttribute("PhysSpreadK", "[PHYS dev] spreading factor k of the transmission loss.",
++      DoubleValue(1.5), MakeDoubleAccessor(&AquaSimPhyCmn::m_physK), MakeDoubleChecker<double>(0.0))
++    .AddAttribute("PhysFreqKhz", "[PHYS dev] carrier frequency (kHz) for the Thorp absorption.",
++      DoubleValue(25.0), MakeDoubleAccessor(&AquaSimPhyCmn::m_physFreqKhz), MakeDoubleChecker<double>(0.0))
++    .AddAttribute("PhysDetectDb", "[PHYS dev] detection threshold (dB) of the instantaneous SNR.",
++      DoubleValue(5.0), MakeDoubleAccessor(&AquaSimPhyCmn::m_physDetectDb), MakeDoubleChecker<double>())
++    .AddAttribute("PhysDecodeDb", "[PHYS dev] decoding threshold (dB) of the instantaneous SNR.",
++      DoubleValue(10.0), MakeDoubleAccessor(&AquaSimPhyCmn::m_physDecodeDb),
++      MakeDoubleChecker<double>())
+     .AddTraceSource("Rx", "A packet was receieved.",
+       MakeTraceSourceAccessor (&AquaSimPhyCmn::m_rxLogger),
+       "ns3::AquaSimPhy::TracedCallback")
+@@ -493,6 +550,16 @@
+       return NULL;
+     }
+ 
++  if (m_physChannel)   // [PHYS dev] fading: not detected (no record, no effect) or detected but undecodable
++    {
++      MacHeader machP;
++      p->PeekHeader (machP);
++      if (PhysFate (p, machP.GetSA ().GetAsInt ()) == 1)
++        {
++          return NULL;
++        }
++    }
++
+   // DISABLE THIS FOR PURE MAC TESTS
+   /**
+   * any packet error set here result from that a packet
+@@ -873,7 +940,10 @@
+   packet->RemoveHeader(asHeader);
+   // If some packets were receved during the TxTime of the original packet, then mark it as collided as well
+   //put the packet into the incoming queue  
++  AquaSimPhysCrcTag physTag;   // [PHYS dev] always removed here, whatever the collision state
++  bool physCrc = packet->RemovePacketTag (physTag);
+   bool noiseCrc = (!m_collision_flag && m_noiseCrcProb > 0 && NoiseDraw () < m_noiseCrcProb);   // [NOISE dev]
++  noiseCrc = noiseCrc || (!m_collision_flag && physCrc);   // [PHYS dev]
+   asHeader.SetErrorFlag(m_collision_flag || noiseCrc);
+   if (noiseCrc)
+     {
+@@ -901,6 +971,53 @@
+ }
+ 
+ double
++AquaSimPhyCmn::PhysTl (double d) const   // [PHYS dev] transmission loss (dB): spreading + Thorp absorption
++{
++  double f2 = m_physFreqKhz * m_physFreqKhz;
++  double a = 0.11 * f2 / (1 + f2) + 44 * f2 / (4100 + f2) + 2.75e-4 * f2 + 0.003;   // dB/km
++  return 10 * m_physK * std::log10 (std::max (d, 1.0)) + a * d / 1000.0;
++}
++
++int
++AquaSimPhyCmn::PhysFate (Ptr<Packet> p, uint32_t sa)   // [PHYS dev]
++{
++  if (g_addrNode.empty ())
++    {
++      for (NodeList::Iterator it = NodeList::Begin (); it != NodeList::End (); ++it)
++        {
++          for (uint32_t k = 0; k < (*it)->GetNDevices (); ++k)
++            {
++              Ptr<AquaSimNetDevice> dev = DynamicCast<AquaSimNetDevice> ((*it)->GetDevice (k));
++              if (dev)
++                {
++                  g_addrNode[AquaSimAddress::ConvertFrom (dev->GetAddress ()).GetAsInt ()] = *it;
++                }
++            }
++        }
++    }
++  std::map<uint32_t, Ptr<Node> >::iterator s = g_addrNode.find (sa);
++  NS_ABORT_MSG_IF (s == g_addrNode.end (), "[PHYS dev] unknown sender address " << sa);
++  double d = s->second->GetObject<MobilityModel> ()->GetDistanceFrom (GetNetDevice ()->GetNode ()->GetObject<MobilityModel> ());
++  if (!m_physRv)
++    {
++      m_physRv = CreateObject<UniformRandomVariable> ();
++      m_physRv->SetStream (3000000 + GetNetDevice ()->GetNode ()->GetId ());
++    }
++  double meanDb = m_physSnrRefDb + PhysTl (m_physRefDist) - PhysTl (d);
++  double x = -std::log (1.0 - m_physRv->GetValue ());   // Exp(1): Rayleigh-fading power gain
++  double snrDb = x > 0 ? meanDb + 10 * std::log10 (x) : -1e300;
++  int fate = snrDb < m_physDetectDb ? 1 : (snrDb < m_physDecodeDb ? 2 : 0);
++  NS_LOG_UNCOND ("[PHYSEVAL] node=" << AquaSimAddress::ConvertFrom (GetNetDevice ()->GetAddress ()).GetAsInt ()
++                 << " t=" << Simulator::Now ().GetSeconds () << " tx=" << sa << " d=" << d << " mean=" << meanDb
++                 << " snr=" << snrDb << " fate=" << (fate == 0 ? "OK" : (fate == 1 ? "MISS" : "CRC")));
++  if (fate == 2)
++    {
++      p->AddPacketTag (AquaSimPhysCrcTag ());
++    }
++  return fate;
++}
++
++double
+ AquaSimPhyCmn::NoiseDraw (void)   // [NOISE dev] created lazily: runs with both probabilities 0 allocate no random stream
+ {
+   if (!m_noiseRv)
+--- simcopy2/src/aqua-sim-ng/model/aqua-sim-routing-trustq-vbf.h
++++ simcopy3/src/aqua-sim-ng/model/aqua-sim-routing-trustq-vbf.h
+@@ -5,6 +5,8 @@
+ #include "aqua-sim-routing-vbf.h"
+ #include "ns3/random-variable-stream.h"
+ #include <map>
++#include <set>      // [RESP dev]
++#include <string>   // [RESP dev]
+ #include <utility>
+ #include <vector>
+ 
+@@ -55,6 +57,18 @@
+   uint32_t m_attackMode;
+   double m_rampTime;
+   double m_envBaseline;
++  // [RESP dev] Phase III Tier 3 (closing the loop), off by default: after ResponseStart, an honest forwarder with a flagged
++  // node ahead inside its pipe marks the packet (1-bit flag, a packet tag), and receivers use a wider pipe for it
++  std::string m_responseList;
++  double m_responseStart;
++  double m_responseWidthFactor;
++  bool m_responseAlways;
++  std::set<uint32_t> m_responseSet;
++  bool m_responseParsed;
++  double m_responseBaseWidth;
++  bool ResponseFlaggedAhead ();
++  void ResponseMark (Ptr<Packet> pkt, const char *where);
++  double m_channelAwareWindow;   // [CAD dev] AttackMode 3: drop only within this many seconds of an undecodable arrival
+   bool AttackerWantsDrop ();
+ 
+   struct WatchEntry {
+--- simcopy2/src/aqua-sim-ng/model/aqua-sim-routing-trustq-vbf.cc
++++ simcopy3/src/aqua-sim-ng/model/aqua-sim-routing-trustq-vbf.cc
+@@ -5,6 +5,29 @@
+ #include "aqua-sim-header-routing.h"
+ #include "aqua-sim-header.h"
+ #include "aqua-sim-pt-tag.h"
++#include "aqua-sim-phy-cmn.h"   // [CAD dev] LastUndecodableStart
++#include "ns3/string.h"         // [RESP dev]
++#include "ns3/tag.h"            // [RESP dev]
++
++namespace ns3 {
++// [RESP dev] one-bit flag on a packet: "widen the pipe for this hop" (set by an honest forwarder)
++class AquaSimWidenTag : public Tag
++{
++public:
++  static TypeId GetTypeId (void)
++  {
++    static TypeId tid = TypeId ("ns3::AquaSimWidenTag").SetParent<Tag> ().SetGroupName ("AquaSimNG")
++      .AddConstructor<AquaSimWidenTag> ();
++    return tid;
++  }
++  virtual TypeId GetInstanceTypeId (void) const { return GetTypeId (); }
++  virtual uint32_t GetSerializedSize (void) const { return 0; }
++  virtual void Serialize (TagBuffer) const {}
++  virtual void Deserialize (TagBuffer) {}
++  virtual void Print (std::ostream &os) const { os << "Widen"; }
++};
++NS_OBJECT_ENSURE_REGISTERED (AquaSimWidenTag);
++} // namespace ns3
+ #include "ns3/log.h"
+ #include "ns3/simulator.h"
+ #include "ns3/mobility-model.h"
+@@ -152,10 +175,24 @@
+       MakeDoubleAccessor (&AquaSimTrustQVBF::m_attackStart),
+       MakeDoubleChecker<double> (0.0))
+     .AddAttribute ("AttackMode",
+-      "0 = plain, 1 = environment-masked, 2 = ramped",
++      "0 = plain, 1 = environment-masked, 2 = ramped, 3 = channel-aware ([CAD dev])",
+       UintegerValue (0),
+       MakeUintegerAccessor (&AquaSimTrustQVBF::m_attackMode),
+-      MakeUintegerChecker<uint32_t> (0, 2))
++      MakeUintegerChecker<uint32_t> (0, 3))
++    .AddAttribute ("ChannelAwareWindow",
++      "[CAD dev] AttackMode 3: a malicious node drops a won packet only if its own receiver recorded an undecodable "
++      "arrival that started within this many seconds before the decision",
++      DoubleValue (8.0),
++      MakeDoubleAccessor (&AquaSimTrustQVBF::m_channelAwareWindow),
++      MakeDoubleChecker<double> (0.0))
++    .AddAttribute ("ResponseList", "[RESP dev] comma-separated Aqua-Sim addresses of the flagged nodes",
++      StringValue (""), MakeStringAccessor (&AquaSimTrustQVBF::m_responseList), MakeStringChecker ())
++    .AddAttribute ("ResponseStart", "[RESP dev] time (s) from which honest forwarders respond (default: never)",
++      DoubleValue (1e30), MakeDoubleAccessor (&AquaSimTrustQVBF::m_responseStart), MakeDoubleChecker<double> ())
++    .AddAttribute ("ResponseWidthFactor", "[RESP dev] pipe-width factor that receivers use for a marked packet",
++      DoubleValue (2.0), MakeDoubleAccessor (&AquaSimTrustQVBF::m_responseWidthFactor), MakeDoubleChecker<double> (1.0))
++    .AddAttribute ("ResponseAlways", "[RESP dev] mark every forward after ResponseStart (non-targeted arm)",
++      BooleanValue (false), MakeBooleanAccessor (&AquaSimTrustQVBF::m_responseAlways), MakeBooleanChecker ())
+     .AddAttribute ("RampTime",
+       "Seconds over which a ramped attacker reaches DropProbability",
+       DoubleValue (600.0),
+@@ -192,6 +229,12 @@
+   m_attackMode = 0;
+   m_rampTime = 600.0;
+   m_envBaseline = -1.0;
++  m_channelAwareWindow = 8.0;   // [CAD dev]
++  m_responseStart = 1e30;   // [RESP dev]
++  m_responseWidthFactor = 2.0;
++  m_responseAlways = false;
++  m_responseParsed = false;
++  m_responseBaseWidth = -1.0;
+ }
+  
+ void
+@@ -479,6 +522,52 @@
+ }
+ 
+ bool
++AquaSimTrustQVBF::ResponseFlaggedAhead ()   // [RESP dev] a flagged neighbour, heard recently, ahead inside my pipe
++{
++  if (!m_responseParsed)
++    {
++      std::stringstream ss (m_responseList); std::string item;
++      while (std::getline (ss, item, ','))
++        {
++          if (!item.empty ()) { m_responseSet.insert (static_cast<uint32_t> (std::stoul (item))); }
++        }
++      m_responseParsed = true;
++    }
++  if (m_responseSet.empty ()) return false;
++  double now = Simulator::Now ().GetSeconds ();
++  Vector o = GetNetDevice ()->GetNode ()->GetObject<MobilityModel> ()->GetPosition ();
++  double wx = m_targetPos.x - o.x, wy = m_targetPos.y - o.y, wz = m_targetPos.z - o.z;
++  double wl = std::sqrt (wx * wx + wy * wy + wz * wz);
++  if (wl <= 0.0) return false;
++  double range = m_device->GetPhy ()->GetTransRange ();
++  for (std::map<AquaSimAddress, NeighborInfo>::iterator it = m_neighborPos.begin (); it != m_neighborPos.end (); ++it)
++    {
++      if (now - it->second.lastHeard > m_neighborStaleTime || !m_responseSet.count (it->first.GetAsInt ())) continue;
++      double vx = it->second.pos.x - o.x, vy = it->second.pos.y - o.y, vz = it->second.pos.z - o.z;
++      if (std::sqrt (vx * vx + vy * vy + vz * vz) > range) continue;
++      if ((vx * wx + vy * wy + vz * wz) / wl <= 0.0) continue;
++      double cx = vy * wz - vz * wy, cy = vz * wx - vx * wz, cz = vx * wy - vy * wx;
++      if (std::sqrt (cx * cx + cy * cy + cz * cz) / wl <= m_responseBaseWidth) return true;
++    }
++  return false;
++}
++
++void
++AquaSimTrustQVBF::ResponseMark (Ptr<Packet> pkt, const char *where)   // [RESP dev]
++{
++  AquaSimWidenTag old;
++  pkt->RemovePacketTag (old);   // a received mark is never passed on as it is
++  if (m_isMalicious || Simulator::Now ().GetSeconds () < m_responseStart) return;
++  if (m_responseBaseWidth < 0.0) { m_responseBaseWidth = m_width; }
++  if (m_responseAlways || ResponseFlaggedAhead ())
++    {
++      pkt->AddPacketTag (AquaSimWidenTag ());
++      NS_LOG_UNCOND ("[RESPONSE] node=" << AquaSimAddress::ConvertFrom (GetNetDevice ()->GetAddress ()).GetAsInt ()
++                     << " t=" << Simulator::Now ().GetSeconds () << " at=" << where);
++    }
++}
++
++bool
+ AquaSimTrustQVBF::AttackerWantsDrop ()
+ {
+   double now = Simulator::Now ().GetSeconds ();
+@@ -507,6 +596,16 @@
+           return false;
+         }
+     }
++  else if (m_attackMode == 3)
++    {
++      // [CAD dev] channel-aware: drop only while this node's own channel looks busy, when observers near it are likely
++      // to have a busy receiver too and so to leave the silence unscored
++      uint32_t me = AquaSimAddress::ConvertFrom (GetNetDevice ()->GetAddress ()).GetAsInt ();
++      if (!(AquaSimPhyCmn::LastUndecodableStart (me) >= now - m_channelAwareWindow))
++        {
++          return false;
++        }
++    }
+   else if (m_attackMode == 2 && m_rampTime > 0.0)
+     {
+       // ramped: no sharp change point for a detector to find
+@@ -782,6 +881,7 @@
+         {
+           ptag.SetPacketType (AquaSimPtTag::PT_UWVB);
+           packet->ReplacePacketTag (ptag);
++          ResponseMark (packet, "origin");   // [RESP dev]
+           MACprepare (packet);
+           MACsend (packet, (m_rand->GetValue () * JITTER));
+         }
+@@ -1014,6 +1114,9 @@
+ AquaSimTrustQVBF::ConsiderNewTrustAware (Ptr<Packet> pkt)
+ {
+   NS_LOG_FUNCTION (this);
++  if (m_responseBaseWidth < 0.0) { m_responseBaseWidth = m_width; }   // [RESP dev] a marked packet: wider pipe here only
++  struct WidthRestore { double &w; double v; ~WidthRestore () { w = v; } } widthRestore {m_width, m_responseBaseWidth};
++  { AquaSimWidenTag wt; if (pkt->PeekPacketTag (wt)) { m_width = m_responseBaseWidth * m_responseWidthFactor; } }
+   AquaSimHeader ash;
+   VBHeader vbh;
+   pkt->RemoveHeader (ash);
+@@ -1025,6 +1128,7 @@
+   if (GetNetDevice ()->GetAddress () == from_nodeAddr)
+     {
+       NS_LOG_UNCOND ("[DECISION] node=" << AquaSimAddress::ConvertFrom (GetNetDevice ()->GetAddress ()).GetAsInt () << " src=" << vbh.GetSenderAddr ().GetAsInt () << " pk=" << vbh.GetPkNum () << " up=" << vbh.GetForwardAddr ().GetAsInt () << " act=ORIGIN n=" << 0 << " t=" << Simulator::Now ().GetSeconds ());  // [DIAG]
++      ResponseMark (pkt, "origin");   // [RESP dev]
+       MACprepare (pkt);
+       MACsend (pkt, 0);
+       return;
+@@ -1137,6 +1241,9 @@
+ void
+ AquaSimTrustQVBF::TimeoutTrustAware (Ptr<Packet> pkt)
+ {
++  if (m_responseBaseWidth < 0.0) { m_responseBaseWidth = m_width; }   // [RESP dev]
++  struct WidthRestore { double &w; double v; ~WidthRestore () { w = v; } } widthRestore {m_width, m_responseBaseWidth};
++  { AquaSimWidenTag wt; if (pkt->PeekPacketTag (wt)) { m_width = m_responseBaseWidth * m_responseWidthFactor; } }
+   VBHeader vbh;
+   AquaSimHeader ash;
+   pkt->RemoveHeader (ash);
+@@ -1226,6 +1333,7 @@
+             pkt->AddByteTag (ct);
+           }
+           NS_LOG_UNCOND ("[DECISION] node=" << AquaSimAddress::ConvertFrom (GetNetDevice ()->GetAddress ()).GetAsInt () << " src=" << vbh.GetSenderAddr ().GetAsInt () << " pk=" << vbh.GetPkNum () << " up=" << vbh.GetForwardAddr ().GetAsInt () << " act=FWD n=" << num_neighbor << " t=" << Simulator::Now ().GetSeconds ());  // [DIAG]
++          ResponseMark (pkt, "forward");   // [RESP dev]
+           MACprepare (pkt);
+           MACsend (pkt, 0);
+           UpdateSelfTrust (true);
+@@ -1275,6 +1383,7 @@
+             pkt->AddByteTag (ct);
+           }
+           NS_LOG_UNCOND ("[DECISION] node=" << AquaSimAddress::ConvertFrom (GetNetDevice ()->GetAddress ()).GetAsInt () << " src=" << vbh.GetSenderAddr ().GetAsInt () << " pk=" << vbh.GetPkNum () << " up=" << vbh.GetForwardAddr ().GetAsInt () << " act=FWD n=" << num_neighbor << " t=" << Simulator::Now ().GetSeconds ());  // [DIAG]
++          ResponseMark (pkt, "forward");   // [RESP dev]
+           MACprepare (pkt);
+           MACsend (pkt, 0);
+           UpdateSelfTrust (true);
+--- simcopy3/src/aqua-sim-ng/model/aqua-sim-routing-trustq-vbf.h
++++ simcopy5/src/aqua-sim-ng/model/aqua-sim-routing-trustq-vbf.h
+@@ -56,6 +56,8 @@
+   double m_attackStart;
+   uint32_t m_attackMode;
+   double m_rampTime;
++  double m_onOffPeriod;   // [ONOFF dev] AttackMode 4: ON + OFF cycle (s)
++  double m_onOffDuty;     // [ONOFF dev] AttackMode 4: share of the cycle spent ON
+   double m_envBaseline;
+   // [RESP dev] Phase III Tier 3 (closing the loop), off by default: after ResponseStart, an honest forwarder with a flagged
+   // node ahead inside its pipe marks the packet (1-bit flag, a packet tag), and receivers use a wider pipe for it
+--- simcopy3/src/aqua-sim-ng/model/aqua-sim-routing-trustq-vbf.cc
++++ simcopy5/src/aqua-sim-ng/model/aqua-sim-routing-trustq-vbf.cc
+@@ -175,10 +175,10 @@
+       MakeDoubleAccessor (&AquaSimTrustQVBF::m_attackStart),
+       MakeDoubleChecker<double> (0.0))
+     .AddAttribute ("AttackMode",
+-      "0 = plain, 1 = environment-masked, 2 = ramped, 3 = channel-aware ([CAD dev])",
++      "0 = plain, 1 = environment-masked, 2 = ramped, 3 = channel-aware ([CAD dev]), 4 = on-off ([ONOFF dev])",
+       UintegerValue (0),
+       MakeUintegerAccessor (&AquaSimTrustQVBF::m_attackMode),
+-      MakeUintegerChecker<uint32_t> (0, 3))
++      MakeUintegerChecker<uint32_t> (0, 4))
+     .AddAttribute ("ChannelAwareWindow",
+       "[CAD dev] AttackMode 3: a malicious node drops a won packet only if its own receiver recorded an undecodable "
+       "arrival that started within this many seconds before the decision",
+@@ -193,6 +193,10 @@
+       DoubleValue (2.0), MakeDoubleAccessor (&AquaSimTrustQVBF::m_responseWidthFactor), MakeDoubleChecker<double> (1.0))
+     .AddAttribute ("ResponseAlways", "[RESP dev] mark every forward after ResponseStart (non-targeted arm)",
+       BooleanValue (false), MakeBooleanAccessor (&AquaSimTrustQVBF::m_responseAlways), MakeBooleanChecker ())
++    .AddAttribute ("OnOffPeriod", "[ONOFF dev] AttackMode 4: length (s) of one ON + OFF cycle",
++      DoubleValue (600.0), MakeDoubleAccessor (&AquaSimTrustQVBF::m_onOffPeriod), MakeDoubleChecker<double> (1.0))
++    .AddAttribute ("OnOffDuty", "[ONOFF dev] AttackMode 4: share of each cycle spent ON (dropping)",
++      DoubleValue (0.5), MakeDoubleAccessor (&AquaSimTrustQVBF::m_onOffDuty), MakeDoubleChecker<double> (0.0, 1.0))
+     .AddAttribute ("RampTime",
+       "Seconds over which a ramped attacker reaches DropProbability",
+       DoubleValue (600.0),
+@@ -227,6 +231,8 @@
+   m_paperDesirableness = true;   // [C] default: HH-VBF Def. 2 alpha' for the hold time
+   m_attackStart = 0.0;
+   m_attackMode = 0;
++  m_onOffPeriod = 600.0;
++  m_onOffDuty = 0.5;
+   m_rampTime = 600.0;
+   m_envBaseline = -1.0;
+   m_channelAwareWindow = 8.0;   // [CAD dev]
+@@ -605,6 +611,17 @@
+         {
+           return false;
+         }
++    }
++  else if (m_attackMode == 4)
++    {
++      // [ONOFF dev] on-off: drop only during ON phases, to keep a time-decayed trust high; fixed per-node phase
++      uint32_t me = AquaSimAddress::ConvertFrom (GetNetDevice ()->GetAddress ()).GetAsInt ();
++      double offset = std::fmod (me * 0.6180339887498949, 1.0) * m_onOffPeriod;
++      double ph = std::fmod (now - m_attackStart + offset, m_onOffPeriod);
++      if (ph >= m_onOffDuty * m_onOffPeriod)
++        {
++          return false;
++        }
+     }
+   else if (m_attackMode == 2 && m_rampTime > 0.0)
+     {
